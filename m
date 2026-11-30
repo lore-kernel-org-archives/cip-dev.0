@@ -1,76 +1,73 @@
-Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5643.1795817272998255982
+Received: from esa.hc514-86.ap.iphmx.com (esa.hc514-86.ap.iphmx.com [207.54.83.18])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.24060.1796003629775812060
  for <cip-dev@lists.cip-project.org>;
- Fri, 27 Nov 2026 14:07:53 -0800
+ Sun, 29 Nov 2026 17:53:50 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@nabladev.com header.s=dkim header.b=V1bPZUzS;
- spf=pass (domain: nabladev.com, ip: 178.251.229.89, mailfrom: pavel@nabladev.com)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id ED49710B6AB;
-	Fri, 27 Nov 2026 23:07:41 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1795817266;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=kkpDH0s5GDKtHFMPeXowNNX+kHEJh5dyxIDm9Qkv7GA=;
-	b=V1bPZUzStaX60panF+uxXYDoy8ZZKDR5tgtR58hrkS9r7V2tqWeQx0cOg/3vnZObpGts8J
-	4pC91RPpetjdzAkngW/Xl9XGI1g4/uS2SCsKOSRrSpmY10Te4jF7/XbjYInSftnMHK42+K
-	q4HYabMzTJa60NZ7XQu6zwBaVli8oS+52Mmzvkyf8B8BWwqaDWhCjK1QojsemN12GU/x9J
-	7+00/hYy6SHiPGq1O22oaF9tVu1R1vx8yudatp+x3R3TXCDFGsvjBzBh1ft6wUj6Ao6rSl
-	DuE1qZQXBs32SrfSWK0a4KqqkoYXSnnVtYoiDBOinuxkQ0hbTD3eznFfa7brRQ==
-Date: Fri, 27 Nov 2026 23:07:39 +0100
-From: Pavel Machek <pavel@nabladev.com>
-To: Greg KH <greg@kroah.com>
-Cc: dickson.wu@certik.com, cip-dev@lists.cip-project.org,
-	Pavel Machek <pavel@nabladev.com>,
-	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
-	Ulrich Hecht <uli@fpond.eu>,
-	Yongchao Wu <yongchao.wu@autochips.com>, linux-usb@vger.kernel.org
-Subject: Re: [PATCH 5.10.y-cip] usb: cdns3: gadget: fix state inconsistency
- on gadget init failure
-Message-ID: <awn_K39uYLTg9DWv@duo.ucw.cz>
-References: <20261127-cip-cdns3-510c-v1-1-56e5faa149b9@certik.com>
- <2026112729-zips-gargle-7886@gregkh>
+ dkim=pass header.i=@hitachi.com header.s=hitachi-com-20240118 header.b=rnJq3Ydc;
+ spf=pass (domain: hitachi.com, ip: 207.54.83.18, mailfrom: takuo.koguchi.sw@hitachi.com)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=hitachi.com; i=@hitachi.com; q=dns/txt;
+  s=hitachi-com-20240118; t=1796003629;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=d0VOfFtR4xDz+wzIceKC/NUyQQYHIwfrof5sgjTXHUs=;
+  b=rnJq3YdctTHr8eWE2sebOmvVe7UwUn2QPWpMzEedz7mRKiN4JxvI7jBT
+   AM6KNGotZ6FLDGhn562FYD5AYyimqeQVZ437UVv/6sjVTS3mNGcPczfCN
+   qKihqNg8hW1FY1XRlwxLWikgwsWfJ7WNW/UakTJ9bVqDi0SryIul3nigm
+   8=;
+X-CSE-ConnectionGUID: TnTVHk0bTJCacY9L0TEspg==
+X-CSE-MsgGUID: sacVV4miRFm2eJiYavZgew==
+X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
+   d="scan'208";a="23730721"
+Received: from unknown (HELO mlsv1.hitachi.co.jp) ([20.18.96.99])
+  by ob1.hc514-86.ap.iphmx.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 30 Nov 2026 01:53:44 +0000
+Received: from mfgw12.hitachi.co.jp (unknown [10.178.97.249])
+	by mlsv1.hitachi.co.jp (Postfix) with ESMTP id 9E9C1405C0F;
+	Mon, 30 Nov 2026 10:53:42 +0900 (JST)
+Received: from bandara-OptiPlex-5070.yrl.intra.hitachi.co.jp
+ ([133.144.234.40])
+	by mfgw12.hitachi.co.jp with ESMTP
+	id XqaMxHHC59Y0LXqaMxFT3I; Mon, 30 Nov 2026 10:53:42 +0900
+From: Takuo Koguchi <takuo.koguchi.sw@hitachi.com>
+To: Harry Yoo <harry@kernel.org>
+Cc: cip-dev@lists.cip-project.org,
+	linux-rt-devel@lists.linux.dev,
+	linux-mm@kvack.org,
+	cgroups@vger.kernel.org,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Subject: Re: [PATCH] memcontrol: protect drain_local_stock() with get_cpu_var()
+Date: Mon, 30 Nov 2026 11:15:08 +0900
+Message-Id: <20261130021508.2135388-1-takuo.koguchi.sw@hitachi.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <awb6bJ1-_8zeyTYQ@thinkstation>
+References: <20261125043900.3618611-1-takuo.koguchi.sw@hitachi.com> <awb6bJ1-_8zeyTYQ@thinkstation>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="TWFzJmxq5xwSAjKx"
-Content-Disposition: inline
-In-Reply-To: <2026112729-zips-gargle-7886@gregkh>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Fri, 27 Nov 2026 22:08:01 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25232
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Mon, 30 Nov 2026 01:53:53 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25233
+Content-Type: text/plain; charset="utf-8"
 
+Hi Harry,
 
---TWFzJmxq5xwSAjKx
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+> This doesn't look like a patch for the latest mainline.
+> Which kernel version is it based onto?
 
-Hi!
+Sorry, I should have put that in the subject. It is against
+linux-4.4.y-cip-rt, v4.4.302-cip115-rt63 (4550c560d01f).
 
-> > From: Yongchao Wu <yongchao.wu@autochips.com>
-> >=20
-> > commit c32f8748d70c8fc77676ad92ed76cede17bf2c48 upstream.
->=20
-> There's no need to send cip-only patches to the usb public mailing lists
-> (or any other lore.kernel.org list).
+Mainline and v4.19-rt are not affected: there drain_local_stock() runs
+with interrupts disabled since db2ba40c277d (v4.8). In 4.4-rt only
+get_cpu_light() protects it (6026be2f750c), which disables migration
+but not preemption (on !CONFIG_SMP it is just barrier()). We reproduced
+the problem on 4.4.62-rt73, v4.4.302-rt232 and v4.4.302-cip115-rt63
+(ARM, !SMP, PREEMPT_RT_FULL). With the patch, our reproducer shows no
+drift on v4.4.302-cip115-rt63.
 
-Could you share some kind of motivation / background why are you doing
-this? Do you have product using -cip? Or is it just AI advertising?
+I will send a v2 tagged [PATCH 4.4.y-cip-rt] with a changelog that
+explains the race, and answer Sebastian in that thread.
 
-There will still be 5.10-stable releases, no? This is not -cip
-specific, so I'd preffer this to go there.
-
-Best regards,
-								Pavel
-
---TWFzJmxq5xwSAjKx
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCawn/KwAKCRAw5/Bqldv6
-8iJAAKC2O3bD19gBdFxZui2LzsEatqT9lACgp6WXxjp4dAEzNl+e865WW3JByWk=
-=caUz
------END PGP SIGNATURE-----
-
---TWFzJmxq5xwSAjKx--
+Thanks,
+Takuo
