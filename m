@@ -1,45 +1,47 @@
-Received: from AM0PR02CU008.outbound.protection.outlook.com (AM0PR02CU008.outbound.protection.outlook.com [52.101.72.12])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.11956.1796134566564675947
+Received: from AM0PR83CU005.outbound.protection.outlook.com (AM0PR83CU005.outbound.protection.outlook.com [52.101.69.54])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.11580.1796134570363559887
  for <cip-dev@lists.cip-project.org>;
- Tue, 01 Dec 2026 06:16:08 -0800
+ Tue, 01 Dec 2026 06:16:10 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@siemens.com header.s=selector2 header.b=NvXAX4/q;
- spf=pass (domain: siemens.com, ip: 52.101.72.12, mailfrom: quirin.gylstorff@siemens.com)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@siemens.com header.s=selector2 header.b=X8xhConb;
+ spf=pass (domain: siemens.com, ip: 52.101.69.54, mailfrom: quirin.gylstorff@siemens.com)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=W0IxHJ5euJKYzTzD1hmHuNbiM9p3StGNwb29YeXgJ0XmwMwiQghiysTkHvj71qvP1mXpAIKaf/OUKwRppSTPYWa89D2gLVV8lq/Wad7JugwpBoPP6f/+KphUDkPVVJ/qelSvCXwstA0e+OUw863Ewu53qcWcgJDY4ioKuYaePVr08Gf+/sV3vcuQzQoOzI0NAX2+i0g/wNqAA7DJPYOEIz+9eNgGcxsOtI49sBndI1E4sT0sLyUE9O0M5iET4zG6C3S8xGFFmAt6/tPGkP7aCLU1Vu4T4eo1VaGHDuBfGmBNx+h8nMx/++wUYNTJ5BL4PPsL3itocO1ASQgYPBvh7w==
+ b=wTmR87eqbijz0XzDr97wjrjkcyW+7XKNgTwM72JzDPuwqTWLkV2KD9C4/1TR+TlhrmgCLPyb9pQiR2p1SYmxnz361GIkgAS+D59MSRE7/WfHmbQjijgu4DykNYNbMvgj57VZvUF2zIM4B3/MeKqc88uJj4RVBAuENx+OMqrE6KHt4ZVoI0tvyrEBXmkZjNM8WOU9MN+R4UyvQ/BOcpzOjopxcOYFeevqtRd3mb6/2Lavu0gr90XRnqJUpuRgt3oCo3VTcjeKLNJQZq56GP4Ya/zTrBp9kqC7n8lfJgF0a99yOvr3PGbMSEDQxlKh8UKXddgi3LNbVpUIxuxuQIxPUQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=S1RF1ze+KDy4UmzF9Y1nHig1EwLbkDlPaR4c5bCDdCM=;
- b=wOY4KXHLx8ZIsXjK10hdejvV3MRtIkdDrKap/LhSUL6/Ee2b2Oc5BNw8jDHwPLnGfNnE54mEVt0mMOJYYjSPxWubwhBU9cj+jSOGesENl0joJDdhnp/mqk/su5POH8UhjANVpWrQHRF20ipSYp9JNbWOZT7VtzLcu9cUX8E8cO2KEjQDUxw4KGKfesDOZg4Fg8WsaOC3mgDw6bwHiac1Wdllpbdn9fexZ8SCCFqV4eQeIvAm8WFPcdM//dRbc+mY8aZ1XmzzaYdmHKNqLnmvBPX2TyNdxcpJ9Q+RSStGSscG2knEUwpNq0seMJpBxUtERgBX0PE4q7oS42Z4D//S7w==
+ bh=YEaolgt+89kJZPjKGlOp9solewCGzyCtbsL8BTUHw0k=;
+ b=Qiwq2Fw8na9+egas0AyYkGhVlKPMnk/wnBB5CXnGBtWtwG861CMqaSEf8atNiQBBV3Chmfilu2UJHVGi5xPK3QY4CZY/RcaLp110Tm78r9f6Y0plxWT6yJaW1o9Yrs1jERFRL7iX+P+2oSUegdCdbulL0F8zhSCjIcx3jWuzfe/rwacUqMjSMUK2NWiqY94CeuVLC07ZwjlpUxtb8NkQPoGLozPYGQexvTXOchqb2VQDyhGpKzXbUpm3rhtcqxDNOh2XA7vGqKh9Vp4GmTqgxIuRugXuKortBHg9xwlp3lPxCIH/U1wvolkmlpRTSXUQffsUXP5zY9HZZ3m5oSBhLQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
  dkim=pass header.d=siemens.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=S1RF1ze+KDy4UmzF9Y1nHig1EwLbkDlPaR4c5bCDdCM=;
- b=NvXAX4/qxQaCanZVIUgym9fVcmqNBFQ/rmJ7CsPcQqy6LL57vNofwRx3zbkdW+l3Aied06F+ckJau9AGR3cgHBSK8qyxVtkTmYPFraJyt00Q2O78bJeybK/AsKYUOLpWio7I+Rr6drk6Nfl8Sr6Ts8A0zLAUmnKpRXK4k4slmwBz7Bfjfs4AgtshAHS/IuXj7PC1u5TuZM46BT30aYImr29Cj8cGiQq4P0/Uv8y52Pa8kB0KEMG1Swpy8/3h0rSVInr4i/h1TsUDtrSgDMgm/HAu2sgNYkWIPCw3vG1Qbes+1zRRcE/EdEjj1CRYpjRpUSdjarUAySPCP1gGornQhg==
+ bh=YEaolgt+89kJZPjKGlOp9solewCGzyCtbsL8BTUHw0k=;
+ b=X8xhConbiyZyY3KEoZvXoKKqhos6Dhqp0upWm81sWjoqPp35a9RxdZld1evVrkmPkbe4o1l7ILnrgBB+KiLRVlw9CBOU/stWRyadmYCjZvip40pnERViEFLdp35HKcMKAZL8YN4DiTnnA/LDkyaw5DtdQdvSWLOQ981KcSRhvyKFpYIeMkS8PeiHASiuGi5/l/ErjNk5ufiqpi3mxjI+VKODPE0wT9Ocny89TLP1B6I8RWKEy95kAJU9IQp3QVBFxbiaO4EpgVLQB5vaqJSQnKGtMlgIqwRVtyXOAGRvZmIN7jm8U+4/est7Kgcm6ISrXBJpxiWke4z8BD8PD2ok9Q==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=siemens.com;
 Received: from DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:113::12)
- by AS4PR10MB5272.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:4b8::20) with
+ by DB9PR10MB6619.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:3d3::5) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 14:15:59 +0000
+ 2026 14:16:03 +0000
 Received: from DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::ae26:d131:7cff:4001]) by DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::ae26:d131:7cff:4001%3]) with mapi id 15.21.0688.008; Tue, 1 Dec 2026
- 14:15:59 +0000
+ 14:16:03 +0000
 From: Quirin Gylstorff <quirin.gylstorff@siemens.com>
 To: cip-dev@lists.cip-project.org
 CC: jan.kiszka@siemens.com,
 	chris.paterson2@renesas.com,
 	nobuhiro.iwamatsu.x90@mail.toshiba
-Subject: [cip-dev][isar-cip-core][PATCH v2 00/10] zstd wic images and a Python LAVA job generator
-Date: Tue,  1 Dec 2026 15:15:42 +0100
-Message-ID: <20261201141553.379881-1-quirin.gylstorff@siemens.com>
+Subject: [cip-dev][isar-cip-core][PATCH v2 04/10] ci: allow building the lavacli container from a web pipeline
+Date: Tue,  1 Dec 2026 15:15:46 +0100
+Message-ID: <20261201141553.379881-5-quirin.gylstorff@siemens.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261201141553.379881-1-quirin.gylstorff@siemens.com>
+References: <20261201141553.379881-1-quirin.gylstorff@siemens.com>
 Content-Transfer-Encoding: quoted-printable
 X-ClientProxiedBy: FR3P281CA0173.DEUP281.PROD.OUTLOOK.COM
  (2603:10a6:d10:a0::15) To DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
@@ -47,289 +49,203 @@ X-ClientProxiedBy: FR3P281CA0173.DEUP281.PROD.OUTLOOK.COM
 Return-Path: quirin.gylstorff@siemens.com
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB8PR10MB3178:EE_|AS4PR10MB5272:EE_
-X-MS-Office365-Filtering-Correlation-Id: 44c5c26e-b3de-4414-3da7-08df4fb59fa9
+X-MS-TrafficTypeDiagnostic: DB8PR10MB3178:EE_|DB9PR10MB6619:EE_
+X-MS-Office365-Filtering-Correlation-Id: bd372149-d905-4adb-5b48-08df4fb5a101
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|55112099003|261026121527099003|260925021911599003|56012099006|260925021311599003|260925022911599003|10067099003|11063799006|261021123027099003|261009223027099003|261021135927099003|261102123227099003|261022075727099003|261022105027099003|261022115727099003|261026140227099003|261028144727099003|261021121427099003|6133799003|18002099003|3023799007;
-X-Microsoft-Antispam-Message-Info: wGiJdfraKcU4rv5kKQWc89N0vAIYOTUw+YjCuHs1TifkKLFU50mkH0yRW5qgFvm6Ubg2Yb/OTKrgjuBBLivGgxdzrpNe3CbwTsuOCqVwZJBCgCjQew18jDTAH/QV81CsYn8p/KsDQNUSrPo4cEVR0ADZusg/WyXdFhKxr6vSGeVM7xB3K8BhXM1zNubspmpOsrYDTrWb2Ubx2sPw19x2T/ow6c3nRPF7wIJ1cbCqu74FXqBTIoT2vwJ0tGl37nsh4ZDbO1rTyw3xl5u8JSp2p2N/0VKZTwnFNxrzyhjpkaGkgOSUThcgNTLHAJDgCrGUFmVmTzd+SSDeBB3Xo61MqhOUe5aZChhSVCJH9KgF90kwNCl3uNbSgaEf5XQrDjrdwoYBXHsdjJdVuOY6P2wofIKqVjv7uVMad7MI664EtfWpM4gtmgwQsxOWj6E+zkaVWMRl1DCUzFZ5zHAlq97xOxa4NxwvAQxBh32gVh+lgo4x4WkHKr95lSrwTqbJuDbk1F7dxXAPlKr3cCrf1a3Xvc/xOoKe1L7W2F45+Hp6Sk+QN5KODPCBJYheMxZvhRGUXnJ9ghE83/VYK8RtLCPeHaOYaw13+bMDXiWTXXEdtm/n3bo2x6MXS4d6envyLS5KXJUqdMFTTTajU9NSbIyJx9ayQy+P4BgiBGEQRcCPM+U=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(55112099003)(261026121527099003)(260925021911599003)(56012099006)(260925021311599003)(260925022911599003)(10067099003)(11063799006)(261021123027099003)(261009223027099003)(261021135927099003)(261102123227099003)(261022075727099003)(261022105027099003)(261022115727099003)(261026140227099003)(261028144727099003)(261021121427099003)(6133799003)(18002099003)(3023799007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|5023799004|11063799006|261009223027099003|22082099003|18002099003|55112099003|10067099003|56012099006|261021121427099003|261022075727099003|261102123227099003|261102130727099003|261028144727099003|261022105027099003|261026121527099003|261022115727099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info: GBhalTg5TKKDTBWB71ZyKs4KmxybtlxRHhsbP8ivY27hipPTuyYB4l8mPgDh8lSc5I+PqcOYAt1FUSbzcQqQ3wQ5S/vSMKwGJG2R2kkZPD1+6BnDDaU8cDaoYBUpO24Zw2sC5RY08oSFLBInMcv+3b0Z5iVQMVIq+c3qi3RVjmqnluwRWeFwJ9TlhwKEU5QM28MdhxgsaVhIPQK/gMkhEjEBDk5sxmVTKdrhqqkZBoyjDYcd/lfoklJZmMKu2+p7NGQEJsAJEHf7kUsVzr83/jcNYjhR3KZQNwVp2WyV20ztbEtQZiUst9Uc7HaP1Qv2rEehmUawxZMVnJ2rCnswV8AEtSq5krAL5nwX9r4XKAZv/8V4Jdb2iXChrEBPMLkMs4HvyCwA7xszolkTuoapyFXo7320syVA94n4qo7scxi+VSfBOEsJ9Bs2aDZAr+iW6WU2PBteaLmcLou2C6mE9OQl9d94yBlIJiohe0YIWmQpvAwpGA+WA8An6fzWVgk+wVQJeS01jr4vtdFcmcqfEE90KhNn4B45HSU/Vf1s6GsHeJLdHh5n6MIPgOMauQ8m01QNHldO2K8Pl+94YnbaVinmfLRH/JGIUZpNVAvHKg2QKgPgKkMgiJw7mwTBAUpwNiLuWUthn0cJoNOGUnwj6DNLs8g7mHLZ9hmr+uthDa4=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(5023799004)(11063799006)(261009223027099003)(22082099003)(18002099003)(55112099003)(10067099003)(56012099006)(261021121427099003)(261022075727099003)(261102123227099003)(261102130727099003)(261028144727099003)(261022105027099003)(261026121527099003)(261022115727099003)(261026140227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ughBuDiYWwGs5A4vy1IIeZvdfZYx3ASZno9w/eRYm7G70FSpWh8qkfPug1Ql?=
- =?us-ascii?Q?NtnIcfhIGQBycnZ/jaRcIRVy219ATWk44XF2sC17MVpEbXQysLDxlkDJmSqV?=
- =?us-ascii?Q?uYAcPPlRCyJ/J42DwPHJUwYluOzwJwHo9qRdxfQ/1epe0lVAe/JJMtYg8ayM?=
- =?us-ascii?Q?+PQ64EzyjgX2mmAjdEwkWFsilQXVxjHkOFMdfN700ThQQzhqnx1NYdztgL5v?=
- =?us-ascii?Q?9XFvcI6F6a5Pk1iHRZ1ZpHPJ27xwy1+Z/HWO25XE//GT2HaU1DWhtjblyHGX?=
- =?us-ascii?Q?kn14wo5Xputs3f9dBnpUY8zkOHMLz/1YUvArPz+hIecVAqA7Dk24n9BxRZ9i?=
- =?us-ascii?Q?LBY2YSEWGtwxerlN2NSUR7vWtovgYQ79tf8byZo2lQ6AP+4y35KvawDlqkJ8?=
- =?us-ascii?Q?gxqe13EDfEc/sE+l0gLNAj0nDBX1VWHeirI9Zt9S6AgDV568mhfknbv++Gm7?=
- =?us-ascii?Q?uBHbkR9mGPln2bwRUMwJDjyWBwznUAYbvBh4wxLkl/Y6GOwxUo+dfb7TWgDw?=
- =?us-ascii?Q?Qt9S/19Pm0rP5p+kML6xmvPi+nXC16BAKswQw74H/yl9Iz3a4VqMdnPP7Njd?=
- =?us-ascii?Q?a5ElSCCQkKGXt9fvBOdUGn7T30hMVU3zI1rBh2musG8J58iZkLqwGijdkln1?=
- =?us-ascii?Q?JNDuQPdmLifpqcUjJol4u+g9reBykEeoNGvPDZ/i8Nf0Qi1effrzegr1QZel?=
- =?us-ascii?Q?M5tdl1x5s1v0hhD6tF0vIZ7Q31rOsfprmHI2BLPbf2sShVIa0uzaowx5NKVZ?=
- =?us-ascii?Q?YIg4hihWXTGoxt2wTeh5K5K6aCmnEMnHvaNriDVvKNk+3F02BXZwBxapfCu6?=
- =?us-ascii?Q?FX905d8QxCwsll6IH18lx7zvW3EW0mS7ZgdI/gja5qWGF/z4977Adz4U+Lup?=
- =?us-ascii?Q?18FII3blESyOGMePAhNfrVJZc9Wb8Rapu4XYaBdcSL+Tuo/Pgl42AmqOxTSm?=
- =?us-ascii?Q?6rxMsOzNrupbQ9cMoo9aMvPF5Pk4vb2sU9b21cPNGlVSDGeCrC7YUlrgn2yS?=
- =?us-ascii?Q?yN3RXkNOclxsVRrQIv/V+OugYDOJa4T4vVR1STHMVKgHCRn5xPcBdeUd9z3E?=
- =?us-ascii?Q?WcsQoghr8f+T8gmjSpixp5/1hTz6CBG9HEA/UpsoEzmeoQGvWWgWfd6saJ9w?=
- =?us-ascii?Q?sU7o1m7obDbTbtgQHoHGj5Yy9+39p6RnCCCLJFKVw/5Uxo6cee4x/nayppVt?=
- =?us-ascii?Q?kZmMnlWpkdQTIvCX8/urhgjjHd8W7+8tZqG++jT9Emy8i9NR4SM/dLbhRAhM?=
- =?us-ascii?Q?8JXkHLYkAa+dJvfO/TF4wd1Zmeu6UFk3395776eU7I04UZr7udc4b/tH3gpC?=
- =?us-ascii?Q?iRpy9fIh/sYIzULhAlFTdyugQWQT3UbfkiNFHzns2Lb1S8j1ZG9aNfIAhSTW?=
- =?us-ascii?Q?3ClgnBPCsKalpI7H89SQWByNlcfU0qH0G7sPQg8/BH3+hiTAWbnctlpwDnXq?=
- =?us-ascii?Q?N3cx/Ig8w92j/WS0sXRrRoGOM706Y2aUt9javifIjjM0ffLp3uuKeUx9N2Zq?=
- =?us-ascii?Q?IkQ5ztNPyu6DgyxFVVWxbzWkDmAvUg1Qhpty2ROI4UCqIpVvlbX/EuBu/0Ch?=
- =?us-ascii?Q?atLRC7GP4UjSk/tX9fmWVAsM4737SvKFLiZ03/1yPDARL24SLcJYkIQEEj+g?=
- =?us-ascii?Q?Os8jL8ov6xNIO/FIiHOPKVLsXnroVdBg+hDiRBi+ULZF5djThHxENrtWpFx5?=
- =?us-ascii?Q?/qYxVNhLRROWHQF6cxg4jT9OnY6YmvpV5OpRyxbytLOoV+733sXeYH68ThwU?=
- =?us-ascii?Q?a8iR25cfgGf0ncLUvWiZnB9re9OcJh8=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?p5UYyb4lQurlpn2J6oYapMoSwH+HGG8q1bytAfDayyQfzjfxcmzBaveNyQsY?=
+ =?us-ascii?Q?beTFesyzh6Oer1TBgk74Cvg57IlSlRVQOs12gm9Sx7a59Z1rdTocbdkbNwdA?=
+ =?us-ascii?Q?jmYWrnYzErhLLhv+2/YsPyB0W2CEE4AqTbxHCwbaYEbs3M+XyzFkcjlwfNkm?=
+ =?us-ascii?Q?h73FJjh7HPGaH7E5ilrVG4YkEPDH9p7yhB+B58sP4yB/nt2Kk87IHK+O4W2/?=
+ =?us-ascii?Q?SRwp05XigYGw4l3IOxwBJe2MMbHe7cKEmPhTOXdGMpD0Ni12yETdB17R9tN/?=
+ =?us-ascii?Q?lyj6RDRZrq9pF8dU9gVclV8gqz9x2PdqAo4f3SASZ2ad6DYQ+rbmRAMtCwN+?=
+ =?us-ascii?Q?/mPkwPUyYs0cLmtgh36deB88t7w9CE/8/vxVVSkC0SD89fZ2qVoAgWp3ZlCz?=
+ =?us-ascii?Q?Fe4YqYp3wQhtOScoK909pkHC1Ek8iexd/UXQF1EhdEr/cll9P+oJwdwlw+jn?=
+ =?us-ascii?Q?13K9X8wBWhXtUdhy0T338lyXGJg5UySbU73C9NfHVzL77q+vragdfZU6xai0?=
+ =?us-ascii?Q?vAwvV6IGsAbH9V8A+QO27RhuJp4zMaw1mBmjGwPNou1DkP/mhoz1v3EkzB5c?=
+ =?us-ascii?Q?hWK+M2jNo419ffsQBTGXMMSyy2oqfAPkDE2IZt7siltRjMvu35cUjuLxBe5h?=
+ =?us-ascii?Q?H4jyfSYi9k28CAuj0RogPupCfOKPaBofyl56tv6eIITrnKyUAaJZq/JQKKYY?=
+ =?us-ascii?Q?+LXMGBJyTGMncCmH0Th/DFPrsRy8S+h8NTyaP87tcj8z2UJ6A1GwoB7Ki48K?=
+ =?us-ascii?Q?bCoXk0X3XuiNyeYiwPvJnmzbzR8mfmtvNOEgbzwWO95v5MbsGny36evAQcQl?=
+ =?us-ascii?Q?+6/KGX7wshayEYDgFaFVo8A3r6rZz4rtldWB8312gKv4a5zPxSZCMqUeR3tv?=
+ =?us-ascii?Q?HOoku7WJ99geKfsUc2iEplm0nmx+u6jTL0BZn68b9UD/A92GNhPiEOx8au24?=
+ =?us-ascii?Q?bfLJdWK635Wtkj+UFJlINkAIUk+kc9Fg2rczaI+6m8nbFvLogEVfJPRvhebI?=
+ =?us-ascii?Q?P98YQoLXuRa1tMiM1oE5bPQK1uWNEZ2759MJxxAPyVfUJnafYr6kS4+IRtZm?=
+ =?us-ascii?Q?bt1SoctDkSvV5lC3zJ5DYkuEo2XdPgLAfkBFk4oVAszlWjmc4fPpviEPclRt?=
+ =?us-ascii?Q?SEEvbx6hZjQmDzZRqtN07Ypx644uZOh7gkxVKp8cheFxZZ7LowVKoRKGl2+2?=
+ =?us-ascii?Q?MTHzRXHuC5CYTBGD/E/nu1x4WZZtV1moG6BMwhf7rogILco1u4b+39tqqxc5?=
+ =?us-ascii?Q?vuVKPp+yrbhXytm2lu1vPGhFGf2U5dFGY5zuEDOdoP02VQaUoY9Cw/d6h015?=
+ =?us-ascii?Q?IGCLbChjvjOcb0wLNzl1vYI8yylQpvVAuWUubBV0/AOmoJCsiL1oWA9Eu8bg?=
+ =?us-ascii?Q?3GilxbbHYFEthAfhRlNXWmzuVP0bTD9GB13UO5qeu96RWXI97YQE4BYmCpY0?=
+ =?us-ascii?Q?wAYfhdaQ4yI/ESwl7sdXOirwrDD3jCgWv2PnJRKuqZbPTmY4NQ5Z5XW/tpqz?=
+ =?us-ascii?Q?GYFh6Xaqo3+4EUEPwMd5CFAXQTC4NTIN1xPWpvD6Bv66Go7FQCqGohoUH1FT?=
+ =?us-ascii?Q?gW2sCWOCLhHJQZcqyBtHVH6+Y8nlshf4dc4zEt5gmWXjLUZdCUo5Uvlsskhm?=
+ =?us-ascii?Q?rGiPrMpvweAuYzq33lWuOv8CLbcm9303XZ+9tRMkAsOgl+QLXRNxfA1BzYlp?=
+ =?us-ascii?Q?QmSffwNnOA1MtkBiivgQxeMfL5o3YmxeafXvBHDFAWQsWW2H7lPXrQTGtLsa?=
+ =?us-ascii?Q?1zLGQZT7h/oQGgpKCXZd3sbfwgUFu2k=3D?=
 X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 44c5c26e-b3de-4414-3da7-08df4fb59fa9
+X-MS-Exchange-CrossTenant-Network-Message-Id: bd372149-d905-4adb-5b48-08df4fb5a101
 X-MS-Exchange-CrossTenant-AuthSource: DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 14:15:59.7751
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 14:16:02.0096
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: y/1QNd/NYeL6QlY65IG36gdx+bfsF3fTjbRqdMH2o7CH2Vd8F2T5+0VN+sAzz/RFhwAg5l2D/rycLzj0lmCKWJCZLXO9y7q3gIrROJTQyqw=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4PR10MB5272
+X-MS-Exchange-CrossTenant-UserPrincipalName: TzIoON64QOWap5UiYFdUe38fQ3Shp8oP7mKBWDWAzk2BRLJypN1NhxtITmLBpG1MEJIMUn0p82OeKf9FawCmdwrZ8MsY0Y2PeecDTYt0QJU=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR10MB6619
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Tue, 01 Dec 2026 14:16:09 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25257
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Tue, 01 Dec 2026 14:16:19 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25258
 Content-Type: text/plain; charset="utf-8"
 
-This series changes two things in the CI test setup.
+The lavacli container was only built by a schedule with
+LAVACLI_CONTAINER set. Also build it when a pipeline with
+LAVACLI_CONTAINER set is run from the web UI, so that a changed image
+can be built before it is used.
 
-1. zstd instead of xz for the deployed wic images (patches 1-2)
+Such a pipeline only builds the container. The hidden job
+.skip_for_lavacli_container holds the rule that skips the other jobs,
+and every job with its own rules starts with it. This also applies to
+schedules with LAVACLI_CONTAINER set: they no longer run the builds and
+tests.
 
-The wic images were compressed with xz -9 in deploy-cip-core.sh after
-the build, and every LAVA job decompresses the image again. Isar now
-produces wic.zst images directly (IMAGE_FSTYPES), and the deploy step,
-the wic-partitions archive, the reproducible build check and the LAVA
-templates use zstd. Decompression is about 4.5 times faster (qemu-arm:
-2.2 to 2.8 s with xz, 0.5 s with zstd) for almost the same size
-(qemu-amd64 +0.7 %, qemu-arm +0.5 %, qemu-arm64 +7 %). The deploy
-script now also fails on missing artifacts instead of passing silently.
-The deployed artifacts change from *.wic.xz and *-wic-partitions.tar.xz
-to *.wic.zst and *-wic-partitions.tar.zst.
+The shared "latest" image is only built from the default branch, and a
+build with an empty LAVACLI_TAG is refused. If "latest" is requested on
+another branch, the job lavacli-container-refused fails with a hint to
+set LAVACLI_TAG instead of running an empty pipeline.
 
-2. A Python generator for the LAVA job definitions (patches 3-9)
+Signed-off-by: Quirin Gylstorff <quirin.gylstorff@siemens.com>
+---
+ .gitlab-ci.yml             | 34 ++++++++++++++++++++++++++++++++++
+ .reproducible-check-ci.yml |  2 ++
+ 2 files changed, 36 insertions(+)
 
-submit_lava.sh built the LAVA jobs by editing templates with sed, grep
-and envsubst. The templates were not valid YAML, what job a chain of
-edits produces was hard to tell without running a test, and errors
-only showed up in LAVA. The new scripts/lava_jobs.py replaces the text
-editing with Jinja2 (python3-jinja2). It renders one template per kind
-of job (tests/templates/jobs), which includes the blocks of the LAVA
-actions (blocks/) and the shell commands of the negative tests
-(steps/). tests/templates/jobs.yml lists the tests, the targets and the
-values that differ per test and target. A variable without a value
-stops the generator with an error instead of leaving a placeholder in
-the job. The generator parses the rendered job with PyYAML before it
-writes it, and is covered by unit tests
-(python3 -m unittest discover -s tests/lava_generator), which now run in
-CI. The command line of submit_lava.sh is unchanged.
-tests/templates/README.md explains how a job is built, with examples
-for adding a test.
-
-Jinja2 is used for the composition, because includes, conditions and
-parameters of a block replace the sed and grep line counting, and
-StrictUndefined catches missing values. The generator uses PyYAML
-(python3-yaml) because it is the YAML parser
-of the LAVA server and dispatcher (lava_common/yaml.py: yaml_safe_load
-and yaml_safe_dump on top of PyYAML's SafeLoader/SafeDumper), so the
-jobs are parsed and written the same way LAVA reads them. It needs
-python3-yaml and python3-jinja2 in the lavacli image. To publish and
-test the new image without replacing the shared image, the image tag is
-configurable (LAVACLI_TAG, default "latest"), the image can be built
-from a web pipeline with LAVACLI_CONTAINER set, and such a pipeline only
-builds the image.
-
-Open points:
-- Feedback on the generator design (templates + jobs.yml + small rule
-  functions) is welcome before it replaces the old templates.
-- The "latest" lavacli image has to be rebuilt with python3-yaml and
-  python3-jinja2 before the LAVA test jobs of this series can run.
-  submit_lava.sh says so if they are missing.
-
-Changes since v1:
-- Drop the test-only patch that pointed CI at a branch image tag.
-- secure-boot-mismatch-keys works for every release again (trixie keys,
-  bookworm keys on trixie), as in the old script.
-- initramfs-crash only runs on qemu-amd64 and corrupts /dev/{{ disk }}5
-  instead of /dev/sda5. The file name of the kernel-panic job has the
-  target.
-- lava_jobs.py reads jobs.yml once, handles empty keys, rejects values
-  of the wrong type, exits with code 3 for a test that does not run on
-  the target, and is executable.
-- submit_lava.sh checks for python3-jinja2 and python3-yaml and says to
-  rebuild the lavacli image if they are missing.
-- repro-tests.sh writes the compression difference and Not-Reproducible
-  to diffoscope_output.txt and still compares the partitions after a
-  corrupt archive.
-- deploy-cip-core.sh fails if a no-kernel build has no tarball;
-  deploy-zstd.yml is not added twice and has its own header.
-- A web pipeline for the lavacli container on a branch other than the
-  default one with the tag latest now fails with a hint
-  (lavacli-container-refused).
-- Move "install packages non-interactively" before the generator.
-- Reword commit messages, shorten the Dockerfile subject, describe the
-  behaviour changes of the generator.
-- Restructure doc/README.lava-testing.md and tests/templates/README.md.
-
-Testing:
-- Pipeline on an earlier version of this series (lavacli image under a
-  branch tag, before the review fixes and the added CI job): all builds
-  and all 38 LAVA test jobs passed.
-  https://gitlab.com/cip-project/cip-core/isar-cip-core/-/pipelines/3138151=
-008
-- Unit tests pass at every patch from patch 7 on.
-
-Quirin Gylstorff (10):
-  ci: deploy zstd compressed wic images
-  scripts/deploy-cip-core: fail on missing artifacts
-  ci: make the lavacli image tag configurable
-  ci: allow building the lavacli container from a web pipeline
-  scripts/Dockerfile.lavacli: add Jinja2 and YAML, pin to trixie
-  tests/templates: install packages non-interactively
-  scripts: add a Python LAVA job generator with Jinja2 templates
-  scripts/submit_lava: generate the LAVA jobs with lava_jobs.py
-  doc: describe the LAVA job generator
-  tests/templates: do not fail the test for an expected swupdate failure
-
- .gitlab-ci.yml                                |  61 ++-
- .reproducible-check-ci.yml                    |  16 +-
- doc/README.lava-testing.md                    |  90 +++-
- kas/opt/deploy-zstd.yml                       |  19 +
- scripts/Dockerfile.lavacli                    |   4 +-
- scripts/deploy-cip-core.sh                    |  51 ++-
- scripts/lava_jobs.py                          | 395 ++++++++++++++++++
- scripts/repro-tests.sh                        |  49 ++-
- scripts/submit_lava.sh                        | 227 +---------
- tests/lava_generator/lava_test_helpers.py     |  37 ++
- .../lava_generator/test_lava_branch_names.py  |  64 +++
- tests/lava_generator/test_lava_cli.py         | 210 ++++++++++
- tests/lava_generator/test_lava_core.py        | 284 +++++++++++++
- tests/lava_generator/test_lava_fragments.py   | 126 ++++++
- tests/lava_generator/test_lava_mcom_jobs.py   | 123 ++++++
- tests/lava_generator/test_lava_qemu_jobs.py   | 240 +++++++++++
- tests/lava_generator/test_lava_quoting.py     | 103 +++++
- tests/templates/IEC_template.yml              |  79 ----
- tests/templates/M-COM-x86.yml                 |  54 ---
- tests/templates/README.md                     | 293 +++++++++++++
- tests/templates/blocks/boot/login.yml.j2      |  18 +
- tests/templates/blocks/boot/mcom.yml.j2       |  32 ++
- tests/templates/blocks/boot/qemu.yml.j2       |  22 +
- .../blocks/boot/qemu_noprompt.yml.j2          |  15 +
- .../blocks/command/restart_tpm.yml.j2         |  21 +
- .../templates/blocks/command/start_tpm.yml.j2 |  14 +
- .../deploy/downloads_postprocess.yml.j2       |  25 ++
- .../blocks/deploy/firmware_image.yml.j2       |  14 +
- tests/templates/blocks/deploy/mcom.yml.j2     |  17 +
- tests/templates/blocks/deploy/mcom_swu.yml.j2 |  18 +
- tests/templates/blocks/deploy/swu.yml.j2      |  16 +
- tests/templates/blocks/deploy/tmpfs.yml.j2    |  30 ++
- tests/templates/blocks/header/mcom.yml.j2     |  29 ++
- tests/templates/blocks/header/qemu.yml.j2     |  35 ++
- tests/templates/blocks/test/iec.yml.j2        |  19 +
- tests/templates/blocks/test/monitor.yml.j2    |  17 +
- .../blocks/test/swupdate_apply.yml.j2         |  26 ++
- .../blocks/test/swupdate_check_ustate.yml.j2  |  26 ++
- .../blocks/test/swupdate_inline.yml.j2        |  30 ++
- .../test/swupdate_mcom.yml.j2}                |   8 +-
- tests/templates/jobs.yml                      | 202 +++++++++
- tests/templates/jobs/iec.yml.j2               |  22 +
- tests/templates/jobs/secure_boot.yml.j2       |  25 ++
- .../jobs/secure_boot_negative.yml.j2          |  22 +
- tests/templates/jobs/swupdate.yml.j2          |  50 +++
- tests/templates/jobs/swupdate_negative.yml.j2 |  19 +
- .../secureboot_corrupt_rootfs_steps.yml       |  10 -
- tests/templates/secureboot_negative_test.yml  |  84 ----
- tests/templates/secureboot_template.yml       |  70 ----
- .../secureboot_unsigned_bootloader_steps.yml  |  10 -
- .../secureboot_unsigned_kernel_steps.yml      |  10 -
- .../templates/steps/corrupt_partition.yml.j2  |  11 +
- tests/templates/steps/corrupt_rootfs.yml.j2   |  16 +
- tests/templates/steps/corrupt_swu.yml.j2      |  15 +
- .../steps/corrupt_swu_artifact.yml.j2         |  18 +
- tests/templates/steps/no_postprocess.yml.j2   |  10 +
- tests/templates/steps/same_uuid.yml.j2        |  18 +
- .../steps/unsigned_bootloader.yml.j2          |  16 +
- tests/templates/steps/unsigned_kernel.yml.j2  |  16 +
- .../swupdate_corrupt_swu_artifact_steps.yml   |  12 -
- .../templates/swupdate_corrupt_swu_steps.yml  |   9 -
- tests/templates/swupdate_negative_test.yml    |  94 -----
- .../swupdate_reboot_without_confirm.yml       |  48 ---
- tests/templates/swupdate_same_uuid_steps.yml  |  12 -
- tests/templates/swupdate_template.yml         | 135 ------
- 65 files changed, 3019 insertions(+), 892 deletions(-)
- create mode 100644 kas/opt/deploy-zstd.yml
- create mode 100755 scripts/lava_jobs.py
- create mode 100644 tests/lava_generator/lava_test_helpers.py
- create mode 100644 tests/lava_generator/test_lava_branch_names.py
- create mode 100644 tests/lava_generator/test_lava_cli.py
- create mode 100644 tests/lava_generator/test_lava_core.py
- create mode 100644 tests/lava_generator/test_lava_fragments.py
- create mode 100644 tests/lava_generator/test_lava_mcom_jobs.py
- create mode 100644 tests/lava_generator/test_lava_qemu_jobs.py
- create mode 100644 tests/lava_generator/test_lava_quoting.py
- delete mode 100644 tests/templates/IEC_template.yml
- delete mode 100644 tests/templates/M-COM-x86.yml
- create mode 100644 tests/templates/README.md
- create mode 100644 tests/templates/blocks/boot/login.yml.j2
- create mode 100644 tests/templates/blocks/boot/mcom.yml.j2
- create mode 100644 tests/templates/blocks/boot/qemu.yml.j2
- create mode 100644 tests/templates/blocks/boot/qemu_noprompt.yml.j2
- create mode 100644 tests/templates/blocks/command/restart_tpm.yml.j2
- create mode 100644 tests/templates/blocks/command/start_tpm.yml.j2
- create mode 100644 tests/templates/blocks/deploy/downloads_postprocess.yml=
-.j2
- create mode 100644 tests/templates/blocks/deploy/firmware_image.yml.j2
- create mode 100644 tests/templates/blocks/deploy/mcom.yml.j2
- create mode 100644 tests/templates/blocks/deploy/mcom_swu.yml.j2
- create mode 100644 tests/templates/blocks/deploy/swu.yml.j2
- create mode 100644 tests/templates/blocks/deploy/tmpfs.yml.j2
- create mode 100644 tests/templates/blocks/header/mcom.yml.j2
- create mode 100644 tests/templates/blocks/header/qemu.yml.j2
- create mode 100644 tests/templates/blocks/test/iec.yml.j2
- create mode 100644 tests/templates/blocks/test/monitor.yml.j2
- create mode 100644 tests/templates/blocks/test/swupdate_apply.yml.j2
- create mode 100644 tests/templates/blocks/test/swupdate_check_ustate.yml.j=
-2
- create mode 100644 tests/templates/blocks/test/swupdate_inline.yml.j2
- rename tests/templates/{swupdate-test-action-M-COM.yml =3D> blocks/test/sw=
-update_mcom.yml.j2} (80%)
- create mode 100644 tests/templates/jobs.yml
- create mode 100644 tests/templates/jobs/iec.yml.j2
- create mode 100644 tests/templates/jobs/secure_boot.yml.j2
- create mode 100644 tests/templates/jobs/secure_boot_negative.yml.j2
- create mode 100644 tests/templates/jobs/swupdate.yml.j2
- create mode 100644 tests/templates/jobs/swupdate_negative.yml.j2
- delete mode 100644 tests/templates/secureboot_corrupt_rootfs_steps.yml
- delete mode 100644 tests/templates/secureboot_negative_test.yml
- delete mode 100644 tests/templates/secureboot_template.yml
- delete mode 100644 tests/templates/secureboot_unsigned_bootloader_steps.ym=
-l
- delete mode 100644 tests/templates/secureboot_unsigned_kernel_steps.yml
- create mode 100644 tests/templates/steps/corrupt_partition.yml.j2
- create mode 100644 tests/templates/steps/corrupt_rootfs.yml.j2
- create mode 100644 tests/templates/steps/corrupt_swu.yml.j2
- create mode 100644 tests/templates/steps/corrupt_swu_artifact.yml.j2
- create mode 100644 tests/templates/steps/no_postprocess.yml.j2
- create mode 100644 tests/templates/steps/same_uuid.yml.j2
- create mode 100644 tests/templates/steps/unsigned_bootloader.yml.j2
- create mode 100644 tests/templates/steps/unsigned_kernel.yml.j2
- delete mode 100644 tests/templates/swupdate_corrupt_swu_artifact_steps.yml
- delete mode 100644 tests/templates/swupdate_corrupt_swu_steps.yml
- delete mode 100644 tests/templates/swupdate_negative_test.yml
- delete mode 100644 tests/templates/swupdate_reboot_without_confirm.yml
- delete mode 100644 tests/templates/swupdate_same_uuid_steps.yml
- delete mode 100644 tests/templates/swupdate_template.yml
-
+diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml
+index de7acb78..619cc44b 100644
+--- a/.gitlab-ci.yml
++++ b/.gitlab-ci.yml
+@@ -46,9 +46,17 @@ default:
+     - export AWS_SECRET_ACCESS_KEY=3D$AWS_SECRET_ACCESS_KEY
+     - export DISTRO_APT_PREMIRRORS=3D$DISTRO_APT_PREMIRRORS
+=20
++# A pipeline with LAVACLI_CONTAINER set only builds the lavacli container,
++# see lavacli-container. Every other job starts its rules with this one.
++.skip_for_lavacli_container:
++  rules:
++    - if: $LAVACLI_CONTAINER
++      when: never
++
+ .build_base:
+   stage: build
+   rules:
++    - !reference [.skip_for_lavacli_container, rules]
+     - if: $CI_COMMIT_TAG
+       when: never
+     - if: $CI_PIPELINE_SOURCE =3D=3D "schedule"
+@@ -375,6 +383,7 @@ build:qemu-amd64-secure-boot-buster:
+   extends:
+     - .build_base
+   rules:
++    - !reference [.skip_for_lavacli_container, rules]
+     - if: $CI_COMMIT_TAG
+       when: never
+     - if: '$CI_PIPELINE_SOURCE =3D=3D "schedule" && $CI_RUN_UNSTABLE'
+@@ -426,6 +435,7 @@ build:qemu-arm-base-sid:
+   extends:
+     - .build_base
+   rules:
++    - !reference [.skip_for_lavacli_container, rules]
+     - if: $CI_COMMIT_TAG
+       when: never
+     - if: '$CI_PIPELINE_SOURCE =3D=3D "schedule" && $CI_RUN_UNSTABLE'
+@@ -476,6 +486,7 @@ build:qemu-arm-base-forky:
+   stage: test
+   image: $CI_REGISTRY_IMAGE/lavacli:$LAVACLI_TAG
+   rules:
++    - !reference [.skip_for_lavacli_container, rules]
+     - if: $CI_COMMIT_TAG
+       when: never
+     - if: $CI_PIPELINE_SOURCE =3D=3D "schedule"
+@@ -801,6 +812,7 @@ test:qemu-arm-swupdate-apply-same-image-swu:
+   extends:
+     - .test-cip-core
+   rules:
++    - !reference [.skip_for_lavacli_container, rules]
+     - if: $CI_COMMIT_TAG
+       when: never
+     - if: '$CI_PIPELINE_SOURCE =3D=3D "schedule" && $CI_RUN_UNSTABLE'
+@@ -842,6 +854,7 @@ test:qemu-arm-IEC-sid:
+   extends:
+     - .test-cip-core
+   rules:
++    - !reference [.skip_for_lavacli_container, rules]
+     - if: $CI_COMMIT_TAG
+       when: never
+     - if: '$CI_PIPELINE_SOURCE =3D=3D "schedule" && $CI_RUN_UNSTABLE'
+@@ -941,6 +954,7 @@ cve-checks:
+   script:
+     - scripts/run-cve-checks.sh
+   rules:
++    - !reference [.skip_for_lavacli_container, rules]
+     - if: '$CI_PIPELINE_SOURCE =3D=3D "schedule"'
+       when: never
+     - when: manual
+@@ -965,4 +979,24 @@ lavacli-container:
+     - buildah build -f scripts/Dockerfile.lavacli -t $CI_REGISTRY_IMAGE/la=
+vacli:$LAVACLI_TAG .
+     - buildah push $CI_REGISTRY_IMAGE/lavacli:$LAVACLI_TAG
+   rules:
++    - if: '$LAVACLI_TAG =3D=3D null || $LAVACLI_TAG =3D=3D ""'
++      when: never
++    # The shared "latest" image is only built from the default branch
++    - if: '$LAVACLI_TAG =3D=3D "latest" && $CI_COMMIT_BRANCH !=3D $CI_DEFA=
+ULT_BRANCH'
++      when: never
+     - if: '$CI_PIPELINE_SOURCE =3D=3D "schedule" && $LAVACLI_CONTAINER'
++    # Manual build: Run pipeline in the web UI with LAVACLI_CONTAINER set
++    - if: '$CI_PIPELINE_SOURCE =3D=3D "web" && $LAVACLI_CONTAINER'
++
++# lavacli-container refuses to overwrite "latest" from another branch than=
+ the
++# default branch. Say so instead of running an empty pipeline.
++lavacli-container-refused:
++  stage: build
++  image: debian:trixie
++  tags:
++    - small
++  script:
++    - echo "lavacli:latest is only built on $CI_DEFAULT_BRANCH, set LAVACL=
+I_TAG to build on $CI_COMMIT_REF_NAME"
++    - exit 1
++  rules:
++    - if: '$LAVACLI_CONTAINER && $LAVACLI_TAG =3D=3D "latest" && $CI_COMMI=
+T_BRANCH !=3D $CI_DEFAULT_BRANCH'
+diff --git a/.reproducible-check-ci.yml b/.reproducible-check-ci.yml
+index 29e771ca..74cb1b13 100644
+--- a/.reproducible-check-ci.yml
++++ b/.reproducible-check-ci.yml
+@@ -23,6 +23,7 @@
+   tags:
+     - large-rootless
+   rules:
++    - !reference [.skip_for_lavacli_container, rules]
+     - if: $CI_PIPELINE_SOURCE =3D=3D "schedule" && $REPRODUCIBLE_BUILDS
+   script:
+     - deploy_rb_artifacts() {
+@@ -56,6 +57,7 @@
+     - large
+   stage: test
+   rules:
++    - !reference [.skip_for_lavacli_container, rules]
+     - if: $CI_PIPELINE_SOURCE =3D=3D "schedule" && $REPRODUCIBLE_BUILDS
+   variables:
+     GIT_STRATEGY: none
 --=20
 2.56.0
 
