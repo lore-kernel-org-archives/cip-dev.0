@@ -1,46 +1,42 @@
 Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.23624.1796163760870518284
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.23310.1796163795887001191
  for <cip-dev@lists.cip-project.org>;
- Tue, 01 Dec 2026 14:22:41 -0800
+ Tue, 01 Dec 2026 14:23:16 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@nabladev.com header.s=dkim header.b=SibrEITS;
+ dkim=pass header.i=@nabladev.com header.s=dkim header.b=Nls4Q//5;
  spf=pass (domain: nabladev.com, ip: 178.251.229.89, mailfrom: pavel@nabladev.com)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C952C109597;
-	Tue, 01 Dec 2026 23:22:34 +0100 (CET)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1260410EBFD;
+	Tue, 01 Dec 2026 23:23:08 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1796163755;
+	s=dkim; t=1796163790;
 	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=hCHLtH5lKWZjfvBuQ9NV7J6lXBXTnRiWgXf/IFt9I7o=;
-	b=SibrEITSlxZo0LyGR+ryQ4fuqsEzizizQ28/F0DOr+B4TY+orgetzYOBAoR5y0A9FCCTxN
-	NptkcDXcBvIt+zqrthaGrdsXLS5rk8H9qIHtwfPZh9UlHvMPbI6sLV9TPoatRAryrreTKn
-	Yj9MpiG4RjbT+klsrYb/tYE6K1cYEfeyMPsQCv76L+RLSwpaVa/7CsLDAe5k4S1koGZ8Nn
-	NqlzEEAGjLJeu13rflEAkZ37cV7z/FiwRtqvvreJpR3XY++jB0+yp1DYdvd6fUSzkUGRzH
-	NLV8v9TFL8jit4uuRxaom8b1BDb1NIIFt3KysDxholTuC4n5MYHiNmLYSjN8uQ==
-Date: Tue, 1 Dec 2026 23:22:33 +0100
+	 in-reply-to:references; bh=mJJ+3FptKxj1PGoXYHa/5NJJ2GsIPYCDCg2ULizxNZs=;
+	b=Nls4Q//5ilY5KIbmYThmTYDGRS1I5lUTw4kIJ43nOW8QxnyyzSe8GX2NDp61Y5jQ31tf3+
+	CVgJ2YbCoZeCLU2dVtQnN7tg41qY7kOaX3qoVA8KmMjyopnkjJIkHA/XZKZ5i9ZFX22NtU
+	DIif7ublx5w2fh6u7FL7YrDr83jCiqkabjEV2Qi9zJuQCeCRuFyk1zLebv144DMx+XVHtN
+	LGDfxzp+0Q6EGOKj+jzwJx/TvoPqRnGM4HDpxySbAq29gYRsxK0PGymAQ5mJgJg2G3xwd/
+	X61I5P1h7uhkM12cjGBSstfkCKWB1ApwPFwC8wZBtkq4qBSDisXY8OvXYamakA==
+Date: Tue, 1 Dec 2026 23:23:07 +0100
 From: Pavel Machek <pavel@nabladev.com>
-To: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-Cc: cip-dev@lists.cip-project.org,
-	Nobuhiro Iwamatsu <nobuhiro1.iwamatsu@toshiba.co.jp>,
-	Pavel Machek <pavel@nabladev.com>,
-	Biju Das <biju.das.jz@bp.renesas.com>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	tomm.merciai@gmail.com
-Subject: Re: [PATCH 6.1.y-cip 00/12] Renesas: Backport audio and serial
+To: Claudiu Beznea <claudiu.beznea@tuxon.dev>
+Cc: nobuhiro.iwamatsu.x90@mail.toshiba, pavel@nabladev.com,
+	cip-dev@lists.cip-project.org
+Subject: Re: [PATCH 5.10.y-cip 00/11] Renesas: Backport audio and serial
  support
-Message-ID: <aw9IqW92KoN44VZ9@duo.ucw.cz>
-References: <20261126155321.3834347-1-tommaso.merciai.xr@bp.renesas.com>
+Message-ID: <aw9Iy1D081MeDS0s@duo.ucw.cz>
+References: <20261126152553.1298561-1-claudiu.beznea@tuxon.dev>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="VjXzkYAFvcGpLtQg"
+	protocol="application/pgp-signature"; boundary="ecz/9UIQj81El1zF"
 Content-Disposition: inline
-In-Reply-To: <20261126155321.3834347-1-tommaso.merciai.xr@bp.renesas.com>
+In-Reply-To: <20261126152553.1298561-1-claudiu.beznea@tuxon.dev>
 X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Tue, 01 Dec 2026 22:22:42 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25270
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Tue, 01 Dec 2026 22:23:22 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25271
 
 
---VjXzkYAFvcGpLtQg
+--ecz/9UIQj81El1zF
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
@@ -49,12 +45,15 @@ Hi!
 
 > This series switches the rz-ssi driver to use cyclic DMA. Along with
 > it a DMA fix was added. This fix needs to be applied after the rz-ssi is
-> switched to use cyclic DMA, to avoid any regression. This series add also
-> rspi suspend/resume support.
+> switched to use cyclic DMA, to avoid any regression.
 >=20
 > For bisectability reasons, this series needs to be applied on top of
-> series https://lore.kernel.org/all/20261126154747.3832917-1-tommaso.merci=
-ai.xr@bp.renesas.com/
+> series https://lore.kernel.org/cip-dev/20261126152204.1297798-1-claudiu.b=
+eznea@tuxon.dev/T/#t.
+>=20
+> I tried to limit the number of patches per series. Please let me know
+> if this needs to be further improved and will consider it for the
+> future sumissions.
 
 This looks okay to me.
 
@@ -66,14 +65,14 @@ comments.
 Best regards,
                                                                 Pavel
 
---VjXzkYAFvcGpLtQg
+--ecz/9UIQj81El1zF
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCaw9IqQAKCRAw5/Bqldv6
-8qXqAKCAH38aJ2F/zspp9pLrMdksVqvK0QCgulMauVlvE5HL4ATW7ECoZdBIkA4=
-=G6oG
+iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCaw9IywAKCRAw5/Bqldv6
+8k5fAKCzerAmUGkpIcNIXJaEgbj4gGWcNQCePZ+YjzqI3h4Q649JDKqXXu3p9U8=
+=rAy+
 -----END PGP SIGNATURE-----
 
---VjXzkYAFvcGpLtQg--
+--ecz/9UIQj81El1zF--
