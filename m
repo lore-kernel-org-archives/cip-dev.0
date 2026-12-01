@@ -1,203 +1,466 @@
-Received: from AM0PR02CU008.outbound.protection.outlook.com (AM0PR02CU008.outbound.protection.outlook.com [52.101.72.63])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.7123.1796115239705154923
+Received: from mo-csw.securemx.jp (mo-csw.securemx.jp [210.130.202.135])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.7166.1796115579354759763
  for <cip-dev@lists.cip-project.org>;
- Tue, 01 Dec 2026 00:54:00 -0800
+ Tue, 01 Dec 2026 00:59:40 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@siemens.com header.s=selector2 header.b=GqC/x+kx;
- spf=pass (domain: siemens.com, ip: 52.101.72.63, mailfrom: jan.kiszka@siemens.com)
+ dkim=pass header.i=shivanand.kunijadar.v45@mail.toshiba header.s=key2.smx header.b=R4TeS11y;
+ spf=pass (domain: mail.toshiba, ip: 210.130.202.135, mailfrom: shivanand.kunijadar.v45@mail.toshiba)
+DKIM-Signature: v=1;a=rsa-sha256;c=relaxed/simple;d=mail.toshiba;h=From:To:CC:
+	Subject:Date:Message-ID:References:In-Reply-To:Content-Type:MIME-Version;i=
+	shivanand.kunijadar.v45@mail.toshiba;s=key2.smx;t=1796115576;x=1797325176;bh=
+	h+Z4VX/2FBY0MaxJe0tDXe8Gcd8BakgOHGhHNV56TkU=;b=R4TeS11yKteeivVYflkTjWkD5yQm/9
+	p0ClcbU5zXhQ3LJX6RV+asESe3BjiImAip121NFc/L9hiWthVgqyjeA3MggIbVmvGKBZPg1WAg34f
+	NsMbydxg9kmgeZkyKkDKL3irmQAlkSQgEHMna6A14t/3J2QtlLLtONnVun9neYiA+QnoVYbmFUAgq
+	R7p8nXGkysZ/YQMMoLvJNBpCPn5vpeE6ZML4widTuaP6cU4i8bYj+OK914JdhGqUKnZWjrG5uG0ta
+	5V0TMOGi3tcI7qxasGCPuUTSyozJn3KZiNp7O20aU6og6bFWwh94PQJytTvRREwoNxodLkhTm+A1/
+	e7/Q==;
+Received: by mo-csw.securemx.jp (mx-mo-csw1801) id 6B18xZ1x1307874; Tue, 1 Dec 2026 17:59:36 +0900
+X-Iguazu-Qid: 2yAbofA4lKAtxRxMd8
+X-Iguazu-QSIG: v=2; s=1; t=1796115575; q=2yAbofA4lKAtxRxMd8; m=LI/qosSRDyXSEZRAg7Kcip0nkZRY8Mq0SS9w3lo0VOc=
+Received: from imx12-a.toshiba.co.jp (unknown [38.106.60.135])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	 id 4jdvw72hkGz1xnx; Tue,  1 Dec 2026 17:59:34 +0900 (JST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HShrTJhkOCQPH4MBVpkqc4Gpc58joNnCizvPzogDcC8OyPns2ocSwZ7azivCSBRSqiy/oN0tzhaWys1Sl76VUCsFQp7fha2r6/BwEkpsNmuy3g8NcHTvbdRVkDKsX/9dCGqDcxIKRfNKjexujgg03het0Fj/2AtVs4YH5Z7nulOK6DYjyI+BOwZdNPi/6PTG9XK1RIAjVGGWCpFQzTP7Njti7AiFlDq3G77FsYLZrjkhVuiQjE2dPGPF7J4TCG9LUPc45jyITJTSLDnw6IsdGlFoOCFmr/bhjvNGC510GQBJhk4pMhf2f3SpqDR+rhAjspTXrs+H7+YSb8LM7QcRBg==
+ b=m4TNPKuBxFI7p2kknfjvAZVZFpdBmBIjRCrkITppYQ62CEgLRiJvUMrjy9AWjeLG33vtTCc8ZncG/KuiNNjzNac+pxGHQfwVsOAZPrZIucb0JmPVR+WnVrh1cm7UzmMd/5Mjq+zsGChfPwh3DuY/4sUity4rSOqro7YQXGC7TGUiju58df4Jdj+qJ3c9b71rUx7DOa3fsCNwglpxUOOFVF9I03LKx8yRMkbf0mzq3GaU+86cq+7Rovm4qMhxkscgx3b0MLAxZgjI9cr8UJd8xbSCj0bvE1WjM0eZyiboEcUtGEqydqLTEX3kUTz0LoajLHpXu1iuSjO0vCEU5ytw7w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fsv4jentxSeL/Kry3A/M+3bGevVRPG87B2dnFEeUPkI=;
- b=IAjVnIe3cC0zgbVab21vHTlCGMmN8I+32kllmAc9VjbJXrV7BSctLvNrwBPDq8QN+3wpFHMvFFmt7RZa6zQhUiS7NzeiaG32wiKPSxQ2CDj6Bw5NL4/t3Gof+4FQfgP5A/0l7Y9y2RmYEATZOd5OUgR7HVL7h4WyN0c5OPUH+RFCELR/pwKRzuTyWO4ChjK7rx6IPwaArBuRWup/XS2YBaVfIUH5ekzZNcLVHvTqxT+fDJ9sXUGwrbAR7jEWiDYlXe8j1mC5zv4Qf91tHcCwDrUHujSAu3n/Q+9SxX/a/e3YiYsa0r6YpcRIRdv9dWc3qzphUQIwRYMIEoKzAVx5wQ==
+ bh=YmfLG1zdgx0tErNLtJqWWrBJLG+FuvntSP5L1qbwKBM=;
+ b=yftY4DTfox1mf5mfZA7qz9xUH8lhpCwziL/mYsvCGX+0UXKhIj2akwbWIowkR0OZ3xEfdJ+R78rRl8CCuX61/OMJMdiKejvY8z59t1K/dpCUpNI5swj4klxzcR1mJ8w+lcwFfwS1Mtl2W+19yyymhKciwxidM1Hfr8Ezm7EXgk8aXU5fYbBdnaM4HNK8udI/Pj/V2+k50FbQrSO2VSFnPAnvlOFEukV9FkPK/A24SHG87TVKicqUg1OE4zlO1wO4LiXP7QaRhehSpsU59r9degQaTPYeSYaf1zmE5pHCpmANWO2f2k4UiwTDLr4VXrXm9xcxUn6LRQ7fdgvmnxtBDw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
- dkim=pass header.d=siemens.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fsv4jentxSeL/Kry3A/M+3bGevVRPG87B2dnFEeUPkI=;
- b=GqC/x+kxGY1DtOmjqJHsyKbBTsKzZJYISdikQuRPL9q4R7OWq84Rvv4M6djGSoAtq5q8tHve5tlZ80z3IhIpKfuyFudouFtaqNX5OdH2J6J70w7WTAANFCnSeRJTjN/MDikhh1gvptCGDb3zsMhGnV0Q/l32mpZ1LuGZxuIDYMN6BPbfWNSJ4eUQ7iP1Mf42yNcC/B+2B43QHrHqBIqw6JIeVhWymNU7FSP1Hi1VKQpSsHvgEjqSHLCT8EPUnoXXYl7u7Hac8i3TWS0l6Qr13LGvxjFiDC1BAxXUqMSvqOP+dU3zCVDkuR5sfiUl3/mGrm0ZazWkBgsEHJNNqHWtDA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=siemens.com;
-Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:785::10) by AM0PR10MB3522.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:153::23) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 08:53:55 +0000
-Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::fbce:789a:27cf:d1e]) by AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::fbce:789a:27cf:d1e%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 08:53:55 +0000
-Message-ID: <28a952b5-f14e-4567-94b2-40d812f33799@siemens.com>
-Date: Tue, 1 Dec 2026 09:53:54 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [isar-cip-core][PATCH v3 0/3] Add out of tree signing for swu
- files
-To: alexander.heinisch@siemens.com, cip-dev@lists.cip-project.org
-References: <20261112133819.251598-1-alexander.heinisch@siemens.com>
-From: Jan Kiszka <jan.kiszka@siemens.com>
+ smtp.mailfrom=mail.toshiba; dmarc=pass action=none header.from=mail.toshiba;
+ dkim=pass header.d=mail.toshiba; arc=none
+From: <shivanand.kunijadar.v45@mail.toshiba>
+To: <chris.paterson2@renesas.com>
+CC: <cip-dev@lists.cip-project.org>, <kumar.dinesh.h95@mail.toshiba>,
+        <kazuhiro.hayashi.f74@mail.toshiba>,
+        <adithya.balakumar.f33@mail.toshiba>
+Subject: RE: Review request for AWS s3 artifacts lifecycle policy & add
+ forky/sid OVMF keys to lava docker
+Thread-Topic: Review request for AWS s3 artifacts lifecycle policy & add
+ forky/sid OVMF keys to lava docker
+Thread-Index: Ad14Duo8+d8o2LadRE+SqxEZ03CrqwJYm7OA
+Date: Tue, 1 Dec 2026 08:59:31 +0000
+X-TSB-HOP2: ON
+Message-ID: <TY3PR01MB11075DA23D3E5E9D24E4917BFC54D2@TY3PR01MB11075.jpnprd01.prod.outlook.com>
+References: <TY3PR01MB1107531C6E4E9400A3F5AFAA6C5792@TY3PR01MB11075.jpnprd01.prod.outlook.com>
+In-Reply-To: <TY3PR01MB1107531C6E4E9400A3F5AFAA6C5792@TY3PR01MB11075.jpnprd01.prod.outlook.com>
+Accept-Language: en-US
 Content-Language: en-US
-Autocrypt: addr=jan.kiszka@siemens.com; keydata=
- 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
-In-Reply-To: <20261112133819.251598-1-alexander.heinisch@siemens.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0253.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:f5::7) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:785::10)
-Return-Path: jan.kiszka@siemens.com
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=mail.toshiba;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TY3PR01MB11075:EE_|OSOPR01MB12299:EE_
+x-ms-office365-filtering-correlation-id: 599dd1e0-373e-45c7-36bd-08df4f896a2e
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|10070799003|366016|1800799024|23010399003|11063799006|5023799004|261009223027099003|18002099003|13003099007|8096899003|56012099006|10067099003|261021123027099003|261102123227099003|261026140227099003|261021121427099003|261026121527099003|261028144727099003|261022075727099003|261022105027099003|261022115727099003|38070700021|22082099003;
+x-microsoft-antispam-message-info: 1MfzqyocFrkvQztUzSL/7JoYxg/gqGEolm6FBLcC8b71neTe0a0L1vtT66JHpSoB6tDK92piLfJWgMYjnt5q4jjPkpDdpq1mwhBFaXkGrN1IudaNuBvMN+xYug2FjA4RRMd6uzFgEECLb4GQjW/BSaFUnuc9OTYkgCA7XEQjsxjZjt1xXdlWX6TiyAkTm8P49cRK+oEtXf1zsawXrPTgC67SBd6ts96qgXsOj2ifjFlMfBb3BuYTgpl1SG9Uhde373NoeQxRYGd6hDDyA2lI11OGf9I4hQb4swd4acm6bFcKH/1Sdp4DOhki0MMdbpGcAGRn7ejJCJTEehJ0MHz8S2lCOSnYudzQUpW0v8dFy3b1Fnmkg2Eqh9/okEyyrDl77TFEpC5/ck+B5amyjVn1VCU2YiPRwylT8dSQt7O8qVmWmyKO0kZ7qmoHHf08pBNhkYegH2h7ZKL8rXtVZCKIllXZAAyeA4+4LWaCXTkOCpX1djzBP+QbmYuV4pjtEzMlL5qabDwRYtzrXlsV/HAukZGVml2kQYUKJQPEoUCQ0ndhZmeJmwCeMx+FHeSJaYFS8o1IEUBqy+7iTJPue5BobdL18+Z5UK1UOFkPaOHcRUQoCkbMB9/167Z7v9pcau1vDaGg4kMASAq7MP/wIUToFqQeg6aEnfYE7HsGLB2fRUhipTqk2bZOa2OGaeEuoOnQ
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:ja;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY3PR01MB11075.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(10070799003)(366016)(1800799024)(23010399003)(11063799006)(5023799004)(261009223027099003)(18002099003)(13003099007)(8096899003)(56012099006)(10067099003)(261021123027099003)(261102123227099003)(261026140227099003)(261021121427099003)(261026121527099003)(261028144727099003)(261022075727099003)(261022105027099003)(261022115727099003)(38070700021)(22082099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 2
+x-ms-exchange-antispam-messagedata-0: =?iso-2022-jp?B?VEpGOUs4TTMzWXE5S1dPSjZMaGo5UkUvTStjZFJUZVkvb1o0QXJEeGhH?=
+ =?iso-2022-jp?B?aGwwRmwrdS96Sld0cERocnQzdmR1SVNaeEI1b1pLQ0RxQzRYTGFVVENx?=
+ =?iso-2022-jp?B?YURWWjdyVkd2NnJGSWVEWUpLOHQzeWJtRkR6eGw0M1dZa0pqUFhSdHFL?=
+ =?iso-2022-jp?B?MTJzK294ZC9BRlM0TjV4WTZmekt6RkJtQW1UZzJ0R0tzUUVBZFFsSGdy?=
+ =?iso-2022-jp?B?eklYUGlMajFZdGFBZ1p0alA1WWozcklVaHJYUWU5WTdDYWRYN2FHMUZ2?=
+ =?iso-2022-jp?B?cW9oOVMvcE1SMmRjNDFKNW9mSm5FZ3RKV2VaVFBlSjF5OGFYV0x0dExs?=
+ =?iso-2022-jp?B?ei9MWWhwM1p0Rk1zTFpibENKdC9oK2kwd3VlUTFBYlYrcWFjUDV6aUpL?=
+ =?iso-2022-jp?B?SjcxYUFPL1l0VHMyL2lZTy9XNVNmWVRRb2xqY20yUnBhVE94NDlIcHBj?=
+ =?iso-2022-jp?B?R1pza3I1cW9wdndOYXRmeHZXWjNPdGFsTDhEVnA5Zzg0S05PSFFLVzBn?=
+ =?iso-2022-jp?B?STM4UFhUOFJnanhpblFKTCtvYUsyUDIxekFLZHZyd01MV3FMNG9wWW1H?=
+ =?iso-2022-jp?B?ZHlPaE1qYzZ4WTJFWkRCdWF2TS9TZGpyYVZ6UHRaSXZqcDE0S21yNDl0?=
+ =?iso-2022-jp?B?NENoaHVVL3VtelJKZjE3Sm5XOVVrbnMralhEVnhYM2ZYT3h3THhEZmgz?=
+ =?iso-2022-jp?B?VWF0VUYzUzVKN1BBbWdrbEV0aHlnTGNUampPVlBVL3VZcGpmZ3QwQ0d0?=
+ =?iso-2022-jp?B?NW5ySlNkRHFvODBqc3VuZTk0OXJDM2l6Wkt0bE4xWGxJdlhEcUhZc3Jn?=
+ =?iso-2022-jp?B?MEMvbFdDanNKRUdGSFJ1Zk9GL2N0Y2l4QmtBL1VDWXIzYzJ0VFd2Wk1B?=
+ =?iso-2022-jp?B?M1pJUWx6RytQSlA0ZzRjRldsRm96QjBKYVRUYVJuUGtHZ0NhWi9YME1t?=
+ =?iso-2022-jp?B?bktFM2tzUjgzQXJyRXdIRFBqaVJNRWFjN0c4R25UZkNRMEN6a1ZPTDJF?=
+ =?iso-2022-jp?B?VmF2UHNnTndyV0hZb0F4bEJTOTNhNTVVNi8rNTFCUTh4aklJekZUQlJa?=
+ =?iso-2022-jp?B?d3E4QmNkNFdnOFFhQlBmS1Vhdm42dnpqYmczSnBlUXlFR2wvTUxaSjU4?=
+ =?iso-2022-jp?B?MXkzaGUrTDhLWkkxSlByVUx1aUd6RzJ5aEsrKzZqSDZKUWtvbVIwYzJR?=
+ =?iso-2022-jp?B?VXVYaEYxS2l3VzlPR2YxY1QxVmhOUzR2Zkh4eEV5bFBBYXVGc2hIbnEx?=
+ =?iso-2022-jp?B?R3N2SHljRlltRnR5R1lzZTZxeHcwTHlSRFg5YlJmenF5OUxZRURteFJR?=
+ =?iso-2022-jp?B?QTZFRE14UFJCTzM1OGQwWGw1Ry9jMVNMWlo1dE44NC94V1E5TXF2UUNP?=
+ =?iso-2022-jp?B?WXovSytnTWQzc2M0VUQrOE1McjZZYWhjaUpKODJvVnlhNzEzVW5lSGVN?=
+ =?iso-2022-jp?B?NCs0cXJOcTRobVdKOFppRE1ubG9HYWFIU2lIQXR3RHJ0MUZNR2d4aGtQ?=
+ =?iso-2022-jp?B?c3ZjbW9FY0ZmYklOUWp2cU16L1dZdlpsYmFzcEZnUy9tY2VHTzlEZHBo?=
+ =?iso-2022-jp?B?b3VvblVYRUhtbzcyd3RYRG5yNFZFbVlKMTgzYWtKQ0d3dFVWZTdUVmNs?=
+ =?iso-2022-jp?B?aFhQODJVQ2VRcVY1UG80RTZuY3JYbFFLTVlKWFRkOWE1Zi9Pc0xINzd2?=
+ =?iso-2022-jp?B?OGpQQ0k4MXNvZEwwc1UyVzlwd1VJaTdoRG9Ca2dBV0tNWkprbWVoK2NL?=
+ =?iso-2022-jp?B?Zk5mQkJxa2tqVnkvT2tqSkcySG5XMWE4WldjVE9lVWlHdnpNOVdEbEp0?=
+ =?iso-2022-jp?B?Z0x4cFhUMnowVXJLdmp6NTEveVN5MGJGS0s2a3NBNGIyUjBzT0Q1dTV1?=
+ =?iso-2022-jp?B?Zk9xR25GVjBLNXp3V1U4WmovOGc1V3R1aVlRWG1jRUpzZDQ4aTFDdFRI?=
+ =?iso-2022-jp?B?UjBCbWJjdVJyQXBFUTNNaktsVmFIRWpFd0pIMFNoL3FISlVTVDBYNDBi?=
+ =?iso-2022-jp?B?Y0pZdm8rT0tpYlcwYWxia3RmUkxkNmsyN0UwaWpySFZKTkJuNWdxRW1k?=
+ =?iso-2022-jp?B?NEgxaW54MmxnZ1VodVFLZ2puZ29TdGJwWFlTbzc4Z0p1V1JydVJ2d21h?=
+ =?iso-2022-jp?B?OG8vRFY2aisrK2RnRnU3YVFkTWpxOURTT0JMOFY3ckJQb205dUQxQnVU?=
+ =?iso-2022-jp?B?VVI3WkNBeDJ3UFBHSW5ydDZ0RURaWFo5eUR3OUhubndQQXZyZU1KSlk4?=
+ =?iso-2022-jp?B?VzMxZFBHTGY0QWo4YU5rd3pIKzJwY0wrdndPbDBxNlRlcHl3QmEySXpD?=
+ =?iso-2022-jp?B?cy9LeFd0QWdHbmlCak1lUWtZNjlyWnlMbUtOdGRsY0Q5LzJBVDh2VkZp?=
+ =?iso-2022-jp?B?RmxGc0RJWkppejNyeWx1czdNeERadDh1SGdKT0UzcjNiWXFYZXhiNjU4?=
+ =?iso-2022-jp?B?SCtQSXhhRW1PdVQ0SjJTUW5pd3BsZnczaFpJUFpWbGlDKzVCWE9PaTFG?=
+ =?iso-2022-jp?B?YW1Xd05yc2pnWWp0Vy9Ua2dFcXpiRzRLWTZzYmhQdnFhbWhDMXVrTzk1?=
+ =?iso-2022-jp?B?blY0T2dZMWlJVDZHbkgyenFSRW9EemRQYjVPSjJaQnR0Ynpx?=
+x-ms-exchange-antispam-messagedata-1: NlJTBnXx1ByVGPZquhQ1R8gDUlLcjQkQAcUAobHixd7BQrO2frBqMiFJ
+Content-Type: multipart/alternative;
+	boundary="_000_TY3PR01MB11075DA23D3E5E9D24E4917BFC54D2TY3PR01MB11075jp_"
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|AM0PR10MB3522:EE_
-X-MS-Office365-Filtering-Correlation-Id: af920835-387b-4733-7fbb-08df4f88a1b2
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|6133799003|18002099003|22082099003|55112099003|10067099003|11063799006|56012099006|261102123227099003|261021123027099003|261026121527099003|261022105027099003|261021121427099003|261026140227099003|261009223027099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info: vasjvMnLgUlne29NgWHfY5V+NLSen4NafN0fz320asC84c/itOdCpO7t/o7DtPYZnn7LC2lVJdXsiSybgBTDxqqg8dbJumjPJyNPOgs4HjTb9fXVfa4xACdAjs1WhxO2Mxk8XFd9kH8TSatm100+cfrO//7fiTrGzfiZUNZsMOR/csLYHEob0TuTxMWAl1OdP1KTxBrszAV6JfmzmcEd7bV9Tbc2KfWu5Bk34OgYU4363luSGKmPJALOWwqA2yDtDRwDzTnPH1OSK0rov31GXKLvkghc8wNqlOFSDWywTVDDa+AxNOIol8ycum6zyB4PFfd97e2O7A/7jj4uAgKEbpcp51XYyN/2If5KE91OoleZcEraqWXeveko4albhELKFWE5HwGqhJA/j8XQ79Degc6uI5et9/c31Ia1lQmdN9kmFQNoegCZZtLDycv6GAaMPlmCQ/6r9wdM2Si/KxhdkGhMIBBuiRD2Am2dyWuMpW4wNJRpDpeOa5gjHK22BW7M9DBViIDgnrHCPYbGepxeR0wR4YWbBx/UhPppk8t2zIBw3oG33zaBN7ujvbMS1nAJZqjU7ZX0i7KtWtdCQdEfai1cKY/b2LjSyBrNtQgYM/YP9AathP5XM90FaJoNfpOz
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(6133799003)(18002099003)(22082099003)(55112099003)(10067099003)(11063799006)(56012099006)(261102123227099003)(261021123027099003)(261026121527099003)(261022105027099003)(261021121427099003)(261026140227099003)(261009223027099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cEFKMmVFRTlodmsyMnJmbmFlUmJSWEo4Vi9yMWxwSkdNdllORWFKS2ZKQ1JT?=
- =?utf-8?B?bXJsQUZiWFB4T3lOUTBkVGFGdWR0WEF6dkNaeXZXZC82aVB0V20rRHZxVnhD?=
- =?utf-8?B?anNwcWVWRUtlRXU2QVdxM21MN054aDZIUFZFclVTQXFBOGp1M1FqQjRwWm4r?=
- =?utf-8?B?T29mTXBKdTUzbU44ZFNRTldURHZMS1o3RmkvZ2pzRzdUeWVNYVgycmhRL0J4?=
- =?utf-8?B?OGR3L05XSFpZLzQ2VUdjdzcxVklxNFNFdU1yajBuVEY2ZDgxWVZ4VWlhTGlw?=
- =?utf-8?B?eWkrRFlHcVY3YTlHdFBkYU1Qc3BNVVp0c2ZpQnM4RExITmUrSzhJSjhJMjU2?=
- =?utf-8?B?L2E2b2plZ3N1TUdWV1ZQZ082djY4RUoySU5TQVBFMGJGelg1N20xSjZWd1Z0?=
- =?utf-8?B?ZVFDMVIzZ3BnR3doQUNxaHdYV3RpQUdLVFFFcERRc0FLRURuK2Rtcmo2d0Ew?=
- =?utf-8?B?ZlJyQWJtaDhrUFZvZXNDU0xGNThZSVFUK2RyS3I1SnBrMkV0UkJBdm9GRkh5?=
- =?utf-8?B?MXJaNm9GNGdoa0pVQVpseE1nWGNkZys4SC9JRXlXL3RxMTErWFM4YlZRelUr?=
- =?utf-8?B?a1IyN3RVOGtjVGsvWTBleHhJMG10QjZaV1hnb1dzYkZNenFNUVlUUndUcjJF?=
- =?utf-8?B?MjJHWERWT09KVXlPb2N4VzVkSkVRQWFtb2J3MUpOL3oyMXhxYXZZdWQrWVpQ?=
- =?utf-8?B?eWtFZ1hXSW1QK0VyNDc2WGIrYmI4ek5sUUlJdytFYXp5Y2U5N3dWYVR3Tmwv?=
- =?utf-8?B?ZkpvVEdpYi9PMFZvQ1NpbWxWSEthZ2VjeTZGYXluZE5jckd6Rkx3cTNiWWZH?=
- =?utf-8?B?ZjJOdzgwL1gzL3pWdWtqTGQvakFFYjh5Vi9VbGV2dE5DV2Mxd3BOaFVKclZv?=
- =?utf-8?B?OU0zeU0rcW1ycFZkWjJmTnRLaExTVmIrRTJNcEJ5SWJQZjRPZEFoRzJuYjEz?=
- =?utf-8?B?VERuNGNOZlA0bTNrbncvd2tlSVJ4T3FVUjBTYU92bHZYNDFJUHB4V0tHNzZz?=
- =?utf-8?B?ZUZ2VTRhZTNlQkUyV1A3R2F2dUZhYlIxQ3kzaW9OdHQwWWt0Q3FuMlhMckhh?=
- =?utf-8?B?NFV1QWF6clh5ZlViOW1vZExJWENwcVlEaVFRenZBc2FVL0c1NitCenduNEkr?=
- =?utf-8?B?UXI3OVYxR0J1c1JFT1VXRkFMT1d0WEwxMDhWYU15Uk54SmFhZ0FadHl0Q2pw?=
- =?utf-8?B?d2QwSTFGVmg4dGM2MGs1b3gwSjJVNWVUL3lOQ1YyUm0vWVU4OXVFa1RleldY?=
- =?utf-8?B?WXdvQUlRMDNHWE9aS1QzRFEveWlOYjFQVFhjK3lqNVZHZGVnbERMR2tjLzVu?=
- =?utf-8?B?R3VEQzFGd3ZGanRLSHd0aDR5QXpqSVJ5RTk1VEZ6WSthWmpIa0ZvMWFleEZC?=
- =?utf-8?B?Y1IrTHdVNEJNbWN3YzRXeDJNUHl6dkExZ0VKUzcrRCt0bUVVYnptWHZpRjYx?=
- =?utf-8?B?dWk3SFJzWnphb2E4SytwS3pvblFJTnZkcDYyd3RWcFdrTmo0aStEUjdQSkx0?=
- =?utf-8?B?WWplTlJ2S3l1dUJqSTQ0bEEzYWVRcXl2ZzN1ZWp4b2JUUWlMU01UU25ZN2RE?=
- =?utf-8?B?ZjBlWDRSeHRCSHpURUVqN1pzdUIya01YZFF2VFdQLzMwQTY5Nk5WOGlBV21P?=
- =?utf-8?B?NlFLSUIvbXFYNTNKT1p2Y2d3RDQ3UXBRdkNnaWMxeUg3VEwrbzBFWXZqYWlS?=
- =?utf-8?B?Mm5uc1FWT2lseStxcVdpQWJ5UjlkMG1xNEo0MktCSmVucWxCSGNyblpDTGt0?=
- =?utf-8?B?OWZyalh0akhtOVZzRTBxZUh5RjM5RmdXc1NoZTNRcFRGR1hVR1M5aDF1OWFE?=
- =?utf-8?B?aTRpN2dzc0J4WGRiSkI2eUV5bzdMekpDTWNwZkJyLy9ISE5hUmlkdjY5dnNq?=
- =?utf-8?B?bzQzZ0tpVUgrK2QwZGZqTHo1Skx4K2VEUlVDY0c5TUtDVVh3b3RqaHBNYkJ0?=
- =?utf-8?B?Rlo1NVc3U0RJS1Mya29xSHhCUUNGck1odEtRK2d0VlZPUlNRdmZ3Vkxmc09M?=
- =?utf-8?B?aXJ6VmVsSnQzaTBZVm12QW9YWWpQS3JrWmVNVEFuSmw5SzlacG5IWmxHZmpQ?=
- =?utf-8?B?MkEwMnpoNldyTHB5enRJcjlrWGFaUXBxZU1wL0lvOUpJa3JwMGtDZWY0eC9C?=
- =?utf-8?B?RUJ6d3lPbHFMbWNTWkljUWVQYU5rUDVGVmh3VWdQZHhleFRtSkU5aldvZlRS?=
- =?utf-8?B?V3RpMHl4aHRGeUdRUllQWWVkUTVSVVJna3luQmJsQ1Y0WmJXQjBYNzlDbnVQ?=
- =?utf-8?B?ZFRlZDhORU5GNXNabHNadWVBNDMvOE44amZYMWZXTGxQdThPck1abjk2WVEw?=
- =?utf-8?B?Q25mRjQydG1pWTU2UlJBbUlvNHVzdDRzeUxCTjdsN1JxRURCZGpxUT09?=
-X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: af920835-387b-4733-7fbb-08df4f88a1b2
-X-MS-Exchange-CrossTenant-AuthSource: AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+X-Exchange-RoutingPolicyChecked: CL9G3wRaDkdQgCHRRg8vQgFpeRsAfO39Tqjncl9Sa5TOkgXro6qLqOxNIAPiCxuAt/UeK/ZKOInrs/1FY8dMkQb00MPlpo4ZHQ1mS7NDP5R8D5jQhswSRuKRfXnBFP90Ki3W/obVDM/n7ZJxCLqJUTfHglnwcomM5GHhDgtvxCr6pcVEuTcEDUlqJULzfNdCyWJZCe1oHCEvfWLQI/c33o7Rml62BifaNQQ2OZZBguOLoEp899IZyfX/1iXyiuX9HDb8nygZoQO3Ma34GIBoLg8jOUdGNlElxy45Phjv35vE3pMV+YQF3+87hXSL3llviBY2TAbs/mxat7B8zfanfg==
+X-OriginatorOrg: mail.toshiba
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 08:53:55.7518
+X-MS-Exchange-CrossTenant-AuthSource: TY3PR01MB11075.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 599dd1e0-373e-45c7-36bd-08df4f896a2e
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 08:59:31.9739
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jXmrB+o8AqbNxyhcnAZBMoTHPSm/BuiGccE0heH+F1wSdRs/jI5pM09KLSiBsy97LbF/gIHt49ZFZ7gAKAENMQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR10MB3522
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: f109924e-fb71-4ba0-b2cc-65dcdf6fbe4f
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: BhbYnYPgAPKAOoL/AJwlvufjhVxyr7nGvS6TAgV2gyNdB35E2BUBT68OvXCeHuD5+Yx6W0pv+nx0w4k+u8oZNHi78dW2aoSsJpvqSNUNZjzKpe0zp042bBZ+8DTjwl7h
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSOPR01MB12299
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Tue, 01 Dec 2026 08:54:09 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25248
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Tue, 01 Dec 2026 08:59:49 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25249
 
-On 12.11.26 14:38, alexander.heinisch@siemens.com wrote:
-> From: Alexander Heinisch <alexander.heinisch@siemens.com>
-> 
->   Following up a request from [1] I added scripts to sign existing SWU files out of tree.
->   A rework of the existing sign-swu-cms was needed to allow reuse in out of tree signing.
-> 
->   The script interface is:
->       sign-swu.sh [OPTIONS] SWU_FILE [-- SIGNER_SCRIPT [SIGNER_ARGS...]]
-> 
->   where the SIGNER_SCRIPT interface follows:
->       SIGNER_SCRIPT [SIGNER_ARGS...] SIGNEE SIGNED
-> 
->   SIGNEE and SIGNED are provided by sign-swu.sh
-> 
->   1: https://lists.cip-project.org/g/cip-dev/message/24534
-> 
-> Changes in V3:
->   - Made scripts posix compliant and changed shebang to /bin/sh
-> 
-> Changes in V2:
-> 
->   - Fixed indentation to tab
->   - Fixed (single) trailing whitespace
->   - Added out-of-tree signing to README.signing.md
-> 
-> Alexander Heinisch (3):
->   sign-swu-cms: Refactor signing script to be reusable for out of build
->     signing.
->   swupdate: Add out of tree signing script for swu files.
->   README.signing: Added section on out-of-tree signing for updates.
-> 
->  doc/README.signing.md                         |  42 ++++++
->  .../swupdate-signer/files/sign-swu-cms        |  84 +++++++++--
->  scripts/sign-swu.sh                           | 132 ++++++++++++++++++
->  3 files changed, 248 insertions(+), 10 deletions(-)
->  mode change 100644 => 100755 recipes-devtools/swupdate-signer/files/sign-swu-cms
->  create mode 100755 scripts/sign-swu.sh
-> 
+--_000_TY3PR01MB11075DA23D3E5E9D24E4917BFC54D2TY3PR01MB11075jp_
+Content-Type: text/plain; charset="iso-2022-jp"
+Content-Transfer-Encoding: quoted-printable
 
-Thanks, applied.
+Hello Chris,
 
-Jan
+Gentle reminder.
 
--- 
-Siemens AG, Foundational Technologies
-Linux Expert Center
+I would appreciate it if you could review the details and provide your feed=
+back and thoughts on the same.
+
+Thanks & Regards
+Shivanand K
+From: kunijadar shivanand(=1B$B#T#S#I#P=1B(B DITC_DIT-OST)
+Sent: Thursday, November 19, 2026 3:46 PM
+To: Chris Paterson <chris.paterson2@renesas.com>
+Cc: cip-dev <cip-dev@lists.cip-project.org>; dinesh kumar(=1B$B#T#S#I#P=1B(=
+B DITC_DIT-OST) <kumar.dinesh.h95@mail.toshiba>; hayashi kazuhiro(=1B$BNS=
+=1B(B =1B$BOB9(=1B(B =1B$B""#D#I#T#C!{#C#P#T=1B(B) <kazuhiro.hayashi.f74@ma=
+il.toshiba>; balakumar adithya(=1B$B#T#S#I#P=1B(B =1B$B#D#I#T#C!2#D#I#T=1B(=
+B-=1B$B#O#S#T=1B(B) <adithya.balakumar.f33@mail.toshiba>
+Subject: Review request for AWS s3 artifacts lifecycle policy & add forky/s=
+id OVMF keys to lava docker
+
+Hello Chris,
+
+Hope this message finds you well.
+
+I would appreciate your feedback on the following issue and merge request (=
+MR) at your convenience.
+
+
+  1.  issue: CI: Pipelines can race test
+https://gitlab.com/cip-project/cip-core/isar-cip-core/-/work_items/134
+
+For this issue, the CI pipeline is already configured to upload artifacts t=
+o the AWS S3 bucket using the CI_PIPELINE_ID.
+
+As a result, a large number of artifacts may accumulate over time, leading =
+to unnecessary storage consumption and increased costs.
+To mitigate this, it would be beneficial to configure an S3 lifecycle polic=
+y that automatically deletes older artifacts after a defined retention peri=
+od.
+
+Could you please check whether such a lifecycle policy is already in place =
+and, if not, apply the appropriate settings if you have the necessary permi=
+ssions?
+Please ignore this request if the lifecycle policy has already been configu=
+red or any past artefacts needs to be maintained for some reasons.
+
+
+  1.  MR: Deploy OVMF for Debian sid & forky
+https://gitlab.com/cip-project/cip-testing/lava-docker/-/merge_requests/57
+
+The isar-cip-core project has already been updated to support Debian Forky =
+and Debian Sid based builds, along with minimal validation testing.
+This MR adds the required OVMF keys for Debian Forky and Sid to the LAVA Do=
+cker image, enabling the execution of Secure Boot (+security) tests within =
+the LAVA test environment.
+
+As this MR has been open for a considerable period, I would appreciate it i=
+f you could review the proposed changes and share your feedback when you ge=
+t time.
+
+Thanks & Regards
+Shivanand K
+
+--_000_TY3PR01MB11075DA23D3E5E9D24E4917BFC54D2TY3PR01MB11075jp_
+Content-Type: text/html; charset="iso-2022-jp"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
+osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
+//www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Diso-2022-=
+jp">
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Aptos;}
+@font-face
+	{font-family:"MS PGothic";
+	panose-1:2 11 6 0 7 2 5 8 2 4;}
+@font-face
+	{font-family:"\@MS PGothic";}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	font-size:11.0pt;
+	font-family:"Aptos",sans-serif;
+	mso-ligatures:standardcontextual;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:#0563C1;
+	text-decoration:underline;}
+p.MsoListParagraph, li.MsoListParagraph, div.MsoListParagraph
+	{mso-style-priority:34;
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:.5in;
+	font-size:11.0pt;
+	font-family:"Aptos",sans-serif;
+	mso-ligatures:standardcontextual;}
+span.EmailStyle20
+	{mso-style-type:personal-reply;
+	font-family:"Aptos",sans-serif;
+	color:windowtext;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-size:10.0pt;
+	mso-ligatures:none;}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+	{page:WordSection1;}
+/* List Definitions */
+@list l0
+	{mso-list-id:848561993;
+	mso-list-template-ids:1704758030;}
+@list l1
+	{mso-list-id:1550844552;
+	mso-list-template-ids:-1282013522;}
+@list l1:level1
+	{mso-level-start-at:2;
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;}
+@list l2
+	{mso-list-id:2081369457;
+	mso-list-type:hybrid;
+	mso-list-template-ids:-323867206 1074331663 1074331673 1074331675 10743316=
+63 1074331673 1074331675 1074331663 1074331673 1074331675;}
+@list l2:level1
+	{mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-.25in;}
+@list l2:level2
+	{mso-level-number-format:alpha-lower;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-.25in;}
+@list l2:level3
+	{mso-level-number-format:roman-lower;
+	mso-level-tab-stop:none;
+	mso-level-number-position:right;
+	text-indent:-9.0pt;}
+@list l2:level4
+	{mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-.25in;}
+@list l2:level5
+	{mso-level-number-format:alpha-lower;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-.25in;}
+@list l2:level6
+	{mso-level-number-format:roman-lower;
+	mso-level-tab-stop:none;
+	mso-level-number-position:right;
+	text-indent:-9.0pt;}
+@list l2:level7
+	{mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-.25in;}
+@list l2:level8
+	{mso-level-number-format:alpha-lower;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-.25in;}
+@list l2:level9
+	{mso-level-number-format:roman-lower;
+	mso-level-tab-stop:none;
+	mso-level-number-position:right;
+	text-indent:-9.0pt;}
+ol
+	{margin-bottom:0in;}
+ul
+	{margin-bottom:0in;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang=3D"EN-US" link=3D"#0563C1" vlink=3D"#954F72" style=3D"word-wrap:=
+break-word">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal"><span style=3D"font-size:12.0pt">Hello Chris, <o:p><=
+/o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:12.0pt"><o:p>&nbsp;</o:p></=
+span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:12.0pt">Gentle reminder.<o:=
+p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:12.0pt"><o:p>&nbsp;</o:p></=
+span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:12.0pt">I would appreciate =
+it if you could review the details and provide your feedback and thoughts o=
+n the same.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:12.0pt"><o:p>&nbsp;</o:p></=
+span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:12.0pt">Thanks &amp; Regard=
+s<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:12.0pt">Shivanand K<o:p></o=
+:p></span></p>
+<div>
+<div style=3D"border:none;border-top:solid #E1E1E1 1.0pt;padding:3.0pt 0in =
+0in 0in">
+<p class=3D"MsoNormal"><b><span style=3D"font-family:&quot;Calibri&quot;,sa=
+ns-serif;mso-ligatures:none;mso-fareast-language:JA">From:</span></b><span =
+style=3D"font-family:&quot;Calibri&quot;,sans-serif;mso-ligatures:none;mso-=
+fareast-language:JA"> kunijadar shivanand(</span><span lang=3D"JA" style=3D=
+"font-family:&quot;MS PGothic&quot;,sans-serif;mso-ligatures:none;mso-farea=
+st-language:JA">=1B$B#T#S#I#P=1B(B</span><span style=3D"font-family:&quot;C=
+alibri&quot;,sans-serif;mso-ligatures:none;mso-fareast-language:JA">
+ DITC_DIT-OST) <br>
+<b>Sent:</b> Thursday, November 19, 2026 3:46 PM<br>
+<b>To:</b> Chris Paterson &lt;chris.paterson2@renesas.com&gt;<br>
+<b>Cc:</b> cip-dev &lt;cip-dev@lists.cip-project.org&gt;; dinesh kumar(</sp=
+an><span lang=3D"JA" style=3D"font-family:&quot;MS PGothic&quot;,sans-serif=
+;mso-ligatures:none;mso-fareast-language:JA">=1B$B#T#S#I#P=1B(B</span><span=
+ style=3D"font-family:&quot;Calibri&quot;,sans-serif;mso-ligatures:none;mso=
+-fareast-language:JA">
+ DITC_DIT-OST) &lt;kumar.dinesh.h95@mail.toshiba&gt;; hayashi kazuhiro(</sp=
+an><span lang=3D"JA" style=3D"font-family:&quot;MS PGothic&quot;,sans-serif=
+;mso-ligatures:none;mso-fareast-language:JA">=1B$BNS=1B(B</span><span lang=
+=3D"JA" style=3D"font-family:&quot;Calibri&quot;,sans-serif;mso-ligatures:n=
+one;mso-fareast-language:JA">
+</span><span lang=3D"JA" style=3D"font-family:&quot;MS PGothic&quot;,sans-s=
+erif;mso-ligatures:none;mso-fareast-language:JA">=1B$BOB9(=1B(B</span><span=
+ style=3D"font-family:&quot;Calibri&quot;,sans-serif;mso-ligatures:none;mso=
+-fareast-language:JA"> =1B$B""=1B(B</span><span lang=3D"JA" style=3D"font-f=
+amily:&quot;MS PGothic&quot;,sans-serif;mso-ligatures:none;mso-fareast-lang=
+uage:JA">=1B$B#D#I#T#C=1B(B</span><span style=3D"font-family:&quot;Calibri&=
+quot;,sans-serif;mso-ligatures:none;mso-fareast-language:JA">=1B$B!{=1B(B</=
+span><span lang=3D"JA" style=3D"font-family:&quot;MS PGothic&quot;,sans-ser=
+if;mso-ligatures:none;mso-fareast-language:JA">=1B$B#C#P#T=1B(B</span><span=
+ style=3D"font-family:&quot;Calibri&quot;,sans-serif;mso-ligatures:none;mso=
+-fareast-language:JA">)
+ &lt;kazuhiro.hayashi.f74@mail.toshiba&gt;; balakumar adithya(</span><span =
+lang=3D"JA" style=3D"font-family:&quot;MS PGothic&quot;,sans-serif;mso-liga=
+tures:none;mso-fareast-language:JA">=1B$B#T#S#I#P=1B(B</span><span lang=3D"=
+JA" style=3D"font-family:&quot;Calibri&quot;,sans-serif;mso-ligatures:none;=
+mso-fareast-language:JA">
+</span><span lang=3D"JA" style=3D"font-family:&quot;MS PGothic&quot;,sans-s=
+erif;mso-ligatures:none;mso-fareast-language:JA">=1B$B#D#I#T#C!2#D#I#T=1B(B=
+</span><span style=3D"font-family:&quot;Calibri&quot;,sans-serif;mso-ligatu=
+res:none;mso-fareast-language:JA">-</span><span lang=3D"JA" style=3D"font-f=
+amily:&quot;MS PGothic&quot;,sans-serif;mso-ligatures:none;mso-fareast-lang=
+uage:JA">=1B$B#O#S#T=1B(B</span><span style=3D"font-family:&quot;Calibri&qu=
+ot;,sans-serif;mso-ligatures:none;mso-fareast-language:JA">)
+ &lt;adithya.balakumar.f33@mail.toshiba&gt;<br>
+<b>Subject:</b> Review request for AWS s3 artifacts lifecycle policy &amp; =
+add forky/sid OVMF keys to lava docker<o:p></o:p></span></p>
+</div>
+</div>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN">Hello Chris, <o:p></o:p></span>=
+</p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN">Hope this message finds you wel=
+l. <o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN">I would appreciate your feedbac=
+k on the following issue and merge request (MR) at your convenience.<o:p></=
+o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN"><o:p>&nbsp;</o:p></span></p>
+<ol style=3D"margin-top:0in" start=3D"1" type=3D"1">
+<li class=3D"MsoListParagraph" style=3D"margin-left:0in;mso-list:l2 level1 =
+lfo3"><span lang=3D"EN-IN">issue: CI: Pipelines can race test<o:p></o:p></s=
+pan></li></ol>
+<p class=3D"MsoNormal" style=3D"text-indent:.25in"><span lang=3D"EN-IN"><a =
+href=3D"https://gitlab.com/cip-project/cip-core/isar-cip-core/-/work_items/=
+134">https://gitlab.com/cip-project/cip-core/isar-cip-core/-/work_items/134=
+</a><o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN">For this issue, the CI pipeline=
+ is already configured to upload artifacts to the AWS S3 bucket using the C=
+I_PIPELINE_ID.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN">As a result, a large number of =
+artifacts may accumulate over time, leading to unnecessary storage consumpt=
+ion and increased costs.
+<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN">To mitigate this, it would be b=
+eneficial to configure an S3 lifecycle policy that automatically deletes ol=
+der artifacts after a defined retention period.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN">Could you please check whether =
+such a lifecycle policy is already in place and, if not, apply the appropri=
+ate settings if you have the necessary permissions?
+<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN">Please ignore this request if t=
+he lifecycle policy has already been configured or any past artefacts needs=
+ to be maintained for some reasons.
+<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN"><o:p>&nbsp;</o:p></span></p>
+<ol style=3D"margin-top:0in" start=3D"2" type=3D"1">
+<li class=3D"MsoListParagraph" style=3D"margin-left:0in;mso-list:l2 level1 =
+lfo3"><span lang=3D"EN-IN">MR: Deploy OVMF for Debian sid &amp; forky<o:p><=
+/o:p></span></li></ol>
+<p class=3D"MsoNormal" style=3D"text-indent:.25in"><span lang=3D"EN-IN"><a =
+href=3D"https://gitlab.com/cip-project/cip-testing/lava-docker/-/merge_requ=
+ests/57">https://gitlab.com/cip-project/cip-testing/lava-docker/-/merge_req=
+uests/57</a><o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN">The isar-cip-core project has a=
+lready been updated to support Debian Forky and Debian Sid based builds, al=
+ong with minimal validation testing.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN">This MR adds the required OVMF =
+keys for Debian Forky and Sid to the LAVA Docker image, enabling the execut=
+ion of Secure Boot (+security) tests within the LAVA test environment.<o:p>=
+</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN">As this MR has been open for a =
+considerable period, I would appreciate it if you could review the proposed=
+ changes and share your feedback when you get time.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN">Thanks &amp; Regards<o:p></o:p>=
+</span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN">Shivanand K<o:p></o:p></span></=
+p>
+</div>
+</body>
+</html>
+
+--_000_TY3PR01MB11075DA23D3E5E9D24E4917BFC54D2TY3PR01MB11075jp_--
+
