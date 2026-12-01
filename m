@@ -1,68 +1,82 @@
-Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.17808.1796149390268355258
+Received: from mta-65-227.siemens.flowmailer.net (mta-65-227.siemens.flowmailer.net [185.136.65.227])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.20116.1796154329784693243
  for <cip-dev@lists.cip-project.org>;
- Tue, 01 Dec 2026 10:23:10 -0800
+ Tue, 01 Dec 2026 11:45:30 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@nabladev.com header.s=dkim header.b=Ff1RKiR7;
- spf=pass (domain: nabladev.com, ip: 178.251.229.89, mailfrom: pavel@nabladev.com)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0719710D476;
-	Tue, 01 Dec 2026 19:23:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1796149383;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=XGrIae8LQqXw3WVMKjHyWYY+TpY5Yj+r+yqcsqBedp8=;
-	b=Ff1RKiR7YmK2Kw4oRllBwdScO9F300vukzRSc3NIZ3OD3WYro0jsPfYC6qg5Qa/VRCAH8q
-	V8Q022/38ptMJJfbnAzBiopJzI7Vyiw3nodASCwlACQcUuDbZQP0V8mN8wnvFQiJptjDm8
-	9xmeZPV+1ReD4tIfHxNcquFZrEaDJ/NRRxQBXhwVKavRNujQaad3uufaaV4093YX6zw3EH
-	PgCs7H/w0GiyFai/AWnH6fmvGkWXs4O9jZCuCKjXiTp9YefGRYbLrktTpIGkZzQ8mroSNu
-	Cwhrs1l0KOBFob0f67OcJp2k7ht7ntAz39douIG4+luprafoR8diRF3xs6cl3g==
-Date: Tue, 1 Dec 2026 19:23:00 +0100
-From: Pavel Machek <pavel@nabladev.com>
-To: Claudiu Beznea <claudiu.beznea@tuxon.dev>
-Cc: nobuhiro.iwamatsu.x90@mail.toshiba, pavel@nabladev.com,
-	cip-dev@lists.cip-project.org
-Subject: Re: [PATCH 5.10.y-cip 00/27] Renesas: Backport DMA fixes and
- improvements
-Message-ID: <aw8QhGiAVBwbTpwJ@duo.ucw.cz>
-References: <20261126152204.1297798-1-claudiu.beznea@tuxon.dev>
+ dkim=pass header.i=badrikesh.prusty@siemens.com header.s=fm1 header.b=O83MSbJR;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.227, mailfrom: fm-1328765-202612011945261f86a5074f000207b8-csq2gk@rts-flowmailer.siemens.com)
+Received: by mta-65-227.siemens.flowmailer.net with ESMTPSA id 202612011945261f86a5074f000207b8
+        for <cip-dev@lists.cip-project.org>;
+        Tue, 01 Dec 2026 20:45:27 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
+ d=siemens.com; i=badrikesh.prusty@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
+ bh=5ujpf2x8NhXhG9ulPqJUAvyxgDc5VacrqTovGsBpPvg=;
+ b=O83MSbJRASQl5U28RphNWEHP03mcJTwpLKxcm7TrpHmr1o5oBq/DXwz4hqPlcLtyTDJgTp
+ pnHeOgDcpfqdlyRwj6WSb0UjtcalofQXqKpSlD08lk1vE0pxgKZ/sISHWCGTsWl2TSFMltV3
+ fJ7Bze58k/ACSbQhUN5FNp9BphWCMXH98SQ34wOeSPF+0227bBMJK461H9+6E2yA+qd1lVIG
+ P4VSOoBE0jttLS2i/WKnZGGGMl9AbVr8MwbOsOCH5aOtXsYlgDtsMrqTmNcHRkvslSJuFIbo
+ N7vBrveKvPNxsVIphV+hVhHOIaVKr/a5WsuYMyCPlO79aeWhjcKlJiHQ==;
+From: Badrikesh Prusty <badrikesh.prusty@siemens.com>
+To: cip-dev@lists.cip-project.org
+Cc: jan.kiszka@siemens.com,
+	Shivanand.Kunijadar@toshiba-tsip.com,
+	Badrikesh Prusty <badrikesh.prusty@siemens.com>
+Subject: [isar-cip-core][PATCH] swupdate-config: Switch default digest-provider to opensslCMS
+Date: Tue,  1 Dec 2026 14:45:00 -0500
+Message-ID: <20261201194500.76232-1-badrikesh.prusty@siemens.com>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="GWdXHn6yhkN1a9de"
-Content-Disposition: inline
-In-Reply-To: <20261126152204.1297798-1-claudiu.beznea@tuxon.dev>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-1328765:519-21489:flowmailer
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Tue, 01 Dec 2026 18:23:17 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25266
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Tue, 01 Dec 2026 19:45:38 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25267
+Content-Type: text/plain; charset="utf-8"
 
+Commit d0bfc9a3 introduced the 'digest-provider' configuration for
+SWUpdate >= v2025.12 (targeting forky/sid) with a default value of
+'pkcs#7mbedtls'. At the time, Debian's swupdate packaging built with
+both OpenSSL and mbedTLS support enabled.
 
---GWdXHn6yhkN1a9de
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+However, Debian unstable/forky dropped mbedTLS support in commit
+45675c48d8e6 ("Drop mbedtls providers") [1], removing libmbedtls-dev
+and CONFIG_SSL_IMPL_MBEDTLS=y from the package. Consequently, the
+Debian binary now only provides OpenSSL crypto engines (opensslRSA,
+opensslRSAPSS, opensslCMS) and GPG.
 
-Hi!
+Because 'pkcs#7mbedtls' is no longer registered, SWUpdate fails on boot:
+    [ERROR] : SWUPDATE failed [0] ERROR swupdate.c : main : 1016 : Verification provider pkcs#7mbedtls cannot be set
+    swupdate.service: Main process exited, code=killed, status=11/SEGV
 
-> This series backports cyclic DMA, runtime PM and suspend to RAM
-> along with preparatory and cleanup patches.
->=20
-> I tried to limit the number of patches per series. Please let me know
-> if this needs to be further improved and will consider it for the
-> future sumissions.
+Leaving the variable empty causes SWUpdate to fall back to 'opensslRSA*',
+which cannot parse the X.509 certificate used by isar-cip-core:
+    [ERROR] : unable to load key filename .../swupdate-sign.crt
 
-Thank you, applied.
+Switch the default SWUPDATE_DIGEST_PROVIDER to 'opensslCMS' to match
+Debian's OpenSSL-only build and restore certificate verification.
 
-Best regards,
-								Pavel
+[1] https://salsa.debian.org/debian/swupdate/-/commit/45675c48
 
---GWdXHn6yhkN1a9de
-Content-Type: application/pgp-signature; name="signature.asc"
+Fixes: d0bfc9a3 ("swupdate.cfg.tmpl: Add digest-provider option for signature verification")
+Signed-off-by: Badrikesh Prusty <badrikesh.prusty@siemens.com>
+---
+ recipes-core/swupdate-config/swupdate-config_0.2.bb | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
------BEGIN PGP SIGNATURE-----
+diff --git a/recipes-core/swupdate-config/swupdate-config_0.2.bb b/recipes-core/swupdate-config/swupdate-config_0.2.bb
+index 99e7a16..23b71a1 100644
+--- a/recipes-core/swupdate-config/swupdate-config_0.2.bb
++++ b/recipes-core/swupdate-config/swupdate-config_0.2.bb
+@@ -22,7 +22,7 @@ PN .= "-${MACHINE}"
+ SRC_URI = "file://swupdate.cfg.tmpl \
+            file://hwrevision.tmpl"
+ 
+-SWUPDATE_DIGEST_PROVIDER = "digest-provider = "pkcs#7mbedtls";"
++SWUPDATE_DIGEST_PROVIDER = "digest-provider = "opensslCMS";"
+ SWUPDATE_DIGEST_PROVIDER:trixie = ""
+ SWUPDATE_DIGEST_PROVIDER:bookworm = ""
+ SWUPDATE_DIGEST_PROVIDER:bullseye = ""
+-- 
+2.39.5
 
-iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCaw8QhAAKCRAw5/Bqldv6
-8pJUAJ4w+DVaocvQKtFMpuh6QpnHrTlu2wCgl4/UOXUGXSO1SiHcbE5pQR71sWg=
-=vMX3
------END PGP SIGNATURE-----
-
---GWdXHn6yhkN1a9de--
