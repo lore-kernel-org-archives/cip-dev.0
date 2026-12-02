@@ -1,48 +1,50 @@
 Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3626.1796240995272936524
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3676.1796241029842933869
  for <cip-dev@lists.cip-project.org>;
- Wed, 02 Dec 2026 11:49:55 -0800
+ Wed, 02 Dec 2026 11:50:30 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@nabladev.com header.s=dkim header.b=Dg49UrpH;
+ dkim=pass header.i=@nabladev.com header.s=dkim header.b=NgrvEVIt;
  spf=pass (domain: nabladev.com, ip: 178.251.229.89, mailfrom: pavel@nabladev.com)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BECC210F9DD;
-	Wed, 02 Dec 2026 20:49:46 +0100 (CET)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1F02A10F9DB;
+	Wed, 02 Dec 2026 20:50:24 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1796240989;
+	s=dkim; t=1796241024;
 	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=i197UvcCPHDKmtiITn9EkxzQWr2VjjaqPFLvwAZc4lc=;
-	b=Dg49UrpH00lNfBDaArjrOFmyfk750n6Y7op+9zzVrhKyw22WtGeqtwSm/uZdZXydCuTJ4F
-	TyvCj5qujTzb2eoSWGacvRkIxY1tEJnnpKicbgNjZDCxXRRDS3o6gw4cudK/e/UXUx5waw
-	W5rIIcD9a7JyCwruCWtoTm0cBH+kNBIrBvZ5bvWzmU90xbiigLyKtxZ7ZOG/d7ozVnXH9l
-	2LPHdJHnDK90FdzXUH6wxOnCXLrZGbFg9IBYM9ZQ+n4jwowsuIUNolmocB8H4EemlCDCHt
-	m8IWRy6eVN7NlYZqkYV1oZON+0UkPCrxFnCnohf/c4ydLxdThkDOMD8lpef5Tg==
-Date: Wed, 2 Dec 2026 20:49:45 +0100
+	 in-reply-to:references; bh=ksLGwSsL0EZO2SfhogduEAApKRGIBdhG1h7d+n5FMkI=;
+	b=NgrvEVItp7BFVbrmprUp9/K9+6vE1b0AWe0FWfFPTJMLzMxnZ9ZjWHKzsMzK6G+udsLzlv
+	FBXNMRCSm5dxUlvpn7EcLhxOBuKaagC/kU3fzASYq83BP+GybBMDta6cvF5sPAPerv8gHJ
+	pCJEdRHBkgv3yWS3BZtuQ20rzTUDbmkI3XpNodxvhlp5n88qUDrpGVd8acPzpiuPtNePiw
+	RyW9fxiHcnUXOnDexRNLWAYWD9woWNLllSs4PYjBmbQktLAwE5x9qRX+LKB+8RwGAj/o2L
+	hiBJ4gFvjuKvla0OVXiE/WAZed2jXUhgeaRx14jhWVLuhoUM4syjEJpQWP09Yw==
+Date: Wed, 2 Dec 2026 20:50:22 +0100
 From: Pavel Machek <pavel@nabladev.com>
 To: Claudiu Beznea <claudiu.beznea@tuxon.dev>
 Cc: nobuhiro.iwamatsu.x90@mail.toshiba, pavel@nabladev.com,
 	cip-dev@lists.cip-project.org
-Subject: Re: [PATCH 6.12.y-cip] arm64: dts: renesas: r9a07g044: Add DMA
+Subject: Re: [PATCH 6.1.y-cip] arm64: dts: renesas: r9a07g044: Add DMA
  properties to serial nodes
-Message-ID: <axB2WVsQSLlhK-gH@duo.ucw.cz>
-References: <20261126201941.1459949-1-claudiu.beznea@tuxon.dev>
+Message-ID: <axB2fhOrob-D1MkD@duo.ucw.cz>
+References: <20261126201632.1459403-1-claudiu.beznea@tuxon.dev>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="U8l7ihcy1pO732e6"
+	protocol="application/pgp-signature"; boundary="qL34fCp7+AdkHmcU"
 Content-Disposition: inline
-In-Reply-To: <20261126201941.1459949-1-claudiu.beznea@tuxon.dev>
+In-Reply-To: <20261126201632.1459403-1-claudiu.beznea@tuxon.dev>
 X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Wed, 02 Dec 2026 19:50:05 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25284
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Wed, 02 Dec 2026 19:50:35 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25285
 
 
---U8l7ihcy1pO732e6
+--qL34fCp7+AdkHmcU
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi!
 
+> From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+>=20
 > commit d61a35b0a3e43ea91781c41e02046b7d73fb3f1e upstream.
 >=20
 > Add DMA properties to the serial nodes on the RZ/G2L SoC.
@@ -57,14 +59,14 @@ Best regards,
                                                                 Pavel
 
 
---U8l7ihcy1pO732e6
+--qL34fCp7+AdkHmcU
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCaxB2WQAKCRAw5/Bqldv6
-8lpOAJ9Aj4W5F7UMv88dUP8gXdHSLOVBHwCfYAgi6tBiqITLccdGLahb9A1vvNc=
-=3d0x
+iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCaxB2fgAKCRAw5/Bqldv6
+8k7zAJ4nXjrjrVJwByMVX/qMu70sEODIoACeNL2QfWI2iZ+ap03sfWrxo9QyRCU=
+=qKzW
 -----END PGP SIGNATURE-----
 
---U8l7ihcy1pO732e6--
+--qL34fCp7+AdkHmcU--
