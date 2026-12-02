@@ -1,140 +1,178 @@
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.32047.1796200178085835636
+Received: from mo-csw.securemx.jp (mo-csw.securemx.jp [210.130.202.134])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.34416.1796214317231193805
  for <cip-dev@lists.cip-project.org>;
- Wed, 02 Dec 2026 00:29:38 -0800
+ Wed, 02 Dec 2026 04:25:18 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@tuxon.dev header.s=google header.b=T5TgFVrX;
- spf=pass (domain: tuxon.dev, ip: 209.85.221.48, mailfrom: claudiu.beznea@tuxon.dev)
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so11415928f8f.1
-        for <cip-dev@lists.cip-project.org>; Wed, 02 Dec 2026 00:29:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tuxon.dev; s=google; t=1796200176; x=1796804976; darn=lists.cip-project.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xYD/ya4O3FWNxw6cSkcMfeh3rW5QSHp9zAftTR+W7H4=;
-        b=T5TgFVrXU6p8PWtya4sHZnv6H7fjX/mp9EkCZV6lFp4Bv4FgeyD/GBGWE3ka2AWxq1
-         QUa0lEIkgDwJH2l/uvSuE+yKgTUJpVIKqqhhv+2hs8OtBLIOXnlpMZEAatDrNcNdojns
-         CgjbNrKxGtyYP0OH2ZXVgjoW73w3/e6szaTDfAWgJkztRPRjNqaWIeZHrt52rsr4rn2W
-         q5FXDJ6y+FloMBGUQHZhvhp81G9WFdmT/f/VK9suXbGrAhqZF3fvsYX7EXgnnWfpQV9T
-         sdn5zVLQHpCslkqu3eGiBgohamGZry719+6AR/1+6hVaRbvBf2u6+d8n7YLXpfsvOlBZ
-         +BHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796200176; x=1796804976;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xYD/ya4O3FWNxw6cSkcMfeh3rW5QSHp9zAftTR+W7H4=;
-        b=bk4Yw3C797/6on3IrsemIBytEv5nDWTjsJkbzbmEGybx75lLSXqjjWBShgK71RGgm5
-         DNlLjfjLv96ZpKe4cJzqieBrpMjs5YW2P4CuN9izGZbfBru3gijL54mqZsn2xxQ7zY6Y
-         odc72Npitq2CxdVAUzxn4+r8WvTv2FGmm2mTA809IDRkjCzR1+kDblz4Rs5/QMNoW+r5
-         vfJ3jNP2QvR37gerIOenvOZA/91AljDkIyWkfEjCJYi39yHWqdCgZiSCshRFhtSYAgGb
-         q0mSAJe/2tQuxdLbfVODQqiECZ+edwq4Abd4qn/Zbf8kcbdy6DHQxDJ4/CM0oy0aAT5S
-         v6sg==
-X-Forwarded-Encrypted: i=1; AL+hErFph3eziRp6T8osiioKtY1n689UJsv4j73jdxkM3HRVVITiwitvgvb0A7WucJeYcpN0H7tnAOaY@lists.cip-project.org
-X-Gm-Message-State: APuU4Z8BqD/uRCSr+OFy0j3aapjvqQ4J53URjjdS06wrEMu02zuXOZAC
-	p+VwQkAqD+ljmFXyc+l+kALIusGlJhcwj2pqD6Q4uJU3ywpqNkBPF2D9uUVV1fAmPpE=
-X-Gm-Gg: AZFdTZcMTG54WQCoWxL/Qo3H6t5iypNcTwy1B9yqCao+6PZ00rNSX+DOyIdyWWNAkjb
-	G74g2Z9jdmazQUzs4d1iMuO80nbnxnCoatYiQ+7ZipqOiSxvkquZNqiUZEiwrQgY+HqKM6DNLI2
-	5DZoo1/4F8lC8Q+PtCoPBxGxHGypxr6yow5qE+9B3heXH3xm7k3Z8cHFq5AMOdaH3VhdIdxRsLy
-	TPvgKvmsyTGpoMUCEWCRr9ABabJ88JWfbyrCpi2BH18w5WTWBwfPB7WEs9R/GCpb32Q/LT62dCM
-	GFNXl/XPx8QJud5ib+gedRrswcbZiT7E7Us5cPyK5MRR0tSlEkJqP4oPoiZExN41r5lvAFIOtI4
-	HS16AlrqzGhERt9AH4bfU3eCkWBJI7Bo8N1yStki4ARbd2aJBc+bYQHMb6X76ua40Z/9+BVh1zF
-	8SLBxd5N+QsX6OjNjBvuOIcB/sMHHPjaAkBVUJZLHIFJzv5kN4vao8bUGzyQcTPmCBn5W9P8CzD
-	IeFgleu1x4lirc9yed2SpJlHuute1XiznbIdEHFDubATS5AGr6+LpZmC36in408CH46W2nxGCkS
-	t9/1Y5rtRSoJ8Oa+dPfLJ+k8jP5SPRD5gkih
-X-Received: by 2002:a05:6000:4705:b0:48f:c4fb:6bb6 with SMTP id ffacd0b85a97d-4abb400bb83mr75786695f8f.12.1796200176041;
-        Wed, 02 Dec 2026 00:29:36 -0800 (PST)
-Return-Path: <claudiu.beznea@tuxon.dev>
-Received: from [192.168.50.4] ([82.78.167.114])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa3882sm74295783f8f.49.2026.12.02.00.29.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 00:29:35 -0800 (PST)
-Message-ID: <1a4c9142-4776-46a6-8e4d-6eee2968c1cb@tuxon.dev>
-Date: Wed, 2 Dec 2026 10:29:32 +0200
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 5.10.y-cip 25/27] dmaengine: sh: rz-dmac: Add runtime PM
- support
-To: Pavel Machek <pavel@nabladev.com>
-Cc: nobuhiro.iwamatsu.x90@mail.toshiba, cip-dev@lists.cip-project.org
-References: <20261126152204.1297798-1-claudiu.beznea@tuxon.dev>
- <20261126152204.1297798-26-claudiu.beznea@tuxon.dev>
- <aw61JHpa-Uiyn10w@duo.ucw.cz>
+ dkim=pass header.i=shivanand.kunijadar.v45@mail.toshiba header.s=key2.smx header.b=gmq1/gzr;
+ spf=pass (domain: mail.toshiba, ip: 210.130.202.134, mailfrom: shivanand.kunijadar.v45@mail.toshiba)
+DKIM-Signature: v=1;a=rsa-sha256;c=relaxed/simple;d=mail.toshiba;h=From:To:CC:
+	Subject:Date:Message-ID:References:In-Reply-To:Content-Type:
+	Content-Transfer-Encoding:MIME-Version;i=shivanand.kunijadar.v45@mail.toshiba
+	;s=key2.smx;t=1796214313;x=1797423913;bh=NDOzkwTnoE8rriVhkhYJJEh/SUV1B1bpoT/z
+	FH8wapg=;b=gmq1/gzr+8wvNit8gal9+TZQKwQyaozVkuH/puZovbsEDtYJbpqe75tjG6yajVfQ0k
+	kyWsNxvQLx8MRhTjCYNWbjB4OqQXUchL1ur0G789nt01NjTH4svkSlmMi6A3plMmH/Wffy63scIig
+	JJvsv2oDq1Q7w6aGHq7gZvttfCIK2n1tVmdcME3Kyw1O0Bfsg2VklcjCPubjZfuKqJEmQPOhkR4AX
+	Y1RdV6DqYr2uZQmzCvuqych+7dxSnJXgZCCRJXBQAk/uKuf5PKEEeeue7URavrl0MzWOjbRVTbGuB
+	zEvb5hbMqwrb47f2PswfCOabPO/GTlCYjCEjX0IgZ9RUA==;
+Received: by mo-csw.securemx.jp (mx-mo-csw1800) id 6B2CPDlM1184643; Wed, 2 Dec 2026 21:25:13 +0900
+X-Iguazu-Qid: 2yAbufPsjBnQVyK72h
+X-Iguazu-QSIG: v=2; s=1; t=1796214312; q=2yAbufPsjBnQVyK72h; m=fCATYCKZTemHK/aYT/MAZcnuL0jW3HWLtnEaxa1O1qo=
+Received: from imx2-a.toshiba.co.jp (imx2-a.toshiba.co.jp [106.186.93.35])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	 id 4jfcQw5mhlz1xnZ; Wed,  2 Dec 2026 21:25:12 +0900 (JST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YaOFEeyecQkKd7R1vZ9+XojwNbq3mTGp/8p/Yo0lls4JWD0d89MPbNEdHYvutpzFG4j+tx5ACaagwtqcIDx0Jn2Y+1lY55XHL+JYu0IE13bljl7cEBt3283eOBYKpKFXtqf/t/bSy8GaChxphIpzfWFZWpYtEKiiv2dk3+bJVSYsnZRnXtolibjdTofqk8kB2rrAsl51Hkn9MDjlQYT8oeIAVtRC5pmfucZFHSs+/DcNOP43xyB5EegkmPYvS6VnalaU6AqESOy1qlaMfwLscL0Xq1OZnzhK+Iyn8kW+s/O+8XeDhN8bNRJ8dvEP6L4ShCPbAKr8T+f7zTUdxB8Jmw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=t56KXg71Xev9028OGThMG1KtrBUbJU6rGIaIqnrcCcE=;
+ b=nUF5z0ML2ZXN7KKPJpX0FWnTI4Zf3RVAy6By8DRzYRmf8ya1Mc1st8fUagU7d7iVVQ/K95v1FXNKIfYXNFPAy45i+PtOf37PmcBCDzfRv1fz7mQHIKwdwX8UBWLhtZ2zegcUl+t1es9YbyIxHLhbxZ6pxYqITPpwWTUmFaF/DqvFaJ0Uc29UpTANNbwyyFoljZupF9u4+m+QBy0FIQ4CmhEZMx7+RON51yYeGYc5nt6IY5U1UhSJjvTtgZBcCJZ0+zv/E8B2AGR/8lQFaYUZW6lalkNEDC+ZrSx27QlFWb81x3DfDfWOWcb+pru8214Vr30CwGQPZS3AZ0IKZ3a1pA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=mail.toshiba; dmarc=pass action=none header.from=mail.toshiba;
+ dkim=pass header.d=mail.toshiba; arc=none
+From: <shivanand.kunijadar.v45@mail.toshiba>
+To: <cip-dev@lists.cip-project.org>, <jan.kiszka@siemens.com>
+CC: <kumar.dinesh.h95@mail.toshiba>, <kazuhiro.hayashi.f74@mail.toshiba>,
+        <shivanand.kunijadar.v45@mail.toshiba>
+Subject: RE: [cip-dev] [isar-cip-core][PATCH v2] factory-reset: Avoid
+ unconditional stop_watchdog() invocation
+Thread-Topic: [cip-dev] [isar-cip-core][PATCH v2] factory-reset: Avoid
+ unconditional stop_watchdog() invocation
+Thread-Index: AQHdgK/tTsP/iP9GgUCieC0R/O2ePrdJrrQw
+Date: Wed, 2 Dec 2026 12:25:09 +0000
+X-TSB-HOP2: ON
+Message-ID: <TY3PR01MB110759170F0EBEAA4A13BF12BC54C2@TY3PR01MB11075.jpnprd01.prod.outlook.com>
+References: <18ECC9A7B837D18D.2105781@lists.cip-project.org>
+In-Reply-To: <18ECC9A7B837D18D.2105781@lists.cip-project.org>
+Accept-Language: en-US
 Content-Language: en-US
-From: claudiu beznea <claudiu.beznea@tuxon.dev>
-In-Reply-To: <aw61JHpa-Uiyn10w@duo.ucw.cz>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=mail.toshiba;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TY3PR01MB11075:EE_|OS7PR01MB17058:EE_
+x-ms-office365-filtering-correlation-id: 4d3ef0ba-ca93-4237-7e5f-08df506f4e2d
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|22082099003|38070700021|10067099003|56012099006|261102123227099003|261021121427099003|261021123027099003|261026121527099003|261009223027099003|5023799004|11063799006|18002099003|6133799003;
+x-microsoft-antispam-message-info: kBS2lhF689lBif1g10Rf09cUO2Wzcsj0kyuZG0DiBx/hqX0iNzj9BLwkvPoH/izPyhz2ykK/Nzjk7ZzwC68PLp1A8rVDDO22xsDHJmSZ3mGKikhN2bqaMHHBmMc7YsdB22N/n4oOCucIsCD7sjUYBpXsuy3VYLBDWZI7UhhlfrEEEPWWhO+O8N6M/RL+OxYR/06CWzH6ETm6WBtr286fQAwH2429go1ioAxdeISmGA6Ghk55iMkWVjLfwHhS/zaF0ITjfepxY7vC7GfrW/Xry8PlwisiMXE6a6uov1lLD6QgdzYhwXimYzZx25KWwHE7CCmylYhWowmFinkJSqNEmcaLqhctsY+rL3QHF5Il0V1O0tYa9byJc0chPVxylEhaAqG9NGwBg6ySg97ksXIfhG1fY/BvUREEpVUT51iv+X8/CRrwi2aztzA7kjpaQjn8FsIEF/T2/brzZmfOojC9EO8JeKAI9TvToSneTe1HZ105xWxnnT0HSpha2IdtK38+R4tpXUl+Q/0xQjV6Pje1w1r6swFQ5ZHNpDC1dib6jVT5pwVOy+GctV/e9VA03xzLQlL1xur7b2yz3R3H3GtgFqaseOuXK41+QJjtXAplxN6+D3hO42ZkW29y0MH0MsjnSaxXZT8/qGpbd7mCF0S22xzxpknWvL3u1j4swgb6rvQFGmvu9ui+gCCI7o/+NvjZr8tp+/688fhuVsXnjqPuWs5mB3X45NJfLAxn9tQRraQ=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:ja;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY3PR01MB11075.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(22082099003)(38070700021)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261021123027099003)(261026121527099003)(261009223027099003)(5023799004)(11063799006)(18002099003)(6133799003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?iso-2022-jp?B?QXd4VExodFZ5ak9OSHR5Tk5WWDY4WGt0WGkreXBXREdodERKWkpOaEdl?=
+ =?iso-2022-jp?B?Y0ZTYmdIeUNUZmRSZkJvS2JvM2R4ZDhGQ1FjTUFwbmcrOEJ1RzNNRFNv?=
+ =?iso-2022-jp?B?RGEySFVZU2pPa0xoZ1BDMXB0RHphMjVwRzVLb3VwdlY0WjJvVmJPczAy?=
+ =?iso-2022-jp?B?cStHVW1zZnpDRmJVajEvWmMrSzdYVTA1RFBpUGgyeE91eDZIWjZxVHRN?=
+ =?iso-2022-jp?B?Znp3cWNMMTRjZGcvOXpqMTVJRXl6ZlBNa0c5TFlLWm1TUUZ5b2hhbjA2?=
+ =?iso-2022-jp?B?dnZCTzhqK1NNNms3WFlicElEZ2cvZ0E4dFl2VEVNZEhBOG5ZbFhmRGFU?=
+ =?iso-2022-jp?B?V3V1MjI3N3VHUUVoeURFMlhQSGpSa0VvMHpOVWsvWjAwTTAzM2RDeDZD?=
+ =?iso-2022-jp?B?R3Uzc0Rjci9VYkI1VW9qRmNOeXgySWtqNS9vOGFGZ3VTRVVtQk02Qis3?=
+ =?iso-2022-jp?B?cEZSUWZqRktJTzNhdk1zQysvd1BXMzIzUWdwUFdDQjF6Y1BnaGdueFd5?=
+ =?iso-2022-jp?B?cU1pZW5RTzZaM1NJWWl1dTdaNS93M0hGdmFPVUVWMmJkVjJTQncvT003?=
+ =?iso-2022-jp?B?cjR5ek94VnE5VVp1WXNqTG0xUEFtYTJ6VTVTVGhleG5PYU5YSWpaUmZH?=
+ =?iso-2022-jp?B?em9rcURSZXkyYnAyMG8vdW9ZZjZ6RUhzRllyZ293UTFxaHBCTDlkRmd4?=
+ =?iso-2022-jp?B?TEhHYURSLzRPcEQ0UDRLOEVlVjFxL0k3QjREYmdIaDhPYzd2QTNmempG?=
+ =?iso-2022-jp?B?alZ1VDhyd25lNHl6a1BUUi8zdTI3N0lYaTd0YnJIdzdBWWFPMEZTVkZB?=
+ =?iso-2022-jp?B?eEovc3RsUm4wNit1dlB5TTU2NzYzVThRZHMzeEN6ekJHT1ZTSTJlQWhl?=
+ =?iso-2022-jp?B?MEo0ME9BUmhYODRoUHdveWtGS2hla2hEZE0vemlLVFJhaWQyalppK2w0?=
+ =?iso-2022-jp?B?dnAvVGhTeFNCOCtSckhtanB1TDZpVXJpcTQxRm8zcjVLd0lLUGVoTEw2?=
+ =?iso-2022-jp?B?RngwOVNXRnFWYll1SHM5ajBZZVBVZ0FkODFkSXMycC9wRHBUcG1CV1hI?=
+ =?iso-2022-jp?B?TGdndTBRclNKaXVDbCtobzNSQmtJSkdPSFUrUVI2NmdxOCtWZmt0SGxC?=
+ =?iso-2022-jp?B?dk1ESit5Y0xVZkRWZWN3VElMSnZCLzFhNkgwY0h5MDh6R1BpTWNMQndi?=
+ =?iso-2022-jp?B?SFRFcTNmVzM5YlRQMnVWZFNJVVptbjRnOG1YQVBHWUFBdGh4Y2xXTCtX?=
+ =?iso-2022-jp?B?cWtwN0pBMnRvdktzNzAxOHUyRzF6bW5jMEwyc0x3K0xvMlBvaHZmSUht?=
+ =?iso-2022-jp?B?WTNHZGVHY1YwaXlsTmsrWEdlR0N2YjdxcStnMVA3UUZ6TDdWdjJBdkYx?=
+ =?iso-2022-jp?B?Zmp2TFVseTdlN1JYUGNYdmUrYzBBWUR1eE1BMXU1emU5SFk5akNoK3pX?=
+ =?iso-2022-jp?B?Nmw4ZlhRaDJRVnJqZkh5OU04b3JwQU5oZTdiNURzNk5xZ0VjNDZNM0l6?=
+ =?iso-2022-jp?B?bmV2RkM4ZmRsWjNSdHh3akoxaHhySTNia0FTN1FFd0ZmUmZkVFVhaU5Q?=
+ =?iso-2022-jp?B?UENlTDAyWThUbFhiNG9HL0tRQ0NhZytZSWFaczZhandjdEhqVndPV01R?=
+ =?iso-2022-jp?B?RUVhaURTMHJaQ0JFcnhNamwvNHpUU01Jd2NkYzNrSmxYc0ExVnFzbUky?=
+ =?iso-2022-jp?B?QzNsTE5FSjhHRHVhS3FHUDRrbURmNUtMald1RVBqV0x4alJNa2hLcnN4?=
+ =?iso-2022-jp?B?VFFnRlJoc01Zb01tc1RVTGZ5bTlEcnoxT3Jnb1QvdkRXV21SRjVnMzVn?=
+ =?iso-2022-jp?B?SS9KaUlTb2lSNmhrTlJmWkNEYldrM0RWRFZnZ1pYVGVDRWxDekp5Nkpu?=
+ =?iso-2022-jp?B?dWlDR09NNTJpVHF3Y3g3dUFaL3EvT2YrL1E0NlFCRFJJcVNMd2RWWitM?=
+ =?iso-2022-jp?B?SDcvcThUeHNXUTNYMkJhaG43VENlTmw3N0pQVTRsV2IwS2xVWkk2cVJp?=
+ =?iso-2022-jp?B?WWpqU2FUWEFUenNmeDJTZk9GbVdaaEFIdWNXc1RkVUtIelVZV1hDdStQ?=
+ =?iso-2022-jp?B?K25lNEQycXJHMUJ0K25jKzlrTDF3WG4yZzgraWJNM0o5TWQ0dHBIMmdh?=
+ =?iso-2022-jp?B?WGNDKzMrcGhDeFJDTWRidWFTTysxWTR5YTgwblVKV1VDcHMxQTZvUldK?=
+ =?iso-2022-jp?B?bjkrVFpXV1BtZ3hYWHk2TmttK3FEZEdGeng0WWIxR2I5TVZDRXNjV3d5?=
+ =?iso-2022-jp?B?bStSRlgwZ2VxUkNSUU9YVWVaeVE0TWdVYzg4dFBvemNsREtrM0U2K0Fp?=
+ =?iso-2022-jp?B?TjJKVWlXYy9TTXJ4R2g0YTJFS3FqQUN6bVFTb2Z3VkMwWjJPb0YrMTdN?=
+ =?iso-2022-jp?B?UUd4Q0VZYUFCUlR5T1VJUHFGaHRISzJTNXlMdDd3ZTN5b0tMc3VnaTZu?=
+ =?iso-2022-jp?B?SWxsWTEyb3lFalZudk9mVGU1V2lqT1pYWVhZdTNwVW9PU3V5cURaMDhX?=
+ =?iso-2022-jp?B?enFoWUZlaDlNYVVUVjZiWUYxdlhsdTNMVUhobGNZSFZ1dHhYUXNoOERs?=
+ =?iso-2022-jp?B?L2hMSGFFb0RCUkRJTnZmN29JZVFSdnd1TTFkOQ==?=
+Content-Type: text/plain; charset="iso-2022-jp"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked: CP0LIr+YHMo736BEOMxgB1YRRNKJNBjgVk/pkJT7S6XjgA1x7IPZ0JW7y8p6cU6lMwV/GTuKPF1XMmfpiybHkBCCncN5TpbGaoRXRy2f4zAjuJhx/SmixFOboGsGbeWQqTzCmWXKxV3NJ8DU1//VDqkRF91s6HCCIp615eMNzlXCjPNq35W33HsUSLTQ1h/JCPPms7ash7wVHZPSXMaVor/E006YzmauL0/BZupkjE6HscSYlgYdgZKkZypyNQ433NBBJv2NwDtdjGjLqYkxdIW+SiOgPmRFH61lZL/SxPXMSZx9/jCKZH1bOugxOPuUraDpcbVlgg8tIPl7+ndjRA==
+X-OriginatorOrg: mail.toshiba
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TY3PR01MB11075.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4d3ef0ba-ca93-4237-7e5f-08df506f4e2d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 12:25:09.2583
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: f109924e-fb71-4ba0-b2cc-65dcdf6fbe4f
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: OcMqwWouZms7XMEQbv0LQJpArmtujEHMtggVB8D0YGJ5BRb/koxblU8iLXQbg5Fc1qwK+bRLqlIBdoqUqb0en0RMJ6Y25Z9mSvGce7gd0/I7yQ3J3aCK2oOYcK60Zvpj
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS7PR01MB17058
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Wed, 02 Dec 2026 08:29:44 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25277
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Wed, 02 Dec 2026 12:25:23 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25278
 
-Hi, Pavel,
+Hi Jan,=20
 
-On 12/1/26 13:53, Pavel Machek wrote:
-> Hi!
-> 
->> Protect the driver exposed APIs with runtime PM suspend/resume calls
->> before accessing HW registers. As the current driver leaves runtime PM
->> enabled in probe, the purpose of the changes in this patch is to avoid
->> accessing HW registers after a failed system suspend leaves the runtime
->> PM state of the device improperly reinitialized.
->>
->> In that case, the driver remains bound to the device, the APIs are still
->> exposed, and any access to HW registers without runtime resuming the
->> device may lead to synchronous aborts.
->>
->> To avoid leaking resources in case of runtime PM failures, save the error
->> code returned by PM_RUNTIME_ACQUIRE_ERR() in rz_dmac_terminate_all() and
->> return it only at the end of the function to allow the cleanup code to
->> run. A similar approach is used in rz_dmac_free_chan_resources().
->>
->> Because some exposed APIs (e.g. ->device_terminate_all()) may be called
->> from atomic context according to the documentation, mark the DMA device as
->> pm_runtime_irq_safe().
->>
->> This patch prepares the driver for suspend-to-RAM support.
-> 
-> 
->> diff --git a/drivers/dma/sh/rz-dmac.c b/drivers/dma/sh/rz-dmac.c
->> index d5181f21538b..5b6d08fdade1 100644
->> --- a/drivers/dma/sh/rz-dmac.c
->> +++ b/drivers/dma/sh/rz-dmac.c
->> @@ -520,12 +520,21 @@ static void rz_dmac_free_chan_resources(struct dma_chan *chan)
->>   	struct rz_dmac *dmac = to_rz_dmac(chan->device);
->>   	struct rz_dmac_desc *desc, *_desc;
->>   	unsigned long flags;
->> +	int ret;
->> +
->> +	ret = pm_runtime_resume_and_get(dmac->dev);
->> +	if (ret) {
->> +		dev_err(dmac->dev, "RPM resume failed for channel %s, ret=%d\n!",
->> +			dma_chan_name(chan), ret);
->> +	}
-> 
-> Ok, so we failed to power up the hardware... why are we continuing?
+Any comments on this patch?=20
 
-To free the resources. E.g.:
-- descriptors list reinitialization: rz_lmdesc_setup()
-- vchan resources: vchan_free_chan_resources()
-- descriptors in ld_free: kfree()
+Thanks & Regards
+Shivanand K
 
-The channel is going to be released when rz_dmac_free_chan_resources() is 
-called. If we return due to runtime PM issues those resources will end up leaked.
+-----Original Message-----
+From: Shivanand Kunijadar via cip-dev <shivanand.kunijadar.v45=3Dmail.toshi=
+ba@lists.cip-project.org>=20
+Sent: Monday, November 30, 2026 3:03 PM
+To: cip-dev@lists.cip-project.org; jan.kiszka@siemens.com
+Cc: kunijadar shivanand(=1B$B#T#S#I#P=1B(B DITC_DIT-OST) <shivanand.kunijad=
+ar.v45@mail.toshiba>; dinesh kumar(=1B$B#T#S#I#P=1B(B DITC_DIT-OST) <kumar.=
+dinesh.h95@mail.toshiba>; hayashi kazuhiro(=1B$BNS=1B(B =1B$BOB9(=1B(B =1B$=
+B""#D#I#T#C!{#C#P#T=1B(B) <kazuhiro.hayashi.f74@mail.toshiba>
+Subject: [cip-dev] [isar-cip-core][PATCH v2] factory-reset: Avoid unconditi=
+onal stop_watchdog() invocation
 
-> 
->>   	rz_lmdesc_setup(channel, channel->lmdesc.base);
->>   
->> -	rz_dmac_disable_hw(channel);
->> +	/*  Skip touching HW if RPM resume failed. Let the cleanup do its jobs. */
->> +	if (!ret)
-> 
-> There is extra space after "/*".
+From: Shivanand Kunijadar <shivanand.kunijadar.v45@mail.toshiba>
 
-Good catch.
+Invoke stop_watchdog() only when start_watchdog() has been called previousl=
+y.
+Prevent unnecessary stop_watchdog() execution when the watchdog is inactive=
+ or when a factory reset has not been triggered.
 
-Thank you for your review,
-Claudiu
+Signed-off-by: Shivanand Kunijadar <shivanand.kunijadar.v45@mail.toshiba>
+---
+ .../files/factory-reset-script.tmpl                             | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/recipes-initramfs/initramfs-factory-reset-hook/files/factory-r=
+eset-script.tmpl b/recipes-initramfs/initramfs-factory-reset-hook/files/fac=
+tory-reset-script.tmpl
+index 3216dc9..e9c76d9 100644
+--- a/recipes-initramfs/initramfs-factory-reset-hook/files/factory-reset-sc=
+ript.tmpl
++++ b/recipes-initramfs/initramfs-factory-reset-hook/files/factory-reset
++++ -script.tmpl
+@@ -93,6 +93,6 @@ if /usr/sbin/get-factory-reset.sh --delete | grep -q "fac=
+tory-reset"; then
+         esac
+         log_end_msg "Reset device: $target_device"
+     done
++    stop_watchdog
+     log_end_msg "Factory Reset"
+ fi
+-stop_watchdog
+--
+2.39.5
+
+
+
