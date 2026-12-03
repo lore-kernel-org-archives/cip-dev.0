@@ -1,180 +1,321 @@
-Received: from OSPPR02CU001.outbound.protection.outlook.com (OSPPR02CU001.outbound.protection.outlook.com [40.107.159.31])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.11312.1796294976700247206
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.14858.1796307008636417369
  for <cip-dev@lists.cip-project.org>;
- Thu, 03 Dec 2026 02:49:37 -0800
+ Thu, 03 Dec 2026 06:10:09 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@siemens.com header.s=selector2 header.b=U3o67jLK;
- spf=pass (domain: siemens.com, ip: 40.107.159.31, mailfrom: jan.kiszka@siemens.com)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Cm/QKfXIoe2kKixgn+E9uD5TGAPDbZMAfBrb9ccPBdm9HsCZlb4yuDHwv2g1fm8mrW5XyS84Tsmz9EHCzbXCAmlIMQqVOXJrInc5MYn+czzvgr6dpEN5VHAQApU1ATpLvI1Q+Q3+/GHmc04lEL47Tm9UjzCH0hl9saYWhwkojwaH63FCwwNbGxl8Su3NTr5Ebcgp4H8lAm8Q/f78qLjdDYP+H1EDO0SH6jqIZYhRaFlQn3B831Sfat2QoImiV1GqSNox4g+RVsZ4Osg4xfkYf7wdsHYwJX3e8JnaKgw0fZZv+zgGdeZu1rNymUgtnSkLaQSaarESGgMNIZED+HXkjg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=J/EYFoshwLMLu9p+Rdtii9SN5fRGcX9ln/9md2Hml6k=;
- b=GVNzVIZugigMEN508HPZNUmGR3g5cA3MVVAkdwlbP8B/AoVwiT1kHh1qpPU2jAgLbIsmdRkjE08HYlCs4/l1N61nv1dH2SssHtIc1U4SLRG26AxlnzNIjtR1wkaNPuhCFS9xNnr9ag7B80gCsCD8xRpQ3cPB6RfFbeZnJi6DU1L6ull/oOLGynXkYkodd7pLEH1AhE+jAG+C/7LjwrHaN4dyPXRcUpGR9afYCUTQmdBn2eZezrj9b9kFJHo6a/e7qruOm0QnSl4LAMMXSv0A2gRsBfobHtaZL2UIQmsms/YyTrBqVK2R84jSXsW9uwf4ztgr9Z8NuqOI8mO9XzMTHQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
- dkim=pass header.d=siemens.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=J/EYFoshwLMLu9p+Rdtii9SN5fRGcX9ln/9md2Hml6k=;
- b=U3o67jLKFzzhfLp1tZhLFY2nISUxOzNQ05bfAdcWQriguA8BxCVp0XUxhauApWqulJF+Okx7LdGOApnhcs/6wwu9DTGGvyrVCEzMV0kHTy7TzoX+tTsLtOUxfY7BA53bf7QVTCYUQuuCKEGuODd+F15zpZ/4L9Efe7yrdfEd9wiC8yQDMWj6V6Q55JSukP30vL6S4Vz+158+rZuAicMkE8wcQtUSE1LohcIut8erADnD2EuacmS8Mkguzbqo0XTrcvbybAF73MRR0CbkhALHqY+Fymrj83rFAQRLGbnli3yWKOuWAM/8FVCQhskqv2DadphXZ2EIvNYMUJre9SUzgw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=siemens.com;
-Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:785::10) by GVSPR10MB392074.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:150:713::6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.6; Thu, 3 Dec 2026
- 10:49:32 +0000
-Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::fbce:789a:27cf:d1e]) by AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::fbce:789a:27cf:d1e%5]) with mapi id 15.21.0709.005; Thu, 3 Dec 2026
- 10:49:32 +0000
-Message-ID: <1a502070-6c50-4ce7-86e7-a9addd5fa8bf@siemens.com>
-Date: Thu, 3 Dec 2026 11:49:31 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [cip-dev] CIP IRC weekly meeting today on libera.chat
-To: Ulrich Hecht <uli@fpond.eu>
-Cc: cip-dev <cip-dev@lists.cip-project.org>
-References: <25b015f1-5f6e-4793-a63f-e598f22b5c0d@siemens.com>
- <CAODzB9r03qR=fHUnrrcttpwMD+ygJnwB5LXNE6=hBZMLD4=9tA@mail.gmail.com>
- <2110889743.172785.1796289633420@webmail.strato.de>
-From: Jan Kiszka <jan.kiszka@siemens.com>
-Content-Language: en-US
-Autocrypt: addr=jan.kiszka@siemens.com; keydata=
- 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
-In-Reply-To: <2110889743.172785.1796289633420@webmail.strato.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0411.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:d0::10) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:785::10)
-Return-Path: jan.kiszka@siemens.com
+ dkim=pass header.i=@tuxon.dev header.s=google header.b=ev7eUueV;
+ spf=pass (domain: tuxon.dev, ip: 209.85.221.53, mailfrom: claudiu.beznea@tuxon.dev)
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-492690dd5daso11151987f8f.1
+        for <cip-dev@lists.cip-project.org>; Thu, 03 Dec 2026 06:10:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=tuxon.dev; s=google; t=1796307007; x=1796911807; darn=lists.cip-project.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6fg1dWce1TTb+U4HauJp84cSYR9zszofEqnoWgDHS2s=;
+        b=ev7eUueV0V3N7VDO//m2p/OT38pezdzGsKjTchzjdziFrPIWVwlOMD5ZjTLhy8Abqx
+         1qML66ewczl3arDPm+8xVDvR/eWTMmCr2P6NYspb/PsUqq9IY50Z/Qg8DtV+vsSvSbsG
+         hDv2ndSDUijiYLkAp3aKm7wQLEar7xSCMwNDCXRbr37NxRWkPtfeVVckH7F2FcsB4KMY
+         3ecoLgpnWEBr1rzj54GkFWrkcDjbZSZakZ5/7z4LvoRWLLTzTEFF9rzokLtOuEji1/7Q
+         n73tMWDU3gZcZEMebxab1yck4W3NYMpLQGgBnaHv4p5p/PFYxeOPfYfKs9vEuyCZqTeO
+         vqPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796307007; x=1796911807;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6fg1dWce1TTb+U4HauJp84cSYR9zszofEqnoWgDHS2s=;
+        b=wu7+9TUwNDZI+fcHLOAkrTNeChFbCiOK1VfEaQyHXnzCYHu/fnIpm8krp4AjCp0H3N
+         IksyX6dwshCmh9Cuxj67+/61KvFSE2ETrc/xgrJM9R+8wQTmTrWzBXUumNOFJ60pylhl
+         CqDcq0ec/vLBGa3ostUUreT6wldkmRPrdTpx0GyLEY1Y8kHk9aTofiH4O463dWigHrVH
+         OnqNk8FvoEG5+qjEBmmnTxTJg6QR38TS0TnaPswdA4q+iETKc/zHiCdVmonNsSll9hLx
+         NTiJa61kcAjJ5beO5yseRF98HoqUvRWHXNTgxKJTgeBKaY4ssFfdXsMUbFLupf/awptV
+         2ldg==
+X-Gm-Message-State: APuU4Z+Rs7zpGCAohfY5dW1OzBuEkOutqfzswpo2S7qPl4S14e2XJfx/
+	Jf6iaWli6037OZ19ZrGMYh0IzFpUyjffUQsJUzK90+2CaS97lE2Lp2dGQGgA1xEU3Ok=
+X-Gm-Gg: AZFdTZfJp+DOfNfET9Fy+lWQD3Ggug53874XR3KRUeX7/w0ii8RUGyh31yV++fGCQkK
+	B7zwpqjPXePdL14co98AY/nUYmnfoFYYZr7sUM9Z/WWJgznyIPIrQJSmWcYAMGkPznCCkwTRL4w
+	FA5ZPRpP5Qv5/0sAs0EqvNHQFGN7pq7rqwfJ0yoEig29Wla0odg2ICrJ5G3rLrnyHSQUEZ71z6l
+	aGrwGheWHUZbsSCcjDX0KjRlzxqYHLiiYgPEh68R5A6zerOtjdVNwx3bIOLDpTxhccRLQQShpVP
+	vgn+nkZ/aSMKwPCwgnDAIWndbNF06eWsXbcUn53f8Zq4ubOE3K8iMD+3tse6qyPLYBJCoaIkyw+
+	nonHS5oc+APwOfCtL0u6GVEqaeZB8Ycfe6yWf+G+2kCITqHX0KnrgU2/j6t12Q1lJJ9FmIhG5O1
+	TlWnyq9wALKF52hFA3E6H1iCetDeddVDTMXUHuHEunT9jvDlyfN3JyfWYn3xxBrqmBYeuKEbAnN
+	N24KAzr7nNhics0EjN6VUDVnOZEfjL2k6EzSb3DR/OyVEFcge3EJUawes47EJfPhQzVLWg5i/He
+	emuxzAVC7tQqXf3+H+zuRbnRhII0O5R5WaY=
+X-Received: by 2002:adf:e011:0:10b0:48d:f99d:a0d2 with SMTP id ffacd0b85a97d-4abb2168f53mr62269664f8f.15.1796307006886;
+        Thu, 03 Dec 2026 06:10:06 -0800 (PST)
+Return-Path: <claudiu.beznea@tuxon.dev>
+Received: from [192.168.50.4] ([82.78.167.35])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe48sm78089293f8f.23.2026.12.03.06.10.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 06:10:06 -0800 (PST)
+Message-ID: <19ec489c-567a-4ab3-a611-b462eb7212bc@tuxon.dev>
+Date: Thu, 3 Dec 2026 16:10:05 +0200
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|GVSPR10MB392074:EE_
-X-MS-Office365-Filtering-Correlation-Id: eb4651e9-19e4-44d4-39d1-08df512b1d3b
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|11063799006|4143699003|6133799003|22082099003|55112099003|10067099003|56012099006|261102123227099003|261021121427099003|18002099003;
-X-Microsoft-Antispam-Message-Info: +OO5lgZJcZKsl60M3FXouIAKWQTLpDbVnhxcbElAGEmONfHubXf3Jxl6D3yrVfNesTEy9WFpl2Sxjz4nS+mV0dk4wL46HQHbOHgBBneVa1HAs5H3EUmZ284/XHfiLdkrcFhemRh6MCt3bdcNUOYa5J7VY1ND20eU7cZsdzNUymz/y3dvYk3UqGJLNpdOIji55r2Z9tr7smDFDX7scXnQ0FCtO1EPO1EPJT1EC4sBGlK9lh6nUxambLZcLGyW5JD7EmXtQVq2VIz3857kvhN0nKYRLHPVmlUf8HbTswwPEQL1ruD9iZC+6JOtQfdYIJApinO6HoE+5UNezESa3Xr171n3znVaTWQppEoJhGH/tJuljaQ9OIFB5XGhGDQRceQLQW14FV/VF7pmZJzzGRcsQ96Z0X+NwX03/WZyOnRY4s/APjaG73NahQRBDDfceL1CfMTVUow9B7kbqGROVxcWyencHAcz0F4Z+mzYv+PzjJKHV8P26rd0OrY4HhH3A9RO31qyQyGRbwueWLq0KPyPQ+Inh5Enmnn2HbYX6qxZF00uRPwLlKnfVvU+cZjLR0iEHAdR842/y2QNsZECT2FKiUN/A7u9ciF7A3QvbKIBVQpiIst1kP6I7HZQsGsPV9lHXAJFo0ahmOVZ+9IZUI29Ww==
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(11063799006)(4143699003)(6133799003)(22082099003)(55112099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(18002099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?N0xzckk1YTVyMTVraURZdktvSDFRQWh0dzlRVU1YSjFsODBHTysrMS90cVB4?=
- =?utf-8?B?d1dxUmZXOHRQU1krek5FcnJ0dXpVUCtraWdNQmVQTEJaNm84Y1FwZVVMUXFq?=
- =?utf-8?B?dGN5cExYNk5FYW1tTDlSbzQ3QnVTUnpwcTRDV0hDMDRkeGx1ZFYvemFtWkhw?=
- =?utf-8?B?Z21keHlsU1R6WUoxV0FvVG9MOE8vU3NtUVZINnBGUGpjdWFCUHZadDlMTTZ1?=
- =?utf-8?B?ZXJIWk5UNUxCSVNwRzFuVnJpOStMai9WREpab05vR3RkMHZUVU1MWkNMa05w?=
- =?utf-8?B?REFtemcyQXl5T3Z5ODNEVjhGTHF4a1RycnhZaWUrUWE3UTBtZC9tMGRTb0J1?=
- =?utf-8?B?MWhZZFkweldYN3pSWVNiMkREdUdVZzdFczVneTFia0lNYVBMQ29hL3F4QVJh?=
- =?utf-8?B?dUQyU2orL1doaUpWczJ4OEF6QU1WUG95QlZwTG1uOGUyd0VSZFNJaTViUEJX?=
- =?utf-8?B?ZGpVWWl5WGQvWGU3a0lPeUhqVGdzcVAyVUhIMlltaGVHZHEwMVFaNjZjNnRi?=
- =?utf-8?B?U1d5N1FWb1B5MWpsa2RwN1lTWGNhem5GYk1Sc2czYTVjdHkweG1DNVBGT3dj?=
- =?utf-8?B?NmNZbUhEQWxEeHMzK1RzanplajkwUHhjVTNPMHJRRnY5ZW9sRkVOd3d3TkpU?=
- =?utf-8?B?blYxYkVuMUgvZnRaM25uZ0w4MElRbU5aV1JtaWVsRlNhY3d5SmMvSU9UTGtz?=
- =?utf-8?B?MkU0L2tpMnhNc1ZIZGJpWW1xU2NETWF2QTBMaDdoR0k0cEZnT1JkMk9kR2hK?=
- =?utf-8?B?UnlPTWFTYTU2N3NxN0IrTVFVMHNhYVkxR0p1RnRaWlplYVlKN0w0MjNnVlk3?=
- =?utf-8?B?WDgzamlNekFYNVVOd3ZJMWJNMTBwMWkzT2ZWdmJtSy9yRE5tMWdwa3lPR2Zk?=
- =?utf-8?B?ZW5nZUF0Tk04ZmlXT0FXSkRlRmdrdTg5NHpzTEN2eXBHdmNEek9oUU1SQU81?=
- =?utf-8?B?ZFM4eVpicEpIMEU4eUt0KzlEeGFkaHhEZk8yMXc4LzNzdXp2UVphWnFnbllC?=
- =?utf-8?B?ajYwM2E3L1B6c1ZhZXBMaHk4ZTNSR2RIVUdZRjJYamI4aDlJOTc4NHFiVzZy?=
- =?utf-8?B?QXNvVDIyUTBpMFM5bHRNRW95bUZ6bmFRMlY4SWJ4K2w5c2JuTVh3NjZQVTVS?=
- =?utf-8?B?V3l3OTQyckNKZlRzY1krZHhFdmlwRzlxK01ueERPdS9WNVk1NzloMmFEYTQw?=
- =?utf-8?B?K0tjOEsxMTZiVmpkL2lpLzVidmJVVmVhZkU4WnVJSGlrMEZnT2N4eWlxcFNz?=
- =?utf-8?B?NERFQ2JiUkNSMFBEQ2xMd0t1RVYzejVwdlkwdW43cXFIdUhxdVdTK0pEQ1hX?=
- =?utf-8?B?WElHaHY2eFhOejJ3RTZHR2hxeHpmWTBlOHlHU2V4MGJ2RndlL1VVdUFiTUZT?=
- =?utf-8?B?TDFrdWhPTDM0K0JITWdyS2V5em1UVk05SC9HUlhYbVdKWDA4VWNvaGVtWFFU?=
- =?utf-8?B?YUprM2hBZnZaMVQzUUpZWU5zSldmZFJLUjZSR3NXU1hpQ3BtSVZqTmtaT2Rl?=
- =?utf-8?B?WjI3Q2ZWZWkwMlduMXFKd3B2OHo3TGNYQVExTWpHVTdhc05pbTd6V1FWcEh5?=
- =?utf-8?B?YWI5WGhRSk9FeGR6c1VRM3F6aXBSR0JVRWhRSS9QVEJTbXlkK09BWDZkeW9w?=
- =?utf-8?B?bWRvaDVCZjd2bHAwbWxsSmpSbTN0NUo3MlMydGs4dktFbDZsZ0VGc0pBMDZk?=
- =?utf-8?B?TEtBVEo3Q0tWK3ZMMVR4UkordXI2TDFUSk9Ha05qK1Z0R2dtQW1rL21pTzlr?=
- =?utf-8?B?VGU3VkJ5ZHVsQ0RwWmY5eDhmU1N5T2g3Zitxbm1vOExBMStVd051eDZWaW1p?=
- =?utf-8?B?YjU1NVhCMkgvNS9xY3QxaVBXVFB5eXFia2ZwRjVDaDBKeEtNaDg1c3JkUTIx?=
- =?utf-8?B?T1AxY251U3pLbG9SWHR4eitYV29NQjVVdGZTRFZTRFIra0Vra2ZYMStIV2lx?=
- =?utf-8?B?SXUzYkFIZHdaVTI1YUpDODZNbkY0T3AzaHowa0FURHJCWUZRSzFJL0ZiMk5V?=
- =?utf-8?B?WEdEWjRVY0tBWWdqTERQS3M0Tm1yUkdEVURwL01VS0pjT1BnTEhjUEFzbWE2?=
- =?utf-8?B?N202azBCSExWaHNOc2hlNko4YmJMU0FFUk9scWpYaXhBK0Y1Tml3UmJtUks0?=
- =?utf-8?B?bzFIbThZN2JZOVRraXFMTGFOWVIra1h5UUhFSVQ1MWVJblQ3cDJoK1NPdVFx?=
- =?utf-8?B?VzZkU3NOV3MwWDJHY05RQ3IvZzdDSHZHUlFPQ3dMNmkzVlN6eEh1TzhPQ00x?=
- =?utf-8?B?SjlRTFdjaU8vT3lkWEpYUmVSalB4Z1lyWTRFb2N0RmJxOWxiK0NkYlFwU21r?=
- =?utf-8?B?TENhekU2M0JPeUpmNit4bnFFZWdBM0t2SEQwVVRlQVg3czNUMUlQUT09?=
-X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: eb4651e9-19e4-44d4-39d1-08df512b1d3b
-X-MS-Exchange-CrossTenant-AuthSource: AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 10:49:32.6348
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: r4wG8orOWzL9Uwnoccwma4lIlvaEjnFvfNTJpu+sLkly5/8AYsdpoCJHhycr2r7XyQA/wSeIW8tk2Zz+Npc8TA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVSPR10MB392074
+User-Agent: Mozilla Thunderbird
+Subject: Re: [cip-dev] [PATCH 5.10.y-cip 00/69] i3c: Backport I3C support for
+ Renesas RZ/G3S
+To: nobuhiro.iwamatsu.x90@mail.toshiba, pavel@nabladev.com
+Cc: cip-dev@lists.cip-project.org
+References: <20261117114553.1484215-1-claudiu.beznea@tuxon.dev>
+ <TY7PR01MB148181FCF588DAFADE5E80A90CD4B2@TY7PR01MB14818.jpnprd01.prod.outlook.com>
+Content-Language: en-US
+From: claudiu beznea <claudiu.beznea@tuxon.dev>
+In-Reply-To: <TY7PR01MB148181FCF588DAFADE5E80A90CD4B2@TY7PR01MB14818.jpnprd01.prod.outlook.com>
+Content-Transfer-Encoding: 8bit
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Thu, 03 Dec 2026 10:49:46 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25294
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Thu, 03 Dec 2026 14:10:14 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25295
+Content-Type: text/plain; charset="utf-8"; format="flowed"
 
-On 03.12.26 10:20, Ulrich Hecht wrote:
+Hi, Iwamatsu-san,
+
+On 12/3/26 03:48, Nobuhiro Iwamatsu via cip-dev wrote:
+> Hi Claudiu,
 > 
->> On 12/03/2026 9:27 AM CET Masami Ichikawa via cip-dev <masami.ichikawa=miraclelinux.com@lists.cip-project.org> wrote:
->> Sorry, I'll be absent today.
+>> -----Original Message-----
+>> From: Claudiu Beznea <claudiu.beznea@tuxon.dev>
+>> Sent: Tuesday, November 17, 2026 8:45 PM
+>> To: iwamatsu nobuhiro(岩松 信洋 □ＤＩＴＣ○ＣＰＴ)
+>> <nobuhiro.iwamatsu.x90@mail.toshiba>; pavel@nabladev.com
+>> Cc: claudiu.beznea@tuxon.dev; cip-dev@lists.cip-project.org
+>> Subject: [PATCH 5.10.y-cip 00/69] i3c: Backport I3C support for Renesas
+>> RZ/G3S
+>>
+>> From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+>>
+>> Hi,
+>>
+>> Series backports the I3C support for the Renesas RZ/G3S. Along with it 2 client
+>> drivers were backported, tmp108 and lm75, in a similar way it was done for
+>> v6.1 [1] and v6.12 CIPs [2].
+>>
+>> Please provide your feedback.
+>>
+>> Thank you,
+>> Claudiu
+>>
+>> [1]
+>> https://lore.kernel.org/cip-dev/20260717131241.2233788-1-tommaso.merciai.
+>> xr@bp.renesas.com/
+>> [2]
+>> https://lore.kernel.org/cip-dev/20260717131502.2234020-1-tommaso.merciai.
+>> xr@bp.renesas.com/
+>>
+>>
+>> Abdel Alkuor (2):
+>>    hwmon: (lm75) Add AMS AS6200 temperature sensor
+>>    hwmon: (lm75) Fix tmp112 default config
+>>
+>> Adrian Hunter (1):
+>>    i3c: master: Add i3c_master_do_daa_ext() for post-hibernation address
+>>      recovery
+>>
+>> Andrew Davis (1):
+>>    hwmon: (lm75) Remove use of i2c_match_id()
+>>
+>> Arnd Bergmann (1):
+>>    i3c: fix big-endian FIFO transfers
+>>
+>> Biju Das (2):
+>>    pinctrl: renesas: rzg2l: Make QSPI register handling conditional
+>>    arm64: dts: renesas: r9a08g045: Move max-frequency to SoC dtsi
+>>
+>> Claudiu Beznea (22):
+>>    i3c: renesas: Check that the transfer is valid before accessing it
+>>    i3c: renesas: Restore STDBR and EXTBR registers on resume
+>>    i3c: renesas: Reconfigure the DATBAS register on re-attach
+>>    i3c: renesas: Reset the controller on resume
+>>    i3c: renesas: Perform Dynamic Address Assignment on resume
+>>    i3c: renesas: Clean DATBAS register on detach
+>>    i3c: renesas: Fix out-of-bounds access for newdevs mask
+>>    i3c: renesas: Use reset_control_bulk_{assert, deassert}()
+>>    i3c: renesas: Follow a unified pattern for transfer and command
+>>      initialization
+>>    i3c: renesas: Drop the explicit memset() call
+>>    i3c: renesas: Update HW registers after SW computations are done
+>>    i3c: renesas: Organize structures to avoid unnecessary padding
+>>    i3c: renesas: Use the "dev_name:irq_name" format for the interrupt
+>>      name
+>>    i3c: renesas: Drop unnecessary tab
+>>    i3c: renesas: Add runtime PM support
+>>    i3c: renesas: Drop unused structure member 'resuming'
+>>    pinctrl: renesas: rzg2l: Keep member documentation aligned
+>>    pinctrl: renesas: rzg2l: Drop defines present in struct rzg2l_hwcfg
+>>    pinctrl: renesas: rzg2l: Generalize power source code
+>>    pinctrl: renesas: rzg2l: Unify power source handling
+>>    pinctrl: renesas: rzg2l: Add RZ/G3S support for selecting I3C power
+>>      source
+>>    arm64: dts: renesas: rzg3s-smarc-som: Enable I3C
+>>
+>> Cristian Ciocaltea (1):
+>>    clk: Provide devm_clk_bulk_get_all_enabled() helper
+>>
+>> Felix Gu (2):
+>>    i3c: master: renesas: Fix memory leak in renesas_i3c_i3c_xfers()
+>>    i3c: master: renesas: Use __free(kfree) for xfer cleanup in
+>>      renesas_i3c_send_ccc_cmd()
+>>
+>> Frank Li (3):
+>>    hwmon: (tmp108) Add NXP p3t1085 support
+>>    hwmon: (tmp108) Add helper function tmp108_common_probe() to prepare
+>>      I3C support
+>>    hwmon: (tmp108) Add support for I3C device
 > 
-> I won't be able to attend either.
-> 
-> One question I would have wanted to ask is when the last 4.4 is supposed to be released. Is it this month, i.e. the one I'm working on ATM?
-> 
+> Due to changes in the LTS, this patch cannot applied.
+> Could you please rebase it and resubmit?
 
-First release: 2017-01-17
-EOL: 2027-01
+I tried re-applying this series, as is, on top of the latest linux-5.10.y-cip 
+[1] branch but I see no failure. This is the git log I have after applying:
 
-One may expect "mid of January" as EOL, and that would indeed mean two
-more releases. Maybe a topic for the TSC round as well.
+# git log --oneline
+e2e70353a780 (HEAD) soc: renesas: rz-sysc: Convert to common field_get() helper
+85950364db9a hwmon: (tmp108) Add basic regulator support
+c0d7bc38c36e hwmon: (tmp108) Do not fail in I3C probe when I3C regmap is a module
+dacf8920322d hwmon: (tmp108) Add support for I3C device
+2d00eec23ec6 hwmon: (tmp108) Add helper function tmp108_common_probe() to 
+prepare I3C support
+edd12efad605 hwmon: (tmp108) Add NXP p3t1085 support
+fe2bb0e9315f hwmon: (tmp108) Switch to DEFINE_SIMPLE_DEV_PM_OPS() and pm_sleep_ptr()
+dcef4a9dc60c hwmon: (lm75) Fix I3C transfer buffer pointer for incoming data
+73fed304499d hwmon: (lm75) add I3C support for P3T1755
+bfc69ff9dbd1 hwmon: (lm75) separate probe into common and I2C parts
+599ce0e51f21 hwmon: (lm75) Remove superfluous 'client' member from private struct
+273ee3674e4e hwmon: (lm75) simplify regulator handling
+2f6a3397b87d hwmon: (lm75) simplify lm75_write_config()
+c8f20bd3fe22 hwmon: (lm75) Hide register size differences in regmap access functions
+b5724b9bdc90 hwmon: (lm75) Add NXP P3T1755 support
+cd4dd4f96001 hwmon: (lm75) Remove use of i2c_match_id()
+c3c5ba7159bc hwmon: (lm75) Fix tmp112 default config
+1765fc32b981 hwmon: (lm75) Add AMS AS6200 temperature sensor
+98cc917346bd hwmon: (lm75) remove now-unused include
+cc975b5904f2 hwmon: (lm75) fix Wvoid-pointer-to-enum-cast warning
+95b1cdef49d4 i3c: Handle drivers without probe or remove callback
+5e0725b95d96 i3c: Correct the macro module_i3c_i2c_driver
+035856062e51 regulator: Add devm helpers for get and enable
+60e540ef96c3 arm64: dts: renesas: rzg3s-smarc-som: Enable I3C
+6872d0cc0600 arm64: dts: renesas: r9a08g045: Move max-frequency to SoC dtsi
+f8dc193beef1 arm64: dts: renesas: r9a08g045: Move interrupt-parent to root node
+f1035efeda5e arm64: dts: renesas: r9a08g045: Add missing hypervisor virtual 
+timer IRQ
+292a28848f28 arm64: dts: renesas: r9a08g045: Add I3C node
+bdbff75a5b61 clk: renesas: r9a08g045: Add I3C clocks and resets
+1b16b0688795 pinctrl: renesas: rzg2l: Add RZ/G3S support for selecting I3C power 
+source
+993bdbd01e6f pinctrl: renesas: rzg2l: Unify power source handling
+83eb7fff01a8 pinctrl: renesas: rzg2l: Generalize power source code
+45f4e9266f2a pinctrl: renesas: rzg2l: Drop defines present in struct rzg2l_hwcfg
+5b04d4f3a6f0 pinctrl: renesas: rzg2l: Make QSPI register handling conditional
+a2d21091a740 pinctrl: renesas: rzg2l: Keep member documentation aligned
+e3981d61a064 pinctrl: renesas: rzg2l: Fix type in .pin_config_group_get() callback
+ebb75031d4c7 i3c: renesas: Don't register devices when ENTDAA times out
+7617b4f958e7 i3c: renesas: Drop unused structure member 'resuming'
+2fde1d13db20 i3c: renesas: Add runtime PM support
+d4302491977a i3c: renesas: Drop unnecessary tab
+b82eb969bfbf i3c: renesas: Use the "dev_name:irq_name" format for the interrupt name
+6116003e2716 i3c: renesas: Organize structures to avoid unnecessary padding
+473d883742f2 i3c: renesas: Update HW registers after SW computations are done
+52d4ffb9b6c2 i3c: renesas: Drop the explicit memset() call
+ca9467ec1791 i3c: renesas: Follow a unified pattern for transfer and command 
+initialization
+def4832f0e03 i3c: renesas: Use reset_control_bulk_{assert, deassert}()
+ab9ec5c7ffc8 i3c: renesas: Fix out-of-bounds access for newdevs mask
+a5773b2fdcd6 i3c: renesas: Clean DATBAS register on detach
+42ba06af8546 i3c: renesas: Perform Dynamic Address Assignment on resume
+48c8f49700af i3c: renesas: Reset the controller on resume
+6d8d501cc92d i3c: renesas: Reconfigure the DATBAS register on re-attach
+81c4b6eb9e5b i3c: renesas: Restore STDBR and EXTBR registers on resume
+b48fc157f35d i3c: renesas: Check that the transfer is valid before accessing it
+143ccd21cac5 i3c: master: renesas: Use __free(kfree) for xfer cleanup in 
+renesas_i3c_send_ccc_cmd()
+122ca8be092a i3c: master: renesas: Fix memory leak in renesas_i3c_i3c_xfers()
+a6d5ea479d95 i3c: renesas: Add suspend/resume support
+3243ff6319d6 i3c: renesas: Factor out hardware initialization to separate function
+6179b0a069f8 i3c: renesas: Store clock rate and reset controls in struct renesas_i3c
+42a4c833f7a9 i3c: renesas: Switch to clk_bulk API and store clocks in private data
+6616b3138907 clk: Provide devm_clk_bulk_get_all_enabled() helper
+e8ccf6f1aaf9 clk: Provide managed helper to get and enable bulk clocks
+4b7c3cf8e19f i3c: renesas: Simplify return statement in 'renesas_i3c_daa'
+df64c8470c2f i3c: master: Add basic driver for the Renesas I3C controller
+022273c87c7b i3c: master: Add i3c_master_do_daa_ext() for post-hibernation 
+address recovery
+60bc9eeb0acb i3c: fix big-endian FIFO transfers
+7eedcdbe6040 i3c: master: Add inline i3c_readl_fifo() and i3c_writel_fifo()
+0a095d4d3e16 i3c: Add more parameters for controllers to the header
+8d315d42fdcc i3c: Standardize defines for specification parameters
+c976c5b8b2b3 bitops: add generic parity calculation for u8
+a45742801e03 (linux-cip/linux-5.10.y-cip) arm64: dts: renesas: r9a07g044: Add 
+DMA properties to serial nodes
+8f298c474af3 dmaengine: sh: rz-dmac: Set the Link End (LE) bit on the last 
+descriptor
+e00ba049eb90 ASoC: renesas: rz-ssi: Use generic PCM dmaengine APIs
+3543b25b586d ASoC: renesas: rz-ssi: Add pause support
+eeaf9d2b6331 ASoC: renesas: rz-ssi: Fix playback and capture
+ef2c96c0fb84 ASoC: renesas: rz-ssi: Drop goto label
+b8842572e5b6 ASoC: renesas: rz-ssi: Drop the & operator in front of function name
+57eb399992e6 ASoC: renesas: rz-ssi: Drop unnecessary if condition
+ad341b2bded5 ASoC: renesas: rz-ssi: Simplify the logic in rz_ssi_stream_is_play()
+cb9fd25f3c82 ASoC: renesas: rz-ssi: Use guard() for spin locks
+3f756323be97 ASoC: renesas: rz-ssi: Add a check for negative sample_space
+f27bd8fd57e3 dmaengine: sh: rz-dmac: Fix off-by-one in residue lmdesc lookup
+bdd73866557d dmaengine: sh: rz-dmac: Add suspend to RAM support
+24b511190cc4 dmaengine: sh: rz-dmac: Add runtime PM support
+5664ef7000a2 dmaengine: sh: rz-dmac: Adjust rz_dmac_chan_get_residue() to return 
+error codes
+c7a3b8121546 dmaengine: sh: rz-dmac: Add cyclic DMA support
+9537afac5376 dmaengine: sh: rz-dmac: Drop the update of channel->chctrl with 
+CHCTRL_SETEN
+a1eef2c93f17 dmaengine: sh: rz-dmac: Refactor pause/resume code
+fd304abdcd61 dmaengine: sh: rz-dmac: Use virt-dma APIs for channel descriptor 
+processing
+d802a89e51d3 dmaengine: sh: rz-dmac: Add helper to check if the channel is paused
+8f3837f7fa6f dmaengine: sh: rz-dmac: Add helper to check if the channel is enabled
+87d82945a6c7 dmaengine: sh: rz-dmac: Save the start LM descriptor
+8f94bcc2d3a1 dmaengine: sh: rz-dmac: Add helper to compute the lmdesc address
+605940f44a8a dmaengine: sh: rz-dmac: Use rz_dmac_disable_hw()
+a92518a315ce dmaengine: sh: rz-dmac: Use list_first_entry_or_null()
+957e55b9253c dmaengine: sh: rz-dmac: Fix incorrect NULL check for list_first_entry()
+b75fd093de44 dmaengine: sh: rz-dmac: Move interrupt request after everything is 
+set up
+beee7bd6d523 dmaengine: sh: rz-dmac: Add device_{pause,resume}() callbacks
+82a77dec1ea6 dmaengine: sh: rz-dmac: Add device_tx_status() callback
+4187ea958ebb dmaengine: sh: rz-dmac: Use rz_lmdesc_setup() to invalidate descriptors
+9effd70d8442 dmaengine: sh: rz-dmac: Drop unnecessary local_irq_save() call
+fc25939124b9 dmaengine: sh: rz-dmac: Drop goto instruction and label
+7006036e105b dmaengine: sh: rz-dmac: Drop read of CHCTRL register
+436a9ad99ed7 dmaengine: sh: rz-dmac: Move CHCTRL updates under spinlock
+342e3be23516 dmaengine: sh: rz-dmac: Protect the driver specific lists
+8353d6ebfd83 dmaengine: sh: rz-dmac: Make channel irq local
+ca79eed1cd85 dmaengine: sh: rz-dmac: handle configs where one address is zero
+b19f3d552354 dmaengine: sh: rz-dmac: Avoid format-overflow warning
+bd8b111cdf1d (tag: v5.10.275-cip80) Mark this as 5.10.275-cip80 release.
 
-Jan
+> Commit: cc97bfac5a53 ("hwmon: (tmp108) Fix initial conversion delay and wait until ready")
 
--- 
-Siemens AG, Foundational Technologies
-Linux Expert Center
+This commit is also present on my tree:
+
+# git log --oneline drivers/hwmon/tmp108.c
+85950364db9a hwmon: (tmp108) Add basic regulator support
+c0d7bc38c36e hwmon: (tmp108) Do not fail in I3C probe when I3C regmap is a module
+dacf8920322d hwmon: (tmp108) Add support for I3C device
+2d00eec23ec6 hwmon: (tmp108) Add helper function tmp108_common_probe() to 
+prepare I3C support
+edd12efad605 hwmon: (tmp108) Add NXP p3t1085 support
+fe2bb0e9315f hwmon: (tmp108) Switch to DEFINE_SIMPLE_DEV_PM_OPS() and pm_sleep_ptr()
+cc97bfac5a53 hwmon: (tmp108) Fix initial conversion delay and wait until ready
+dfce0c917cd5 hwmon: (tmp108) Fix jiffies wraparound in conversion-ready check
+6748703856d4 hwmon: use simple i2c probe function
+c942fddf8793 treewide: Replace GPLv2 boilerplate/reference with SPDX - rule 157
+6cbd4926a2ac hwmon: (tmp108) Use HWMON_CHANNEL_INFO macro
+1c96a2f67cd9 regmap: split up regmap_config.use_single_rw
+66e1c9171339 hwmon: Add Texas Instruments TMP108 temperature sensor driver.
+
+Please let me know if I'm missing something.
+
+Thank you for your review,
+Claudiu
+
+[1] 
+https://git.kernel.org/pub/scm/linux/kernel/git/cip/linux-cip.git/log/?h=linux-5.10.y-cip
