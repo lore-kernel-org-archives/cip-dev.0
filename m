@@ -1,59 +1,115 @@
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5534.1796381122634586439
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.5537.1796381123683661748
  for <cip-dev@lists.cip-project.org>;
- Fri, 04 Dec 2026 02:45:22 -0800
+ Fri, 04 Dec 2026 02:45:23 -0800
 Authentication-Results: mx.groups.io;
- dkim=none (message not signed); spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: srs0=valf=jx=tuxon.dev=claudiu.beznea@kernel.org)
+ dkim=none (message not signed); spf=pass (domain: kernel.org, ip: 172.234.252.31, mailfrom: srs0=valf=jx=tuxon.dev=claudiu.beznea@kernel.org)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7D6CF62DB2;
+	by sea.source.kernel.org (Postfix) with ESMTP id A3F7540597;
+	Fri,  4 Dec 2026 10:45:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A96D01F00935;
 	Fri,  4 Dec 2026 10:45:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57F4B1F00A16;
-	Fri,  4 Dec 2026 10:45:20 +0000 (UTC)
 From: Claudiu Beznea <claudiu.beznea@tuxon.dev>
 To: nobuhiro.iwamatsu.x90@mail.toshiba,
 	pavel@nabladev.com
 Cc: cip-dev@lists.cip-project.org
-Subject: [PATCH v2 5.10.y-cip 0/3] hwmon: (tmp108): Add I3C support
-Date: Fri,  4 Dec 2026 12:45:15 +0200
-Message-ID: <20261204104518.1192293-1-claudiu.beznea@tuxon.dev>
+Subject: [PATCH v2 5.10.y-cip 1/3] hwmon: (tmp108) Add support for I3C device
+Date: Fri,  4 Dec 2026 12:45:16 +0200
+Message-ID: <20261204104518.1192293-2-claudiu.beznea@tuxon.dev>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261204104518.1192293-1-claudiu.beznea@tuxon.dev>
+References: <20261204104518.1192293-1-claudiu.beznea@tuxon.dev>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 List-Id: <cip-dev.lists.cip-project.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Fri, 04 Dec 2026 10:45:28 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25302
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25303
 Content-Type: text/plain; charset="utf-8"
 
-From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+From: Frank Li <Frank.Li@nxp.com>
 
-Hi,
+commit c40655e3310649866c4ebf7a10f0d53802ebdfa9 upstream.
 
-Patches in this series add I3C support for the tmp108 driver. The
-initial version was posted at [1]. The patches in this version are
-rebased on top of the latest v5.10 CIP as requested in [1].
+Add support for I3C device in the tmp108 driver to handle the P3T1085
+sensor. Register the I3C device driver to enable I3C functionality for th=
+e
+sensor.
 
-Thank you,
-Claudiu
-
-Changes in v2:
-- rebased on top of the latest v5.10 CIP
-
-[1] https://lore.kernel.org/all/20261117114553.1484215-1-claudiu.beznea@t=
-uxon.dev
-
-Frank Li (1):
-  hwmon: (tmp108) Add support for I3C device
-
-Jarkko Nikula (1):
-  hwmon: (tmp108) Do not fail in I3C probe when I3C regmap is a module
-
-Stanislav Jakubek (1):
-  hwmon: (tmp108) Add basic regulator support
-
+Signed-off-by: Frank Li <Frank.Li@nxp.com>
+Message-ID: <20241112-p3t1085-v4-2-a1334314b1e6@nxp.com>
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+---
  drivers/hwmon/Kconfig  |  1 +
  drivers/hwmon/tmp108.c | 35 ++++++++++++++++++++++++++++++++++-
  2 files changed, 35 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index 6f8022008f85..b8bdc000c19e 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -1840,6 +1840,7 @@ config SENSORS_TMP108
+ 	tristate "Texas Instruments TMP108"
+ 	depends on I2C
+ 	select REGMAP_I2C
++	select REGMAP_I3C if I3C
+ 	help
+ 	  If you say yes here you get support for Texas Instruments TMP108
+ 	  sensor chips and NXP P3T1085.
+diff --git a/drivers/hwmon/tmp108.c b/drivers/hwmon/tmp108.c
+index 321d5bb56ec0..e22731482103 100644
+--- a/drivers/hwmon/tmp108.c
++++ b/drivers/hwmon/tmp108.c
+@@ -13,6 +13,7 @@
+ #include <linux/mutex.h>
+ #include <linux/of.h>
+ #include <linux/i2c.h>
++#include <linux/i3c/device.h>
+ #include <linux/init.h>
+ #include <linux/ktime.h>
+ #include <linux/regmap.h>
+@@ -436,7 +437,39 @@ static struct i2c_driver tmp108_driver =3D {
+ 	.id_table	=3D tmp108_i2c_ids,
+ };
+=20
+-module_i2c_driver(tmp108_driver);
++static const struct i3c_device_id p3t1085_i3c_ids[] =3D {
++	I3C_DEVICE(0x011b, 0x1529, NULL),
++	{}
++};
++MODULE_DEVICE_TABLE(i3c, p3t1085_i3c_ids);
++
++static int p3t1085_i3c_probe(struct i3c_device *i3cdev)
++{
++	struct device *dev =3D i3cdev_to_dev(i3cdev);
++	struct regmap *regmap;
++
++#ifdef CONFIG_REGMAP_I3C
++	regmap =3D devm_regmap_init_i3c(i3cdev, &tmp108_regmap_config);
++#else
++	regmap =3D ERR_PTR(-ENODEV);
++#endif
++
++	if (IS_ERR(regmap))
++		return dev_err_probe(dev, PTR_ERR(regmap),
++				     "Failed to register i3c regmap\n");
++
++	return tmp108_common_probe(dev, regmap, "p3t1085_i3c");
++}
++
++static struct i3c_driver p3t1085_driver =3D {
++	.driver =3D {
++		.name =3D "p3t1085_i3c",
++	},
++	.probe =3D p3t1085_i3c_probe,
++	.id_table =3D p3t1085_i3c_ids,
++};
++
++module_i3c_i2c_driver(p3t1085_driver, &tmp108_driver)
+=20
+ MODULE_AUTHOR("John Muir <john@jmuir.com>");
+ MODULE_DESCRIPTION("Texas Instruments TMP108 temperature sensor driver")=
+;
 --=20
 2.43.0
 
