@@ -1,193 +1,122 @@
-Received: from mo-csw.securemx.jp (mo-csw.securemx.jp [210.130.202.131])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.1246.1796359222634710905
+Received: from mta-65-225.siemens.flowmailer.net (mta-65-225.siemens.flowmailer.net [185.136.65.225])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3091.1796370939698325488
  for <cip-dev@lists.cip-project.org>;
- Thu, 03 Dec 2026 20:40:23 -0800
+ Thu, 03 Dec 2026 23:55:40 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=nobuhiro.iwamatsu.x90@mail.toshiba header.s=key2.smx header.b=PsSq33uY;
- spf=pass (domain: mail.toshiba, ip: 210.130.202.131, mailfrom: nobuhiro.iwamatsu.x90@mail.toshiba)
-DKIM-Signature: v=1;a=rsa-sha256;c=relaxed/simple;d=mail.toshiba;h=From:To:CC:
-	Subject:Date:Message-ID:References:In-Reply-To:Content-Type:
-	Content-Transfer-Encoding:MIME-Version;i=nobuhiro.iwamatsu.x90@mail.toshiba;
-	s=key2.smx;t=1796359219;x=1797568819;bh=SuTOvqCsB4ZJWahwgvY5qNy/JxB+Dd0vblHJE
-	Vf2Kdw=;b=PsSq33uYjIaqxz68emXo3gLRK0d7xlqM3uWBisI5KeHdoDg6vWD5bM28dtzMi7DhQ7l
-	Ndm77yTaa5G0PuTinm35S4wHhUrSfd0hkT9A8tn7q0wU2n1oNCDPkaUOHt15GKboSt5+utr1nTuyr
-	CNOjbnTEv/x6hMoYAqmPkSfO6TyRk9WPvcTe7M27UO1ObRPC2k3Rik596bhEYGP0KqR/NkclSzxdP
-	ivIuhH8bJbg3y6YCObG2Ea0LksAUGXvCvU0RKAF9wDOogNXFeoela+6HotG2UcymqO6pij1K2Veas
-	Fb6G6UYgDxRc7M9HQ3YloKlMf0kAkR1YyG6uTHN99Nbw==;
-Received: by mo-csw.securemx.jp (mx-mo-csw1120) id 6B44eIRN208728; Fri, 4 Dec 2026 13:40:19 +0900
-X-Iguazu-Qid: 2rWhnX7phr3wU45tBg
-X-Iguazu-QSIG: v=2; s=1; t=1796359218; q=2rWhnX7phr3wU45tBg; m=Bw4Eu+lI9/2s8SrmAmYjmoxvbDu+gVBhEdoPrIFG/Tw=
-Received: from imx2-a.toshiba.co.jp (imx2-a.toshiba.co.jp [106.186.93.35])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	 id 4jgf1Z3wzyz4vys; Fri,  4 Dec 2026 13:40:18 +0900 (JST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dbJcyRDbm+zVSawZhnsNk4XCMCQ6SBn26l0PcoNf8K0TP+/jU8GkXjnWHua09j0lMv72xKc75cvE/QAMBMXqZxpBpU0wSf85pE/73QTPtU+spxTRY6CFkgbW5OuaoavOnBgheaTj1ioigJ/mrLP9J/YalKFI6N4h8GwRhS5UOCHPTM3FNMBw9Aur+CREOf1cJZVC2gXdkYwkmST1y5YlifzwxRe02jPyNV7bEDxjny322OoeMVH0eD6HnobR2fF58Zulvn5m5lHF+faiOwySbyKum9gip6FwbkKg77E8JYK1dFNeUUDC5PrShEw3saWkFWwEk5pa7Ey+mSHSWri3JQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=SuTOvqCsB4ZJWahwgvY5qNy/JxB+Dd0vblHJEVf2Kdw=;
- b=Gti/5UeQJSq3J6pXCFB8XAZzHXt4WxJTCnE13zjfPJAEUUZhFPw9qnDSTjALAe9oon/2wZA/QvO5a0WxWoeIyBTSFxWHUZ3GncH8Yi+YC8RgcP3NM0m6+3LHX7jzHU7/6Eb3SVKI3cNK58jszq/pIDytuCMFHmzfyi3Ze9uhKX7vPpfLSNhjTlluYgmf2ET3fqDrZ65aN4P2yH8iQK9Ol/fVh0d7EvSaPUHl2NzVPZEtORl0QV+didqc4Lm7c152aA+lK46piDaGbmAsM+mHP23jdq/hRTM+GIFSsabk/R+aeNJAwfL6FzcMGBrHtvYLA0mwNCUompLpcYryb2rHCA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mail.toshiba; dmarc=pass action=none header.from=mail.toshiba;
- dkim=pass header.d=mail.toshiba; arc=none
-From: <nobuhiro.iwamatsu.x90@mail.toshiba>
-To: <christoph.steiger@siemens.com>, <cip-dev@lists.cip-project.org>
-CC: <jan.kiszka@siemens.com>, <felix.moessbauer@siemens.com>,
-        <Quirin.Gylstorff@siemens.com>, <negar.masoudifar@siemens.com>
-Subject: RE: [cip-dev] Kernel Vulnerability Triaging and SBOMs for CIP
-Thread-Topic: [cip-dev] Kernel Vulnerability Triaging and SBOMs for CIP
-Thread-Index: AQHdfU2uanwdueJuLky8sCN53Cvy4rdMVW0A
-Date: Fri, 4 Dec 2026 04:40:13 +0000
-X-TSB-HOP2: ON
-Message-ID: <TY7PR01MB14818BCD8F8908842A4C09B87CD4A2@TY7PR01MB14818.jpnprd01.prod.outlook.com>
-References: <eefa6825-b571-4671-a870-5845f8700af5@siemens.com>
-In-Reply-To: <eefa6825-b571-4671-a870-5845f8700af5@siemens.com>
-Accept-Language: ja-JP, en-US
-Content-Language: ja-JP
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=mail.toshiba;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TY7PR01MB14818:EE_|TY3PR01MB10402:EE_
-x-ms-office365-filtering-correlation-id: 78c44526-9c5c-4f9c-516a-08df51c0b029
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|376014|23010399003|1800799024|366016|11063799006|6133799003|22082099003|261009223027099003|18002099003|3023799007|10067099003|56012099006|261102123227099003|261021121427099003|261026140227099003|261022075727099003|261022105027099003|261026121527099003|261028144727099003|38070700021;
-x-microsoft-antispam-message-info: dNm9kWuo1LyLgEePVy5nWkmFbjnN7/BZUgJltslu1kVCjuW3c2AyW+EqFwFcReifdimazu5np1qu5BfQckfcSB8BzOM2q6j7GH4tDHXDmERWpx25GlP9CjfKwd1HIjAWWE3zINELctxValOs19mD8TVMJAo3qd+59qa96zlNNfdKmDzlgAqucBAGaRd6JFfwpay46gXzeTCoKbW48OoEYK9C24yDp/Tb7S113j2TKfhIBicXhzcFflrTevSEUJFoMeDaOMuWlJabCDasOuduPLVZb+wbK/ZmwxdlZHgzNDu7tPrs8Xt+m3X0idTB6pR0kO2MUMCHOtj0vft/+9pmOVJJEZnmeR9LpYqRmcwVDUvxpKzZu/eHdxVCwXJEc/deO1B5XXe2HIVLWY/wC8G/duzmj1eDJVfhogKuWzNktR/chI9MHSFuM9+aJF1vdHJy8MhfmGXHU1e1RR47gUw3KTdd6hHdvIC6e8f8EFmBqDKYxwPnjREGtzR/3EJpDqZQBcQXY4H+q15+oAK91JKGyDFqe4SgygdNn5EoceMsheT2uJ4eibxPh7ofcx38xA9HGIay7rOXDBxBp8qOKpVRd3yZ1pP1gXbylkm2traUXHkiy0dPqvNy48eNvBVo7HmU5au+77TFJp9oR/AJENYjbQjQRO+srn5bS1GUFpg9VaE=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:ja;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY7PR01MB14818.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(1800799024)(366016)(11063799006)(6133799003)(22082099003)(261009223027099003)(18002099003)(3023799007)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261026140227099003)(261022075727099003)(261022105027099003)(261026121527099003)(261028144727099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?YWdHSG5QL1ZzaUVkb2l6VXpVUlUxRGxYUExwdnMySFh1WmZJb3pqNXJEQkVq?=
- =?utf-8?B?NWtEUkd4bUdUaURsMWZHcFh6dzVkUmdXekhlUkpQdE5aZ0xQMDNxRll0eU9Q?=
- =?utf-8?B?WUJKZlVOMVVKcldBMHA4M05aRGZ5SFp4QmNQNFJxQUJOZ2ZwK3ZrZFVJS2p3?=
- =?utf-8?B?b20vOWlsZlAraUpxWlRydm1waW53c3NqR2pvcWRienFud0ZtWVIxVDhUYVJY?=
- =?utf-8?B?eUhmWTIrc1JVV0VyZlpBREpyU1JzcmY3VGoydVRxLzBESUxTSmIyZHcxd2py?=
- =?utf-8?B?MXpLczV1WjRDTkpIaXAxZW1COStXTjRWYzV3Tk15YnB2VGd0ZzNkV292c3lK?=
- =?utf-8?B?cExnaWFnaGxSaGU0K2lOd096RWliSmxpSXJJcnhDVm5QdVo2S1JtV1F5K25u?=
- =?utf-8?B?bUx6dm9LcVpncW9TTEQzT2lRTldSOU0va3ppYURVNmhoUmtPM0M5WXJheUNH?=
- =?utf-8?B?Y01MNXdUVjgvejl6QWloT25Cb0luOTkyL3hXbVB1ZGR6MUNuZjZFRGkxWU1k?=
- =?utf-8?B?NUh5cy9ObWxUZUNPOEM4dWFiKzFVOVJ6VlA5b0E0YWZ0cDN0cHluZUNaSGF0?=
- =?utf-8?B?N2FsYjEwZi9HTURKRG9zWW45TnNBSERHQWtyeFZnQWxmaTdrSHF0OExsNW5z?=
- =?utf-8?B?ZTF3OGhhbUZRd1R0Sm9JWVU2K29HZzVnNGQ1eEJoNlBVNnh0MThhSStQUTRT?=
- =?utf-8?B?bEVmK2Uwa0oxTkwxZUpnZGNHUVcrUVV5bUZ0K3huakhleUdRNTBHYThjNHR1?=
- =?utf-8?B?VDJJcnYrdDVGQWlZRkthYWF4alVXR0wwdnV6T3dDeEJUTXlJbTVMdVZJcEIy?=
- =?utf-8?B?SnFUOXdiY0IyV1lOWG1tNDhQVHJ2MXZIWXFTb3hROUtIcEdEMkRFMDdBazNy?=
- =?utf-8?B?V0k5RlMyV0hJdnliMThIU3JaWVpKTEpiREVHaEZCQjFpZFg2OE9kQjFhUlRC?=
- =?utf-8?B?RThmN0RzcUh0cjRkVE0xeG5KYmN4RjIybXBmUmFiOHIwbStwdCt4U0szdmVr?=
- =?utf-8?B?SXlmVFNOelNPd0MwUjBiWldyTm1FbS8yRzNGVlNqUGpQMUNmNmVJNU9rL0VJ?=
- =?utf-8?B?NlBvN1huSFBUVWUxY2RQYm53SEo4eWZXbzRqSmw5OTZCelFjOEdqdjNXT1VY?=
- =?utf-8?B?QTg0Wi9EY2RNdWlEK1ZHTzByNGNBT0pWbjhXdWltclFlRHFobldQK3U4b2Zx?=
- =?utf-8?B?cXVRdnhmRTl4TTdPZS92aHVyeXBYV2N6a0UrV0p0MGZzTi9ybnBnS1pDZ0F2?=
- =?utf-8?B?VFhrb3hMZlB5MVBDdHdsaE9tN1R2czNROVAwWkZrVU0zNXJPQytnK1ppNnZS?=
- =?utf-8?B?ZERUNitnTlAzcUV1VnF1dVlMci9vbHdSdDVlSmo2OE5MZlNXeEpzNFkvZS9r?=
- =?utf-8?B?bTZPUllsSE5DUWxMUVIrbTZoMVE4UDBvUk9DOEcxbUh0SnhUTUlOWWNjb1dk?=
- =?utf-8?B?eGw2RFFKUkhBU1g3NnpSdzh3THdJRjJaNk1oNy9sZnh0Q3kxMi9McDB0QkQy?=
- =?utf-8?B?R21sTzBPdllyMmpSbVBLM1NseTFaRk9nR2NTU0E5d003RG9UeVJJY0RxWWdh?=
- =?utf-8?B?Z3QwRnB0dlh5VFd5ejA1Uk9QT3NUNUEwNW9ja0YybkhsUmcxa3VPcUtWaVQv?=
- =?utf-8?B?UEtnODhmVHJmblVQSmxvb3h5KzdGdUhsc2UxWmFtdzNVckM2cnppUEFxbHpH?=
- =?utf-8?B?Y0NOMWFQZm9lMjIvb25MZTN2OWlyQjdodFpNNEJJWW44NmxRdEN2RFQ3YlZY?=
- =?utf-8?B?amR0eDBybmpFRnNmdjBpNDBKbUsrdHB6NzZ5bDY1Qnc3NVh4azBSZjZmWjdO?=
- =?utf-8?B?WFZHT0N0UXJ4ckNuMi9YQlZORU9YNkh2Nk1VSjRrcnd0UFhXN1FZdFM3bjhh?=
- =?utf-8?B?aDBGV3c3UW13SVRXZUNUMFpkYm45dEhyWlRHZHNPT0ljVVI3a2k1ZVNoanB5?=
- =?utf-8?B?SGl3ZldRNUx2U1dpMWNGSjNUaEtJV3RBVmg0Qk0xRG1OOEN4bEVhSjJVdEFJ?=
- =?utf-8?B?dkpSZEpmZHh6aWZaSEZya0Izd2J6dU54SFZScXNHcEk4eFhUWDVQdHArcXdQ?=
- =?utf-8?B?aVUzbElJeEp5RUJaRjlZVGlFbjdpU0pjb1FpODYyOE11ZTZ2Q3oyQjlPY3Y2?=
- =?utf-8?B?Kzl5VHhWNTdxc29JTjZCaWpJWG9IVGVmQ2tCQ0N2WmN3WHhyanhBcWF4YW1a?=
- =?utf-8?B?anJRUDVxcGd0eEphaTVlSHUyTkdCVUpkNjcyM28zTEhxaktJYURhMW5GTGpK?=
- =?utf-8?B?MU8rQ1J2cThkZzBvMWhqRTVPKzhOUDRGdnlvaW9rQ0V4WWxlQTlzejVqU0Rl?=
- =?utf-8?B?em5GMzFpdW1oVExSZUpCRXg3S0JRK0RrdUJnTG5ZV2lLaW5IblZYMHptNHV6?=
- =?utf-8?Q?ve/kIG1GlyMP5E10=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+ dkim=pass header.i=badrikesh.prusty@siemens.com header.s=fm1 header.b=ZORaayUq;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.225, mailfrom: fm-1328765-202612040755369ff8bb760b00020740-cplvpz@rts-flowmailer.siemens.com)
+Received: by mta-65-225.siemens.flowmailer.net with ESMTPSA id 202612040755369ff8bb760b00020740
+        for <cip-dev@lists.cip-project.org>;
+        Fri, 04 Dec 2026 08:55:37 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
+ d=siemens.com; i=badrikesh.prusty@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
+ bh=5LftYwNQwgj8k+X/PUstUqe1fCN1E2+xwmp8rNJ6+wk=;
+ b=ZORaayUq/qAKZazcTE2htiDoF1OO657k8K2FV4/bi559wWsXCC2EkAonIuSoYw2MtZGV8E
+ t0dlWIietFRfDPcV+iyJEUtYoZF+OIlraG3eyhfgjOhBngb0sA2dwixiGshwGOQfOhZVo/o8
+ ICSurNoKjOUDuDczjV/Mbn/m6n226d1LnCFAM+IAO+EUADN946MKR9szF1cTGyr4BdwS2H+j
+ SEVn4SscxrPxqNdFD8jhd2zMi+WAfGGI58f+mc8gNsaM/y2UXQ+Ey5Jd0J3O/NaQeA87331d
+ g4WEhSdQ1ORZW50FTqeJemfcx3PFUmMQbRDcUM4MvaHtx3hMpqXvbcuw==;
+From: Badrikesh Prusty <badrikesh.prusty@siemens.com>
+To: cip-dev@lists.cip-project.org
+Cc: jan.kiszka@siemens.com,
+	Badrikesh Prusty <badrikesh.prusty@siemens.com>
+Subject: [PATCH] linux-cip: Update to 5.10.275-cip80, 6.1.193-cip63[-rt33], 6.12.120-cip37
+Date: Fri,  4 Dec 2026 02:55:16 -0500
+Message-ID: <20261204075516.175850-1-badrikesh.prusty@siemens.com>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: n2jauUBahHzAdJ669o1CaN6WKdmNDakrI73IDNs23y4e5I+7OjZlEPAhPzOdrqzrHwPDGlc/GRaV03rqnuIAR2ESqqGVftCkSsSdxyAwlgp/sE5mvPkUagnPGS3mH3smPk3CFxFGjEbskQs6tGSy2AowMtBT+KzpZRsiXWIe2MfpjKRYcLPG+Hjr36D+HftD7B0jxVqqhz6PLXYk+rWX0aUA/tLssoORCT18DY1DLugkTuESZSW67EA098zPAGeSna//hkVDc6qqcH+ksXcqctCW5WR7gLp9b9iT8pbT/GgTeKprZRj5hnE3YZaLE6LBntApsosAK9Qt6mNJIT7UOA==
-X-OriginatorOrg: mail.toshiba
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TY7PR01MB14818.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 78c44526-9c5c-4f9c-516a-08df51c0b029
-X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 04:40:14.0425
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: f109924e-fb71-4ba0-b2cc-65dcdf6fbe4f
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: J9OaddWvbr5Iqx4hs7teUjXqm5EFDyV7FNm80S0mxc3iSqMbGTEmqHz88lVUiNskDov1012xAgHZiPSTMqA7JA4BfhSGF929FpGvqLwItgG60kAitIGsZtZ9015e1Dva
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY3PR01MB10402
+Content-Transfer-Encoding: 8bit
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-1328765:519-21489:flowmailer
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Fri, 04 Dec 2026 04:40:36 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25299
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Fri, 04 Dec 2026 07:55:41 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25300
+Content-Type: text/plain; charset="utf-8"
 
-SGkgQ2hyaXN0b3BoLA0KDQpJIGFtIGFsc28gaW50ZXJlc3RlZCBpbiB0aGlzLiBBbmQgSSBoYXZl
-IGEgcXVlc3Rpb246DQpIb3cgZG8geW91IGVudmlzaW9uIG1hbmFnaW5nIHRoZSBvdXRwdXQgZnJv
-bSBrZXJuZWxzYm9tIGFzIHBhcnQgb2YgYW4gU0JPTSBmb3IgdGhlIGVudGlyZSBzeXN0ZW0/DQoN
-CkFzIHlvdSBrbm93LCBrZXJuZWxzYm9tIHN1cHBvcnRzIG9ubHkgU1BEWCAzLnguIFdlIGFyZSBj
-dXJyZW50bHkgaW4gYSB0cmFuc2l0aW9uYWwgcGVyaW9kDQp3aGVyZSBib3RoIFNQRFggMy54IGFu
-ZCAyLjMgY29leGlzdCwgYW5kIGl0IGlzIG15IHVuZGVyc3RhbmRpbmcgdGhhdCBtYW55IHRvb2xz
-IHN0aWxsIGxhY2sNCnJvYnVzdCBzdXBwb3J0IGZvciBTUERYIDMueC4NCkNvbnNlcXVlbnRseSwg
-SSB0aGlua2l0IGlzIGN1cnJlbnRseSBkaWZmaWN1bHQgdG8gY29uc29saWRhdGUgdGhlIG91dHB1
-dCBmcm9tIGtlcm5lbHNib20gd2l0aCB0aGUNCnJlc3VsdHMgZnJvbSB0aGUgcm9vdGZzIChzdWNo
-IGFzIHRob3NlIGdlbmVyYXRlZCBieSBkZWJzYm9tKSBpbnRvIGEgc2luZ2xlLCB1bmlmaWVkIFNC
-T00uDQpBdCB0aGlzIHN0YWdlLCB3b3VsZCBpdCBiZSBiZXR0ZXIgdG8gbWFuYWdlIHRoZSBTQk9N
-cyBmb3IgdGhlIGtlcm5lbCBhbmQgdGhlIHJvb3RmcyBzZXBhcmF0ZWx5Pw0KDQpCZXN0IHJlZ2Fy
-ZHMsDQogIE5vYnVoaXJvDQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTog
-Q2hyaXN0b3BoIFN0ZWlnZXIgdmlhIGNpcC1kZXYNCj4gPGNocmlzdG9waC5zdGVpZ2VyPXNpZW1l
-bnMuY29tQGxpc3RzLmNpcC1wcm9qZWN0Lm9yZz4NCj4gU2VudDogVGh1cnNkYXksIE5vdmVtYmVy
-IDI2LCAyMDI2IDExOjI3IEFNDQo+IFRvOiBjaXAtZGV2QGxpc3RzLmNpcC1wcm9qZWN0Lm9yZw0K
-PiBDYzogSmFuIEtpc3prYSA8amFuLmtpc3prYUBzaWVtZW5zLmNvbT47IE1vZXNzYmF1ZXIsIEZl
-bGl4IChGVCBSUEQgQ0VEDQo+IE9FUy1ERSkgPGZlbGl4Lm1vZXNzYmF1ZXJAc2llbWVucy5jb20+
-OyBRdWlyaW4gR3lsc3RvcmZmDQo+IDxRdWlyaW4uR3lsc3RvcmZmQHNpZW1lbnMuY29tPjsgTWFz
-b3VkaWZhciwgTmVnYXIgKEZUIFJQRCBDRUQgT0VTLURFKQ0KPiA8bmVnYXIubWFzb3VkaWZhckBz
-aWVtZW5zLmNvbT4NCj4gU3ViamVjdDogW2NpcC1kZXZdIEtlcm5lbCBWdWxuZXJhYmlsaXR5IFRy
-aWFnaW5nIGFuZCBTQk9NcyBmb3IgQ0lQDQo+IA0KPiBIaSBhbGwsDQo+IA0KPiBhcyB3ZSBhbGwg
-a25vdyB0b28gd2VsbCBrZXJuZWwgc2VjdXJpdHkgaGFzIGJlY29tZSBhIGh1Z2UgdG9waWMgaW4g
-dGhlIGxhc3QNCj4geWVhcnMuIFRyaWFnaW5nIHZ1bG5lcmFiaWxpdGllcyBoYXMgYWxzbyBiZWNv
-bWUgYSBuZWNlc3NpdHkgZm9yIGV2ZXJ5IHVzZXIsIGFuZA0KPiBDSVAgYWxyZWFkeSBwcm92aWRl
-cyBhIGNlbnRyYWwgcGxhY2UgZm9yIHZ1bG5lcmFiaWxpdHkgcmVwb3J0cyBbMV0gYW5kIHRvb2xp
-bmcgdG8NCj4gdHJpYWdlIHZ1bG5lcmFiaWxpdGllcyBbMl0uDQo+IA0KPiBPdGhlciBlY29zeXN0
-ZW1zIGhhdmUgYWxzbyBkZXZlbG9wZWQgc29sdXRpb25zLCBmYW1vdXNseSB5b2N0byBwcm92aWRl
-cw0KPiBrZXJuZWwgU0JPTXMgYW5kIHRvb2xpbmcgbm93IHRoYXQgaGVscCBkZWFsIHdpdGggdGhl
-IGh1Z2UgbnVtYmVyIG9mIENWRXMNCj4gWzNdLiBSZWNlbnRseSB0aGUga2VybmVsIHRlYW0gaGFz
-IGFsc28gaW50cm9kdWNlZCBuYXRpdmUgU0JPTSBzdXBwb3J0IFs0XSwNCj4gYXZhaWxhYmxlIHNp
-bmNlIHY3LjIuDQo+IA0KPiBUaGUgZ2VuZXJhbCBlY29zeXN0ZW0gc2VlbXMgdG8gbW92ZSBpbiB0
-aGUgZGlyZWN0aW9uIG9mIGtlcm5lbCBTQk9NcywgYm90aA0KPiBmb3IgY29tcGxpYW5jZSByZWFz
-b25zIGFuZCBmb3IgZWFzeSB0cmlhZ2luZy4gS2VybmVsIFNCT01zLCBhcyBwcm92aWRlZCBieQ0K
-PiBib3RoIHlvY3RvIGFuZCB0aGUga2VybmVsIGl0c2VsZiBub3csIHRvZ2V0aGVyIHdpdGggdnVs
-bmVyYWJpbGl0aWVzIGZyb20gdnVsbnMuZ2l0DQo+ICh3aXRoIHRoZSBhZmZlY3RlZCBmaWxlIGlu
-Zm9ybWF0aW9uKSBtYWtlIGl0IHZlcnkgZWFzeSB0byB0cmlhZ2UgeW91ciBDVkVzLA0KPiB3aXRo
-b3V0IHJlcXVpcmluZyBtdWNoIGFkZGl0aW9uYWwgdG9vbGluZyBvbiB0aGUgdXNlciBzaWRlLiBJ
-IGV4cGVjdCB0aGF0IHdlIHdpbGwNCj4gc2VlIGZ1cnRoZXIgZm9jdXMgb24gdGhpcyBTQk9NIGNl
-bnRyaWMgYXBwcm9hY2guIFRoaXMgaXMgYWxzbyBwdXNoZWQgYnkgdGhlDQo+IGtlcm5lbCBzZWN1
-cml0eSB0ZWFtLg0KPiANCj4gSSB0aGluayBpdCB3b3VsZCBiZSBhIGdvb2QgaWRlYSBmb3IgQ0lQ
-IHRvIGFsc28gZm9sbG93IHRoaXMgYXBwcm9hY2guDQo+IFRoaXMgd291bGQgZ2l2ZSB1cyBrZXJu
-ZWwgU0JPTXMsIGVhc3kgdHJpYWdpbmcgYW5kIGFjY2VzcyB0byBhbGwgdG9vbHMNCj4gZGV2ZWxv
-cGVkIGZvciB5b2N0byBhbmQgdGhlIG1haW5saW5lIGtlcm5lbC4NCj4gDQo+IEZvciB0aGlzLCB0
-aGUgZm9sbG93aW5nIHRoaW5ncyBuZWVkIHRvIGJlIGRvbmU6DQo+IDEuIEJhY2twb3J0IHRoZSBT
-Qk9NIHNlcmllcyBpbnRvIG91ciBTTFRTIGtlcm5lbHMNCj4gICAgIFRoaXMgc2hvdWxkIGJlIHBy
-ZXR0eSBlYXN5IGV4Y2VwdCBmb3IgdGhlIHY0LjE5IHZlcnNpb24sIGFzIHNvbWUNCj4gcHJlcmVx
-dWlzaXRlcyBhcmUgbWlzc2luZyB0aGVyZS4gVGhlIHNlcmllcyBjb25zaXN0cyBvZiBhcm91bmQg
-MTUgcGF0Y2hlcywgYnV0DQo+IGlzIHNvbGVseSBjb25maW5lZCB0byB0aGUgc2NyaXB0cy9zYm9t
-IGRpcmVjdG9yeS4NCj4gMi4gR2VuZXJhdGUga2VybmVsIFNCT01zIHdpdGggaXNhci1jaXAtY29y
-ZQ0KPiAgICAgVGhpcyByZXF1aXJlcyBzb21lIGNoYW5nZXMgaW4gaXNhciBpdHNlbGYsIGFzIHRo
-ZSBDSVAga2VybmVscyBhcmUgYnVpbHQgd2l0aA0KPiBpc2FyIGluZnJhc3RydWN0dXJlLg0KPiAz
-LiBJbnRlZ3JhdGUgYWZmZWN0ZWQgZmlsZSBpbmZvcm1hdGlvbiBpbnRvIGNpcC1rZXJuZWwtc2Vj
-DQo+ICAgICBDdXJyZW50bHkgdGhlIHZ1bG5lcmFiaWxpdHkgcmVwb3J0aW5nIGRvbmUgaW4gY2lw
-LWtlcm5lbC1zZWMgZG9lcyBub3QNCj4gaW5jbHVkZSB0aGUgYWZmZWN0ZWQgZmlsZSBpbmZvcm1h
-dGlvbiBwcm92aWRlZCBieSB0aGUgQ1ZFcyBpbiB2dWxucy5naXQuIEkgdGhpbmsNCj4gdGhpcyB3
-b3VsZCBiZSBhIGdlbmVyYWxseSBnb29kIHRoaW5nIHRvIGhhdmUuDQo+IA0KPiBJIGFscmVhZHkg
-aGF2ZSBhIGJhc2ljIFBvQyB3aGVyZSBJIGJhY2twb3J0ZWQgdGhlIFNCT00gc2VyaWVzIHRvIHRo
-ZQ0KPiB2Ni4xMi4xMTEtY2lwMzIga2VybmVsIGFuZCBkaWQgc29tZSBxdWljay1hbmQtZGlydHkg
-aW50ZWdyYXRpb24gaW50byBpc2FyIGFuZA0KPiBpc2FyLWNpcC1jb3JlLiBXaXRoIHRoYXQgeW91
-IGNhbiBidWlsZCBhIGxpbnV4LXNib21zIHBhY2thZ2UgdGhhdCBjb250YWlucyB0aGUNCj4ga2Vy
-bmVsIFNCT01zLiBMZXQgbWUga25vdyBpZiB5b3Ugd291bGQgYmUgaW50ZXJlc3RlZCB0byBoYXZl
-IGEgbG9vayBhdCBpdCwgYW5kDQo+IEkgd2lsbCBjbGVhbiBpdCB1cCBhIGxpdHRsZSBhbmQgcG9z
-dCBpdCBoZXJlLg0KPiANCj4gUGxlYXNlIGxldCBtZSBrbm93IHdoYXQgeW91IHRoaW5rIG9mIHRo
-ZSBpZGVhcyBJIG91dGxpbmVkIGhlcmUuDQo+IA0KPiBbMV0gaHR0cHM6Ly9naXRsYWIuY29tL2Np
-cC1wcm9qZWN0L2NpcC1rZXJuZWwvY2lwLWtlcm5lbC1zZWMNCj4gWzJdIGh0dHBzOi8vZ2l0bGFi
-LmNvbS9jaXAtcHJvamVjdC9jaXAta2VybmVsL2tlcm5lbC1jdmUtdHJpYWdlDQo+IFszXQ0KPiBo
-dHRwczovL2RvY3MueW9jdG9wcm9qZWN0Lm9yZy9zZWN1cml0eS1tYW51YWwvdnVsbmVyYWJpbGl0
-aWVzLmh0bWwjbGludXgta2VyDQo+IG5lbC12dWxuZXJhYmlsaXRpZXMNCj4gWzRdIGh0dHBzOi8v
-ZG9jcy5rZXJuZWwub3JnL3Rvb2xzL3Nib20vc2JvbS5odG1sDQo+IA0KPiBCZXN0IHJlZ2FyZHMs
-DQo+IENocmlzdG9waA0KPiAtLQ0KPiBTaWVtZW5zIEFHLCBGb3VuZGF0aW9uYWwgVGVjaG5vbG9n
-aWVzDQo+IExpbnV4IEV4cGVydCBDZW50ZXINCg0K
+Signed-off-by: Badrikesh Prusty <badrikesh.prusty@siemens.com>
+---
+ ...6.1.189-cip61-rt32.bb => linux-cip-rt_6.1.193-cip63-rt33.bb} | 2 +-
+ recipes-kernel/linux/linux-cip-rt_6.12.118-cip36.bb             | 1 -
+ recipes-kernel/linux/linux-cip-rt_6.12.120-cip37.bb             | 1 +
+ ...{linux-cip_5.10.272-cip79.bb => linux-cip_5.10.275-cip80.bb} | 2 +-
+ .../{linux-cip_6.12.118-cip36.bb => linux-cip_6.1.193-cip63.bb} | 2 +-
+ .../{linux-cip_6.1.190-cip62.bb => linux-cip_6.12.120-cip37.bb} | 2 +-
+ 6 files changed, 5 insertions(+), 5 deletions(-)
+ rename recipes-kernel/linux/{linux-cip-rt_6.1.189-cip61-rt32.bb => linux-cip-rt_6.1.193-cip63-rt33.bb} (59%)
+ delete mode 120000 recipes-kernel/linux/linux-cip-rt_6.12.118-cip36.bb
+ create mode 120000 recipes-kernel/linux/linux-cip-rt_6.12.120-cip37.bb
+ rename recipes-kernel/linux/{linux-cip_5.10.272-cip79.bb => linux-cip_5.10.275-cip80.bb} (68%)
+ rename recipes-kernel/linux/{linux-cip_6.12.118-cip36.bb => linux-cip_6.1.193-cip63.bb} (59%)
+ rename recipes-kernel/linux/{linux-cip_6.1.190-cip62.bb => linux-cip_6.12.120-cip37.bb} (59%)
+
+diff --git a/recipes-kernel/linux/linux-cip-rt_6.1.189-cip61-rt32.bb b/recipes-kernel/linux/linux-cip-rt_6.1.193-cip63-rt33.bb
+similarity index 59%
+rename from recipes-kernel/linux/linux-cip-rt_6.1.189-cip61-rt32.bb
+rename to recipes-kernel/linux/linux-cip-rt_6.1.193-cip63-rt33.bb
+index 8da2d14..7d80ea4 100644
+--- a/recipes-kernel/linux/linux-cip-rt_6.1.189-cip61-rt32.bb
++++ b/recipes-kernel/linux/linux-cip-rt_6.1.193-cip63-rt33.bb
+@@ -7,4 +7,4 @@
+ 
+ require linux-cip-release.inc
+ 
+-SRC_URI[sha256sum] = "805490d21893c71af2fe8dcc4e45fa5a1c53619414894072390d6b3ad9fc79b6"
++SRC_URI[sha256sum] = "0e876a9ef7af01f59b83429cd24966b640fbc9fe77682ba2a7ec515d7a563cd3"
+diff --git a/recipes-kernel/linux/linux-cip-rt_6.12.118-cip36.bb b/recipes-kernel/linux/linux-cip-rt_6.12.118-cip36.bb
+deleted file mode 120000
+index fd2ee35..0000000
+--- a/recipes-kernel/linux/linux-cip-rt_6.12.118-cip36.bb
++++ /dev/null
+@@ -1 +0,0 @@
+-linux-cip_6.12.118-cip36.bb
+\ No newline at end of file
+diff --git a/recipes-kernel/linux/linux-cip-rt_6.12.120-cip37.bb b/recipes-kernel/linux/linux-cip-rt_6.12.120-cip37.bb
+new file mode 120000
+index 0000000..cc6011f
+--- /dev/null
++++ b/recipes-kernel/linux/linux-cip-rt_6.12.120-cip37.bb
+@@ -0,0 +1 @@
++linux-cip_6.12.120-cip37.bb
+\ No newline at end of file
+diff --git a/recipes-kernel/linux/linux-cip_5.10.272-cip79.bb b/recipes-kernel/linux/linux-cip_5.10.275-cip80.bb
+similarity index 68%
+rename from recipes-kernel/linux/linux-cip_5.10.272-cip79.bb
+rename to recipes-kernel/linux/linux-cip_5.10.275-cip80.bb
+index dad120e..f50b0c5 100644
+--- a/recipes-kernel/linux/linux-cip_5.10.272-cip79.bb
++++ b/recipes-kernel/linux/linux-cip_5.10.275-cip80.bb
+@@ -11,4 +11,4 @@
+ 
+ require linux-cip-release.inc
+ 
+-SRC_URI[sha256sum] = "d3a621032b579b47692c9127b3e2c643d508e394c5e25f6a6a2606a6571892ca"
++SRC_URI[sha256sum] = "ff914f7cc46f1dea726c32e490c4f246ffb885dc52d94bf49c7e6eb835bb7453"
+diff --git a/recipes-kernel/linux/linux-cip_6.12.118-cip36.bb b/recipes-kernel/linux/linux-cip_6.1.193-cip63.bb
+similarity index 59%
+rename from recipes-kernel/linux/linux-cip_6.12.118-cip36.bb
+rename to recipes-kernel/linux/linux-cip_6.1.193-cip63.bb
+index fe927ac..45795e3 100644
+--- a/recipes-kernel/linux/linux-cip_6.12.118-cip36.bb
++++ b/recipes-kernel/linux/linux-cip_6.1.193-cip63.bb
+@@ -7,4 +7,4 @@
+ 
+ require linux-cip-release.inc
+ 
+-SRC_URI[sha256sum] = "44f217dad9f40bf17cbcda7e5ef62940ce05f35347e036a65b90a8094c76f4bc"
++SRC_URI[sha256sum] = "0a47d209adb099db4082b73def1cda1c07267cf465c14a62f376503e2e5f1239"
+diff --git a/recipes-kernel/linux/linux-cip_6.1.190-cip62.bb b/recipes-kernel/linux/linux-cip_6.12.120-cip37.bb
+similarity index 59%
+rename from recipes-kernel/linux/linux-cip_6.1.190-cip62.bb
+rename to recipes-kernel/linux/linux-cip_6.12.120-cip37.bb
+index 831fbc0..be528a9 100644
+--- a/recipes-kernel/linux/linux-cip_6.1.190-cip62.bb
++++ b/recipes-kernel/linux/linux-cip_6.12.120-cip37.bb
+@@ -7,4 +7,4 @@
+ 
+ require linux-cip-release.inc
+ 
+-SRC_URI[sha256sum] = "404a492ac47b321f2657e1345821e9aac16bb07f8d8703ca1774f59016fa6c3c"
++SRC_URI[sha256sum] = "ccd4efa9830142f8f9d094ca610f767f39b6b7aaf790ed0565f2f09dcab3911e"
+-- 
+2.53.0
 
