@@ -1,44 +1,44 @@
-Received: from DU2PR03CU002.outbound.protection.outlook.com (DU2PR03CU002.outbound.protection.outlook.com [52.101.65.4])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.24383.1796919033455035961
+Received: from OSPPR02CU001.outbound.protection.outlook.com (OSPPR02CU001.outbound.protection.outlook.com [40.107.159.4])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.24269.1796919075002984416
  for <cip-dev@lists.cip-project.org>;
- Thu, 10 Dec 2026 08:10:33 -0800
+ Thu, 10 Dec 2026 08:11:15 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@siemens.com header.s=selector2 header.b=BfjJI6U0;
- spf=pass (domain: siemens.com, ip: 52.101.65.4, mailfrom: quirin.gylstorff@siemens.com)
+ dkim=pass header.i=@siemens.com header.s=selector2 header.b=Ueh+5o0/;
+ spf=pass (domain: siemens.com, ip: 40.107.159.4, mailfrom: quirin.gylstorff@siemens.com)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Sk8fr/ZAfvrsnG4KSHukitYcS50S59/4Z4a0qQEgcjFFh2SB8ZjZuurWemOaprPmIYPEwgbvw6WdREgN6o5hJKHjSwNnFhtm4eO21hXxjPy1fI/pIsPeWNT/wXfownyG7rl2lfTVqFKX+vbjcP3CWIStShxca7k8PzeC6u12ZjB++enlwcB9t9LzZi3TEj6+chzKy45uGn2ETtBnUC7Ws1qKl1ad3hMmCvgjbXiuKQWegUJAy2mU38rx8k3L/I1Htt36oXFeUmdc9Vti7UqKwOM93oQ6j+MWcFMebzrN3jKSUK5L+TRtwQLtxFqsOz6ohKbiUDM2X2A1Pd3DbbaLAQ==
+ b=Fl8sM4/ut7wjHQHsE3REhYZxwAvJ9x61hK8IaowfFAfGKxp7RciSRyvjG/KBhmEiDU+pyTSFDc0pjYTJLpRNxa6BcNXdvi62JRTDWE654y8WEiIs9tj84u+DuVdhegJdPUpS2e9IoBaexZcyvhS1H3eQ0h7gdqH+muEmAijHVThdDmFkooVK8Y8Le6M1nAnniDLqNZrLzg+tZCcfLsyxbghIJPIm5GDVb7lmfe54ys6qq2HfguLjWEfkiqiO9N7eAExNMT8nIiY/ftnUuieFUml713sQiF0aFnR8ylkZJFrqqcFJygfm59ENCJPUbMgMcf6BJmEPY7OyDXWiTfCC3Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Olgk+iUbT8wn5fLL8K2EjpKqFx7jxP4CF73vYUkDLQs=;
- b=kJZW348Q7JZ+tM/vVI9TmpLyOcLFXGOU1FbP0TZtH7wYqgIr/kQlGftwN26iSlfnQWqYVbYofXjOSWeCgnTZtbTI3WERT0fMkTk14YNaCIfHid2xXElz0YtuXaAly5uhtJzjeBWhYpmGKPo7S++HoyOUdoFU43iCCUn4abG1gHx21yYBTdKirXnVVZKSh4Jzpl5WnfyqXqCKIUdArPeYZBsz9219UxU2qu0ZZJpWzAOsZrneURfGeZyrVCdTpnRgiMw3cfstk8I564KErWpXLC4kceE25X8elkQEoBS9uhZVYTW2r02RhMSGpF6M/drWbtgRWUCC8T0VMIo/UNlxUg==
+ bh=gHdq2C3PpB9FXMiXgah41Ab9/QmUicp+49HHcEoxqOM=;
+ b=Ep6Us+Zq0zsXfyg5Qa1uMnsTezGNPPUa0mzF9gBzsYgSLyh4+/8F2B6WlSXc4g0Rn7p/W5eIkFB9rsvXQTWeiiBrdaqIt6zxMk49E5p7owmH658WKobRD6I8UcDcmgbEg6jYtVb93EUbIat4KxHFqCQ5EjwLoWRLyUKOVg0Dl1wzzupqAg2ke2DTtXZHLcNyZ1Znmk5b6qHx/Kh8F1eCzJTahVwOQRTBBhVuxA6aNPbtxkq0EfwtNIS62nPQDT9dOjUTnGAyW38QGjQRfcOG8mXDiu1TqArh00ZsKBfaTBxqyIiRjwjqGFc1uIFw3SXLa8wAGRUMyAf2Y1FUPfMZMg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
  dkim=pass header.d=siemens.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Olgk+iUbT8wn5fLL8K2EjpKqFx7jxP4CF73vYUkDLQs=;
- b=BfjJI6U0ywD+51+eg70idboP7iiFZahAQi4U703rPzzdo5Qun8LaS/5ZjXHXQij8PK6UnZe/oHxkyVmE8DNoarONrAPBO+HR3h5Wmzul3xtGVvWY8TooGiDQrmNfkcCIP0kLxekXZOecCSMP52CJlHHBLyDbEQSKQ/12s+mJ2bSU1eboggaKhkalwQQ87yLD5uTd9ZJ2P3Bc/NEmOrlGq1qxC26ulSYMQrXDpkDj6b5fbCrh9xUWsGf4MfsBEN0VcZj3EaeZHQ5lRdmCbxJjX3QMGkrT/PaDcjgs9GzuXcrdvqbdqgwkEGc1nBmWXm1cawuZR0Dwsqn9uEepQov0WA==
+ bh=gHdq2C3PpB9FXMiXgah41Ab9/QmUicp+49HHcEoxqOM=;
+ b=Ueh+5o0/EXsPQbm84cik6MUaTaZknVHc9v/gbkJLgA1I6eW4M44zv3L8WNDj5mYhYz0oHZtkHvPv+JI0IDbzZizcJSspF24vhOGEDBeqdklTy53tZJeZ9mkpWU+9OrJg74Puvnzn3PICq2yR6SUKW+dPBhsxtQ2lW6j/FXf0TBOp17+VZJs8MhdJR7DMM+j/C0PuSaigwKMMkFVXq8f4/pQXu74w1cdIpiqSabZOKKHy3+nNs5p9coITVUCDsPdtrW6NiD9+MgiHBaisH+kdtWs9eNIoj17YnTzhPHH0MT5gEqMO9mMAQBz7AC1XdDbn60ccAKTGaTmGYy+XTlT4mQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=siemens.com;
 Received: from DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:113::12)
- by DB8PR10MB3562.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Thu, 10 Dec
- 2026 16:10:30 +0000
+ by FRWPR10MB9292.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Thu, 10 Dec
+ 2026 16:11:10 +0000
 Received: from DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::ae26:d131:7cff:4001]) by DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::ae26:d131:7cff:4001%2]) with mapi id 15.21.0731.000; Thu, 10 Dec 2026
- 16:10:30 +0000
-Message-ID: <f8c33072-3e09-45c3-ac82-e4ad30bb7dd7@siemens.com>
-Date: Thu, 10 Dec 2026 17:10:21 +0100
+ 16:11:10 +0000
+Message-ID: <0bd7b651-bf5a-4fbf-8661-33bce30bb22e@siemens.com>
+Date: Thu, 10 Dec 2026 17:11:03 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [cip-dev][isar-cip-core][PATCH v2 01/10] ci: deploy zstd
- compressed wic images
+Subject: Re: [cip-dev][isar-cip-core][PATCH v2 02/10] scripts/deploy-cip-core:
+ fail on missing artifacts
 To: Jan Kiszka <jan.kiszka@siemens.com>, cip-dev@lists.cip-project.org
 Cc: chris.paterson2@renesas.com, nobuhiro.iwamatsu.x90@mail.toshiba
 References: <20261201141553.379881-1-quirin.gylstorff@siemens.com>
- <20261201141553.379881-2-quirin.gylstorff@siemens.com>
- <fece0fac-f391-4007-8e11-0605072559ab@siemens.com>
+ <20261201141553.379881-3-quirin.gylstorff@siemens.com>
+ <e4937af2-6b1b-433c-bcdb-087086d28dfa@siemens.com>
 From: Quirin Gylstorff <quirin.gylstorff@siemens.com>
 Content-Language: en-US
 Autocrypt: addr=quirin.gylstorff@siemens.com; keydata=
@@ -85,402 +85,185 @@ Autocrypt: addr=quirin.gylstorff@siemens.com; keydata=
  qIxmFqiZiwfFB91OCCqRFtm2LcfwR1fLrUtSrhmENjdBhZljfJKjxAfFOWXngfT10Sin9h20
  4A7NrVMzatAJLl79L0PdJIVpGUDQHU9K7rIs2MoQKzmAvyUSJB4sAChft5wz7JbvFKqY2fW4
  Z2NBPBZUysw=
-In-Reply-To: <fece0fac-f391-4007-8e11-0605072559ab@siemens.com>
+In-Reply-To: <e4937af2-6b1b-433c-bcdb-087086d28dfa@siemens.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0391.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:cf::15) To DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
+X-ClientProxiedBy: FR3P281CA0140.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:95::12) To DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
  (2603:10a6:10:113::12)
 Return-Path: quirin.gylstorff@siemens.com
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DB8PR10MB3178:EE_|DB8PR10MB3562:EE_
+X-MS-TrafficTypeDiagnostic: DB8PR10MB3178:EE_|FRWPR10MB9292:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 5f34205e-7dca-4fd1-a8df-870e4753da57
-request-id: 1ef7d6c1-1e6c-472d-03c4-08df56d81c53
-X-MS-Office365-Filtering-Correlation-Id: 1ef7d6c1-1e6c-472d-03c4-08df56d81c53
+client-request-id: 7f622515-51e7-4378-ac87-042b1411683b
+request-id: a6755f68-eeee-49f3-1db9-08df56d83496
+X-MS-Office365-Filtering-Correlation-Id: a6755f68-eeee-49f3-1db9-08df56d83496
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|11063799006|56012099006|4143699003|261009223027099003|3023799007|20052099010|10067099003|55112099003|18002099003|22082099003|261102123227099003|261021123027099003|261022075727099003|261022113327099003|261022105027099003|261026135527099003|261026121527099003|261021121427099003|261021133027099003|261022115727099003|261021135927099003|261021130227099003|261026130827099003|261026140227099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info: H5Oz8TAMzh3TlBMtc/3ZJttB3n2jk8yh9GLA21OaDuaDX2k0QJ6LvE3Cp/Fd8OfeBGtcMuQCACJxsSqddExPfDFKHZUoKTOtKUxUV3Xh/r9v2QvZHpFofLbK4OuRorXLkTQPrDO4gV4WEx7d4knfmw/OEErzYW9A4IpCkNevSYfr/UyhTrKOPNpq2rg0IrNEILmVreXEgWFCDQ2q6dOqbjubR5ASUQFpEMDVH9VopzezMvZ240VM7sQw6GBvDhV4i1VkUZzdY3J71cvTeIIu0JbYDiRHxHoqIa9dMKPQ5w3pAFNwCe/V0dBwZYjYcDmofRbT+aKMxrbHEPuOJpcaz4p5yvaGYRsp3MTRqyiBJF8T09LAMkgDsERjQUXdOk9DtOegmxyUZ8svQRwAe6/SBnqEf0vOD2eiUZ21+2nML5pSRRDsGFfjLT5o/VfARUWA2OhvKaAIb47BD4oBbARfOnUmX5B3/5IOt6hk2A4pzL7M+1/wUhKqu4gsVvTtJuxptMgD04gmMU3MYrYKGzhsf/12Pl+EN9i749eiddF9RN32LzJnRYuQN5cHr31QuIwWSEwE2Bwp/ezSZCnvcUQw9MUZeP6fL0S9fJ7nSQGwSKBGI+cK427KHwGW7gQpZM/YjzQ5L68+SzSBqqs0pFdKSStDIOkOXNDHgaelJjLLzu0=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(4143699003)(261009223027099003)(3023799007)(20052099010)(10067099003)(55112099003)(18002099003)(22082099003)(261102123227099003)(261021123027099003)(261022075727099003)(261022113327099003)(261022105027099003)(261026135527099003)(261026121527099003)(261021121427099003)(261021133027099003)(261022115727099003)(261021135927099003)(261021130227099003)(261026130827099003)(261026140227099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|11063799006|4143699003|261009223027099003|18002099003|22082099003|55112099003|261022105027099003|56012099006|10067099003|261028144727099003|261026140227099003|261022075727099003|261021121427099003|261026121527099003|261021123027099003|261022115727099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info: yz69Bhpu7x188x+517/3MBhMUg/sxoGzeXwlFnDzzvRnT5bSyn7LtwPkb+09cEZAVAxrR5IygCQ0bOqVGIijl0fzLPAqsHrhlHVWYlPivrmrPAdmRLmB+TaMq3NodivuHWrdQEDRMyjInG+tMKMX+2HYRMPXlYPV21ziBaprNhPgn6UATeQCHlA7vNVuiWGRJH4RI6ddYpaLpulJ1NWzImP6LLEmZ/Yo5Lj+k6pNiuQN56Uz8edFJreSoZT2NNeV8iWVIEubIrPW+tLiqFawXIHsumVQbryjQVzRVCqFJ0YhimVNOkJXhdPEHRIMcVLAZLwJfHPq2EBnPV4bMPVG9hpELYPWG1GJNEDJnRF8ffaN7Dw1SNZFHyBN/RGITKG/kImaS71vpfeZpb/2aeEIEpnMKpu7JUo2VwMhkf3x0JxZbIKWSx9dFiEW3OFbAcb9hMfsXR1LI+cidxtzb+Q9mZzOGu9TwudLjrjSGnzJeQrkuKGPrYgCmmCRtn9JvSQfjH9MplnYupW1op9//tAespuebH0Aktng9lakN0pGQI130/95MzcZhzsvOKJPBWuExdo8aP/iggU3QenIJZSvdwcKzbqco8GluJREdraLSQXegHxYaSUtbTnM22y2MTOsL57zYfVUCq2F3EYZ3eSkb7LQWxCYw6/bys8DW/RPmKI=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(55112099003)(261022105027099003)(56012099006)(10067099003)(261028144727099003)(261026140227099003)(261022075727099003)(261021121427099003)(261026121527099003)(261021123027099003)(261022115727099003)(261102123227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VHRrWDROTkxuc0htWDhRcXhuRW0zS1Ztblcxb3hiY01MWndaNE1JNWZHbkxr?=
- =?utf-8?B?dlk5Z3ZvVzN5Mlc3VUE2NEFsSTMrL1JpVzk3Mnp2Q3ZpVlRKRjZSM0lKQW1V?=
- =?utf-8?B?T0pscUxmandFelpOVHdwaS9NZGRJQmtyVldZZ0k0V1dPQ2xxb2x3aExYTkF0?=
- =?utf-8?B?RWpIdm9QR0dyTTJORmNhVGdPRVhtdnpNMTByZXVxamR6Wk13dGRWY1JjRmZt?=
- =?utf-8?B?NEtwcU9oUjAxckpoN1NwSXQzVmp3Smp3ZFpUbHk3am1aWlJLbG9YclJXa09m?=
- =?utf-8?B?OE05UUIwemdncnk3T05meTU0K3pLdU1QdExmSVN0OWJlRWJYTVA1TGFRWDdl?=
- =?utf-8?B?cFU3TXNUV0FQN1ZMZlU0LzMyaTgwWVpBdmI0U3BrZlF2TncyZTdYTDFic3A5?=
- =?utf-8?B?QUhtOHFROUN1UWxMTjNtWFJOSHl0M2t4YloxWUt3WndTU2c3NVZmczhsMGt5?=
- =?utf-8?B?bS84T2hBSEV2YWJxN2hIM2wvWWpjd2lCTi9RZFNzUjhkVlpQNE5DS3pRZXJH?=
- =?utf-8?B?U3JFS3ZGblpCYkdzNUY0QzZuTzlTS0J2VnpJS3lqMkNiU2pyRzRGbCtHbFJo?=
- =?utf-8?B?b1JYQlNmTDBNRkpldUNGQ2t2MURXSTU0LzFxQlB0U2FSNktobUpaZXdCU2NC?=
- =?utf-8?B?ZHI0T3F5cUhEQkM5UU5ER1dCYzVmQ1hjRExnUWg2SDAyNi9QbHZQVksvb2Uz?=
- =?utf-8?B?OUYwZjFuenNHNUFJSXdNMGRnSXBxQnpPWmFJWlBWUk5laWxQUlFYUmJNTSt3?=
- =?utf-8?B?S1BIcStUMmZiY1A1TEV4UmYyS21kOGowSWExalNyelB4TGVyaFNMOVQyRHBO?=
- =?utf-8?B?WkVLRXlxdnozbWpyRXBFVEx6UHUrUUFGbnpjemNlaWNLNlJKUnUvZDMyaEJZ?=
- =?utf-8?B?V3dEUnIwS0NreE8zend4ZjdFRndrZnRIRUdOQmNyR05YRnhUOVRaM1Ftc2Yy?=
- =?utf-8?B?YnVlb2hMTlFkakpZekhhYVRLQnM4VFkxNXVlMnFjOXhmaGNtR1kxZ0RqSDNl?=
- =?utf-8?B?QXFoaEJpWnhQTWFhNTllejRlUko3RXVPRUFaSTJYcFNyb0xFOC9nRVFlUG1m?=
- =?utf-8?B?VXByZTc0NnJyem4wWXB4eTRDbmJXR2lCT0c4YWIrdWlhSmdob3B4RlJpcWNH?=
- =?utf-8?B?NWZmbGsvT3RtWExkVjcwam42WFh5TUdCbGlXcUtubk1EektTNGMvcmwrWjRC?=
- =?utf-8?B?RW5kOURvVkhvU0F0UWdNeldkWGoxM01Zai83aVQ1MEdMYy9ST00xN1lZQnMz?=
- =?utf-8?B?aUMvdTNGZ2xFQXlNV2EzZEZiWHRrV2hURDlpNTdJM296QXlITGxST0lIUzVZ?=
- =?utf-8?B?WFcxd1p1Y2VKMkFuUjZIYTYzZEFpaFNHTGltK1EzMkQ4dTlBNzhBMXpWMklj?=
- =?utf-8?B?b1NzRFh0cFI3dENkOXB5UlBZZjNRNHhBWFdRTG85TEFOS2x1WUdQV2hIS2M2?=
- =?utf-8?B?Zkc5dUVLNUhnR3lxZXBnbHlSUTdjYWFDSEJSYnB5elQveWVhY2hobVlYRGFP?=
- =?utf-8?B?Njk3UlFsQTdacVFjOTA3RHZuL0tYa1JnS0lZOUVBcTFPSkJZemZnRkJ6WElq?=
- =?utf-8?B?SGFYZXo1QVI5L21YaWw3Y2djOGIrRDZVSkdkY1ZpRjBQaGxBUktkYlVtV2tv?=
- =?utf-8?B?c3M1eFVzaU9yZVY5ZU9Ha3UyNlpnSThGb2lHSU9IcG5WR001bldJYmhsMG91?=
- =?utf-8?B?UW9sYVltVEpiaUcxblJDTWxBdTZyYmZWNk0wa3VVelVWcWNSR0hHUDRTcFBt?=
- =?utf-8?B?akV1cmhhTnY2cHVJZmRIbnB1cVFIcnpSUCszQ2c3dGFBcnNpSUxTWFB0Q1hq?=
- =?utf-8?B?VzJVL3lJQ1ZLVDU4ZEZDcGVCYld4UGJvQXl2bHhYQVllVGIvVWpBZ2ozUGFj?=
- =?utf-8?B?V2twTXpmZ01NSVdGT0xwNGU0R1k1Z2NvcDVTakFkTzhEdHlRN0w1ZHp6Q3l1?=
- =?utf-8?B?RmIwcHpOdEhLUnp6dmd4SEdRd1NVNjY5ajl1ZFJsYXlzNEJpUnEwVjNZSml3?=
- =?utf-8?B?QnZvVGZ4RVduVlVFL0JraERUZzhuRjJtZU5QTGx4Vnl4Uk5BQXl4OTFJQUVL?=
- =?utf-8?B?eG1lVWZUTFA2SHJaR2lZbHcxVDN5a2Z2OFgzNnRnRlFFaVBnNzBia3E0NE9N?=
- =?utf-8?B?a1NuVUprM2NaTVAvTjdmVzNreTlEeFZlT3FKZG1SUyt3VTBlR2hjNWhsRnZ3?=
- =?utf-8?B?L2k0TTFGUC9TNkNnSGprMHJtNU9lc1hDWGJHZmtsYVU5Q2ZZcUdmT084bXBp?=
- =?utf-8?B?SmFsa3FXSXNSUVNYMHlYTWRlVitNenlyUWZ2M1JRL2FiTnlpa1NJSFV5ODJO?=
- =?utf-8?B?eGJmK0lEYWtmUEoyNEkwYzM5c2dTSWRVZEdHMnppOXZiSjY1U2lZTTUvNnVm?=
- =?utf-8?Q?Caa9tyKgDlVvkoHQ=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?OVVvc1hJYkNYM1BKZ0twTTZuLzl0YjZBR3JGcTNZQ2Zudk94SWpRVmFRM3Jk?=
+ =?utf-8?B?Y1EydGQ2dkJNMDRsaThOeUJHbEhKRUZ4d1IvOHhiSWhOUnJjak90RHpDMyty?=
+ =?utf-8?B?OXVFdVp2NkprVWx5UlRINWVvZkdiZjQ1QktjVFFXYnBQWUhkdGFRVkY1cVJQ?=
+ =?utf-8?B?Z1M0Q3EvNC9OSFpYZE51OFJ5TndVNGRONWpoYkJnK29YM3JENk8vd1Y5UjFK?=
+ =?utf-8?B?eXNkcWlQdTFUM2VSVzROMk5paWFIcUdrS1JIZG9rNEVqVHVxZzZRc0M2Q1Nx?=
+ =?utf-8?B?cG9MK3JJcjE3YXVDRDlpbGcrU21TRUZaVVkvQlFyeldkU0ZKWXdrSUZLN0la?=
+ =?utf-8?B?c1FIek9KT0J5ZFRWUTkvVk4xbzlsaStrMVFLeEtiS1R0dll5ZUx1aDlxWFVw?=
+ =?utf-8?B?MGJCbXRrU1dTSG1Kc096bUxNUG15d2laTjdEYWtCOWFPN1hheWhpb1BXS0pn?=
+ =?utf-8?B?R29jWmRVWDRTQnBQUGZOTDErZ1VaVEhIUDRDL3pkQ3QreFFsSGJPeUxoNHVR?=
+ =?utf-8?B?Y2pCUlpselZKMzhyN3hmYlVLRU1ob3YrZUR1S0ZxYm9OR3RMT1lER04zR2RH?=
+ =?utf-8?B?RnY5WjZwRnR0US92K1VxQ1NoVGNodzlvL3VUY3BXaktkeG02QjFUdFR1aUha?=
+ =?utf-8?B?THRGU1hOSVE1N2pjSUo5MURHWXoxaVJXUmdRM1AvcXYvNHd6NlNWZGNiQWlq?=
+ =?utf-8?B?TXNFakpXUnY3VUw4VXFlbHdTZm1UNVNLZ1RlcHpRSzlaQmExRWsxSnZPNXIv?=
+ =?utf-8?B?VW5JcW1ZK1ZIYVVmSHJEYUs4b1g0RllXMGVQNmdkR2hiR0NGalFhMktWM1h0?=
+ =?utf-8?B?SkFqRVlzY1hKQjQ3S3pyUXpaUGhwNFZLR3ZIZWhFQ2JhT2pML0x2OCtkVDB3?=
+ =?utf-8?B?RlVKbnpDVWdIY0lRTFBuWDdMRHBBMlR4M1B5RW5KczJCNHpaSVFUMFVUYk12?=
+ =?utf-8?B?TURWRVpOTVNpc0xaUDVidGpSaHZpWjY2RWlZa1V3bDEzN3VNSXFNY0xLL0Zi?=
+ =?utf-8?B?dVZLK0lPYnM2cE1iTUQ5SHZjODBrc3RKMDV2VWIzdVo5a3ZKUzFEQXlLRXJS?=
+ =?utf-8?B?bWxFdll0MnphcjA5ZlFXQm1yVUdyZDBuaTVwV002amVzd3JqYVo5UkE3YVM5?=
+ =?utf-8?B?bmxSMHJSY2VsSWFsaWZjbmZqb080cUoza1VxMWZTdTllQkNJVEFtVGVCdHl4?=
+ =?utf-8?B?S1VTSjNWYlZPVmRUenhZRWVtQzYxd2FQMWsvZVhVNGNNeTVKdVRCUGErMHVy?=
+ =?utf-8?B?WmJ2Nzl2Ynl2ZmszbDQxWG1TWUdRSkhBUVkzMExESXNKL3BKbktPNkgzUis3?=
+ =?utf-8?B?b05hUytjTHR1eEF5Z05QR0hIZUs4MGl1a1UrSlJNc1lTU3pXclFxN1c0R3RH?=
+ =?utf-8?B?K1JoVU0vbFc4dFBjdktxRWFxcCsxczZYMjJhODJOdkRMOTk4LzJsVHFZRGtw?=
+ =?utf-8?B?Y0NuS2srN3grK0FFSW9xMVd0T0o2T1gvWkFTREY4dEgvOWNYd0FDNmEwc0U5?=
+ =?utf-8?B?SGdlMWpzdW1paThLZjZVYlRUMHVJRHVxRjJoYlc2NlNJSVdFcGYvOHd0ZU9T?=
+ =?utf-8?B?bDY4MjlxbFhSdlR6QWVic2hwK2tGUWR5YkV6NXVDZVNnSFh0U1dUUmxrR2hT?=
+ =?utf-8?B?Z3l5SkF0eFgzMXhZeHpuK2hPQzFiWC93VyswbFBuNm5MQ1V4WW9Gc2xHTlRx?=
+ =?utf-8?B?MkJTTjFQZ2NiR2N4NkgvbUV2SzYrTmVYeW9GZnVrV2liZGxNMTdCdGhSMXRI?=
+ =?utf-8?B?cDlNZlNQUjdUMVhtMm41c05vZFFaOGJhSXJzMFNWK1pzUDlqNm52ZzU4YlRp?=
+ =?utf-8?B?UVNMbDJ1ZGxJQ29VdDVUTS9yMU5aY1hnOGp0UnJXUlV0WHd6Nm9zd1MxckhE?=
+ =?utf-8?B?dDU4bEhPVkhiRjcraDdKdVVVTXh0NzJjRVBHVU1uUG95VkNBd1FCVlZtWXJw?=
+ =?utf-8?B?bTVVdTlCQUgwTmY3c2hvQW5DdGc5ckg2RGk2aUd3K2NRSHFzS2lpZll3ajNY?=
+ =?utf-8?B?dmx1aGJaU0ZSbm5Td3JjSnY2TFVwRHN3ZkdNNnhOVlhyUVFPUUg1eTNxOVgv?=
+ =?utf-8?B?cDVQaTQza2RlMDVQYkVMeGpMZXhVMngvaVRBS044N29IT3h5cHlybDJ4b2Y3?=
+ =?utf-8?B?YkpMMUNpMmJXS3p5Q1NtUEFFbkc5K2kxQVF4NDZwUlVIb3k0ZFliWDFZM1VG?=
+ =?utf-8?B?d21iTkY1Z1gwRzdBUmZBdllsRTR6UGwvRERXY0Y0Yk1DcmpGN25HbWVNMXMz?=
+ =?utf-8?B?TXlJSnJST21qaStWSHcxcXVETnBFNGhxelh1RzRPZlhHMVNJSFNZcWt5Z20v?=
+ =?utf-8?B?ZUpFNUF4REN5VzBnN2hHRWtzL0d3SjFzSEpoNHZTdzJhY3pOeVMyN0FXZzcw?=
+ =?utf-8?Q?6kO0tSjkJKRfTPk0=3D?=
 X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1ef7d6c1-1e6c-472d-03c4-08df56d81c53
+X-MS-Exchange-CrossTenant-Network-Message-Id: a6755f68-eeee-49f3-1db9-08df56d83496
 X-MS-Exchange-CrossTenant-AuthSource: DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:10:29.9124
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:11:10.6196
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: R59z7YREO78KhwyRB33ksIoIhpdJLUwLM5IpQtnZ7pT8bkvsaxGCqNZEBj5B3u2UaD/iD72+sKWsjYJHcfcxDNJWEFu9rDAq/TxuGg0kBUU=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR10MB3562
+X-MS-Exchange-CrossTenant-UserPrincipalName: TDn2T/KjBQwo/l8e1pRjdzYHKES8ZRRXFDQBIfH8u2oggkxKC/iJfLCnMZm0Qqb2MMyjTen1W678CxtJByb5MeUAkpPRc2RAutw9hKZkMMQ=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: FRWPR10MB9292
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Thu, 10 Dec 2026 16:10:42 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25331
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Thu, 10 Dec 2026 16:11:22 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25332
 
 
 
-On 12/10/26 4:22 PM, Jan Kiszka wrote:
+On 12/10/26 4:23 PM, Jan Kiszka wrote:
 > On 01.12.26 15:15, Quirin Gylstorff wrote:
->> deploy-cip-core.sh compressed the wic images with xz -9 after the build,
->> and every LAVA test run decompressed the image again, which is slow.
+>> deploy-cip-core.sh skipped the upload silently if an expected artifact
+>> was missing, so the CI job passed and the LAVA tests or the
+>> reproducible build check failed later with a download error.
 >>
->> In CI builds that deploy a wic image, Isar now also produces a .wic.zst
->> through the new kas/opt/deploy-zstd.yml, and the deploy step uploads it
->> without compressing again. Local builds are unchanged. Decompression is
->> about 4.5 times faster (qemu-arm: 2.2 to 2.8 s with xz, 0.5 s with
->> zstd), and the images are slightly larger (qemu-amd64 +0.7 %, qemu-arm
->> +0.5 %, qemu-arm64 +7 %). Switch the wic-partitions archive and the LAVA
->> templates to zstd as well. The M-COM flasher (MTDA) detects the zstd
->> compression from the file extension, as it did for xz.
->>
->> The reproducible build check downloads the deployed files, so it has to
->> change in the same commit. It compares the .wic.zst files directly and
->> decompresses them only if they differ. A difference in the compression
->> alone is not reported as not reproducible, but noted in
->> diffoscope_output.txt. A corrupt archive is reported there as well, and
->> the partitions are still compared.
->>
->> The deployed artifacts change from *.wic.xz and *.tar.xz to *.wic.zst
->> and *.tar.zst.
->>
->> Signed-off-by: Quirin Gylstorff <quirin.gylstorff@siemens.com>
->> ---
->>   .gitlab-ci.yml                               |  3 ++
->>   .reproducible-check-ci.yml                   | 14 +++---
->>   kas/opt/deploy-zstd.yml                      | 19 ++++++++
 > 
-> Please no extra option. Just switch to zst and be done. It looks like no
-> one needs xz anymore.
-
-The question is then what about local builds should the build wic or 
-wic.zstd or both.
+> This fix logically applied prio to patch 1 already, right? Can we have
+> it first then?
+ok i will try to reorder it.
 
 Quirin
 > 
->>   scripts/deploy-cip-core.sh                   |  9 ++--
->>   scripts/repro-tests.sh                       | 49 ++++++++++++++------
->>   scripts/submit_lava.sh                       |  2 +-
->>   tests/templates/IEC_template.yml             |  4 +-
->>   tests/templates/M-COM-x86.yml                |  2 +-
->>   tests/templates/secureboot_negative_test.yml |  4 +-
->>   tests/templates/secureboot_template.yml      |  4 +-
->>   tests/templates/swupdate_negative_test.yml   |  4 +-
->>   tests/templates/swupdate_template.yml        |  4 +-
->>   12 files changed, 81 insertions(+), 37 deletions(-)
->>   create mode 100644 kas/opt/deploy-zstd.yml
+> Jan
+> 
+>> Fail the deploy instead:
+>> - swus: if the .swu is missing. It is only deployed by the jobs that
+>>    build update images. A .wic is no longer required for it.
+>> - wic-partitions: if zstd or the partitions are missing. With this
+>>    check, tar no longer needs --ignore-failed-read.
+>> - wic: if a wic image was built, but its .wic.zst or .wic.bmap is
+>>    missing. Both are checked before the first upload.
+>> - no-kernel builds without a wic image: if the tarball is missing, as
+>>    it is the only image.
 >>
->> diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml
->> index bf21e744..bb75e27a 100644
->> --- a/.gitlab-ci.yml
->> +++ b/.gitlab-ci.yml
->> @@ -72,6 +72,9 @@ default:
->>       - if [ "${security_test}" = "enable" ]; then base_yaml="${base_yaml}:kas/opt/security_test.yml"; fi
->>       - if [ "${swupdate_version}" = "2022.12" ]; then base_yaml="${base_yaml}:kas/opt/swupdate-2022.12.yaml"; fi
->>       - if [ "${no_kernel}" = "enable" ]; then base_yaml="${base_yaml}:kas/opt/no_kernel.yml:kas/opt/targz.yml"; fi
->> +    - case ":${base_yaml}:" in *:kas/opt/deploy-zstd.yml:*) ;; *)
->> +        if [ "${deploy}" = "enable" ] && [ "${no_kernel}" != "enable" ]; then base_yaml="${base_yaml}:kas/opt/deploy-zstd.yml"; fi;;
->> +      esac
->>       - echo "Building ${base_yaml}"
->>       - kas build ${base_yaml}
->>       - if [ "${deploy}" = "enable" ]; then scripts/deploy-cip-core.sh ${release} ${target} ${extension} ${no_kernel} ${dtb} ${CI_PIPELINE_ID} wic; fi
->> diff --git a/.reproducible-check-ci.yml b/.reproducible-check-ci.yml
->> index f8a79527..29e771ca 100644
->> --- a/.reproducible-check-ci.yml
->> +++ b/.reproducible-check-ci.yml
->> @@ -15,7 +15,7 @@
->>   .repro-build:
->>     variables:
->>       use_rt: disable
->> -    base_yaml: "kas-cip.yml:kas/board/${target}.yml:kas/opt/reproducible.yml"
->> +    base_yaml: "kas-cip.yml:kas/board/${target}.yml:kas/opt/reproducible.yml:kas/opt/deploy-zstd.yml"
->>       release: trixie
->>       # This target include base + swupdate + secureboot + security
->>       extension: security
->> @@ -64,7 +64,7 @@
->>       extension: security
->>       image_base: "cip-core-image-cip-core"
->>     before_script:
->> -    - apt update && DEBIAN_FRONTEND=noninteractive apt install -y diffoscope wget
->> +    - apt update && DEBIAN_FRONTEND=noninteractive apt install -y diffoscope wget zstd
->>     script:
->>       - if [ "${extension}" = "security" ]; then
->>           image_base="cip-core-image-security-cip-core";
->> @@ -76,12 +76,12 @@
->>           local base_url="${BASE_S3_URL}/${CI_COMMIT_REF_SLUG}/${target}/rb/build${build_num}";
->>   
->>           mkdir -p "$dir";
->> -        wget "${base_url}/${image_base}-${release}-${target}.wic.xz";
->> -        xz -d ${image_base}-${release}-${target}.wic.xz && mv ${image_base}-${release}-${target}.wic "$dir";
->> +        wget "${base_url}/${image_base}-${release}-${target}.wic.zst";
->> +        mv ${image_base}-${release}-${target}.wic.zst "$dir";
->>   
->> -        wget "${base_url}/${image_base}-${release}-${target}-wic-partitions.tar.xz";
->> -        tar -xJf ${image_base}-${release}-${target}-wic-partitions.tar.xz -C "$dir";
->> -        rm -f ${image_base}-${release}-${target}-wic-partitions.tar.xz;
->> +        wget "${base_url}/${image_base}-${release}-${target}-wic-partitions.tar.zst";
->> +        tar -xf ${image_base}-${release}-${target}-wic-partitions.tar.zst -C "$dir";
->> +        rm -f ${image_base}-${release}-${target}-wic-partitions.tar.zst;
->>   
->>           if [ "${extension}" != "none" ]; then
->>             wget "${base_url}/${image_base}-${release}-${target}.swu" && mv ${image_base}-${release}-${target}.swu "$dir";
->> diff --git a/kas/opt/deploy-zstd.yml b/kas/opt/deploy-zstd.yml
->> new file mode 100644
->> index 00000000..c3fe66cc
->> --- /dev/null
->> +++ b/kas/opt/deploy-zstd.yml
->> @@ -0,0 +1,19 @@
->> +#
->> +# CIP Core, zstd compressed wic image for deployment
->> +#
->> +# Copyright (c) Siemens AG, 2026
->> +#
->> +# Authors:
->> +#  Quirin Gylstorff <quirin.gylstorff@siemens.com>
->> +#
->> +# SPDX-License-Identifier: MIT
->> +#
->> +# Additionally create a zstd compressed wic image (.wic.zst) for deployment
->> +# by the CI (scripts/deploy-cip-core.sh). Not needed for local builds.
->> +
->> +header:
->> +  version: 23
->> +
->> +local_conf_header:
->> +  deploy-zstd: |
->> +    IMAGE_FSTYPES:append = " wic.zst"
+>> Signed-off-by: Quirin Gylstorff <quirin.gylstorff@siemens.com>
+>> ---
+>>   scripts/deploy-cip-core.sh | 50 ++++++++++++++++++++++++++------------
+>>   1 file changed, 35 insertions(+), 15 deletions(-)
+>>
 >> diff --git a/scripts/deploy-cip-core.sh b/scripts/deploy-cip-core.sh
->> index fe3ffb77..dc3a222b 100755
+>> index dc3a222b..bbafcfdb 100755
 >> --- a/scripts/deploy-cip-core.sh
 >> +++ b/scripts/deploy-cip-core.sh
->> @@ -58,13 +58,12 @@ if [ -f "${BASE_PATH}.wic" ]; then
->>   	elif [ "$DEPLOY" = "wic-partitions" ]; then
->>   		# deploy individual wic partitions, helpful for RB tests
->>   		cd build/tmp/deploy/images/"$TARGET"
->> -		tar --ignore-failed-read -cJf "${BASE_FILENAME}-wic-partitions.tar.xz" "${BASE_FILENAME}".wic.p*
->> -		aws s3 cp --no-progress --acl public-read "${BASE_FILENAME}-wic-partitions.tar.xz" "${S3_TARGET}"
->> +		tar --ignore-failed-read --zst -cf "${BASE_FILENAME}-wic-partitions.tar.zst" "${BASE_FILENAME}".wic.p*
->> +		aws s3 cp --no-progress --acl public-read "${BASE_FILENAME}-wic-partitions.tar.zst" "${S3_TARGET}"
->>   		cd -
->>   	else
->> -		echo "Compressing $BASE_FILENAME.wic..."
->> -		xz -9 -k -T0 "${BASE_PATH}.wic"
->> -		aws s3 cp --no-progress --acl public-read "${BASE_PATH}.wic.xz" "${S3_TARGET}"
->> +		# kas/opt/deploy-zstd.yml lets Isar build the .wic.zst
->> +		aws s3 cp --no-progress --acl public-read "${BASE_PATH}.wic.zst" "${S3_TARGET}"
->>   		aws s3 cp --no-progress --acl public-read "${BASE_PATH}.wic.bmap" "${S3_TARGET}"
->>   
->>   		if [ -f "build/tmp/deploy/images/$TARGET/firmware.bin" ]; then
->> diff --git a/scripts/repro-tests.sh b/scripts/repro-tests.sh
->> index 4f30c414..cde03c35 100755
->> --- a/scripts/repro-tests.sh
->> +++ b/scripts/repro-tests.sh
->> @@ -112,20 +112,43 @@ if [ -f "${artifacts1}/${swu_file}" ] && [ -f "${artifacts2}/${swu_file}" ]; the
+>> @@ -48,32 +48,52 @@ if [ "${NO_KERNEL}" = "enable" ]; then
+>>   	BASE_PATH="${BASE_PATH}-nokernel"
 >>   fi
 >>   
->>   # compare wic files
->> +# The images are deployed zstd compressed. Compare the compressed files
->> +# first and only decompress if they differ, so that a difference in the
->> +# compression alone is not reported as not reproducible.
->>   res_wic=0
->> -image1_sha256sum=$(sha256sum "${artifacts1}/${IMAGE_BASE}-${RELEASE}-${TARGET}.wic" | awk '{ print $1 }')
->> -image2_sha256sum=$(sha256sum "${artifacts2}/${IMAGE_BASE}-${RELEASE}-${TARGET}.wic" | awk '{ print $1 }')
->> -if [ "$image1_sha256sum" != "$image2_sha256sum" ]; then
->> -	echo "${IMAGE_BASE}-${RELEASE}-${TARGET}.wic: ${RED}Not-Reproducible${NC}"
->> +wic_file="${IMAGE_BASE}-${RELEASE}-${TARGET}.wic.zst"
->> +if [ ! -f "${artifacts1}/${wic_file}" ] || [ ! -f "${artifacts2}/${wic_file}" ]; then
->> +	echo "${wic_file}: ${RED}missing${NC}" | tee -a diffoscope_output.txt
->>   	res_wic=1
->> -	echo "Running diffoscope on individual partitions..."
->> -	for part_num in $(seq 0 7); do
->> -		part_file=${IMAGE_BASE}-${RELEASE}-${TARGET}.wic.p${part_num}
->> -		if [ -f "${artifacts1}/${part_file}" ] && [ -f "${artifacts2}/${part_file}" ]; then
->> -			run_diffoscope "$part_file" "$artifacts1" "$artifacts2"
->> -		fi
->> -	done
+>> -if [ -f "${BASE_PATH}.wic" ]; then
+>> -	echo "Uploading artifacts..."
+>> -	if [ "$DEPLOY" = "swus" ]; then
+>> +if [ "$DEPLOY" = "swus" ]; then
+>> +	if [ -f "${BASE_PATH}.swu" ]; then
+>> +		echo "Uploading artifacts..."
+>>   		aws s3 cp --no-progress --acl public-read "${BASE_PATH}.swu" "${S3_TARGET}"
+>>   		if [ -f "${BASE_PATH}-broken.swu" ]; then
+>>   			aws s3 cp --no-progress --acl public-read "${BASE_PATH}-broken.swu" "${S3_TARGET}"
+>>   		fi
+>> -	elif [ "$DEPLOY" = "wic-partitions" ]; then
+>> -		# deploy individual wic partitions, helpful for RB tests
+>> -		cd build/tmp/deploy/images/"$TARGET"
+>> -		tar --ignore-failed-read --zst -cf "${BASE_FILENAME}-wic-partitions.tar.zst" "${BASE_FILENAME}".wic.p*
+>> -		aws s3 cp --no-progress --acl public-read "${BASE_FILENAME}-wic-partitions.tar.zst" "${S3_TARGET}"
+>> -		cd -
+>>   	else
+>> -		# kas/opt/deploy-zstd.yml lets Isar build the .wic.zst
+>> -		aws s3 cp --no-progress --acl public-read "${BASE_PATH}.wic.zst" "${S3_TARGET}"
+>> -		aws s3 cp --no-progress --acl public-read "${BASE_PATH}.wic.bmap" "${S3_TARGET}"
+>> -
+>> -		if [ -f "build/tmp/deploy/images/$TARGET/firmware.bin" ]; then
+>> -			aws s3 cp --no-progress --acl public-read "build/tmp/deploy/images/$TARGET/firmware.bin" "${S3_TARGET}"
+>> +		echo "swu not found: ${BASE_PATH}.swu" >&2
+>> +		exit 1
+>> +	fi
+>> +elif [ "$DEPLOY" = "wic-partitions" ]; then
+>> +	# deploy individual wic partitions, helpful for RB tests
+>> +	command -v zstd >/dev/null || { echo "zstd missing" >&2; exit 1; }
+>> +	cd build/tmp/deploy/images/"$TARGET"
+>> +	if ! ls "${BASE_FILENAME}".wic.p* >/dev/null 2>&1; then
+>> +		echo "no wic partitions found for ${BASE_FILENAME}" >&2
+>> +		exit 1
+>> +	fi
+>> +	tar --zst -cf "${BASE_FILENAME}-wic-partitions.tar.zst" "${BASE_FILENAME}".wic.p*
+>> +	aws s3 cp --no-progress --acl public-read "${BASE_FILENAME}-wic-partitions.tar.zst" "${S3_TARGET}"
+>> +	cd -
+>> +elif [ -f "${BASE_PATH}.wic.zst" ] || [ -f "${BASE_PATH}.wic" ]; then
+>> +	# a wic image was built, so kas/opt/deploy-zstd.yml must have produced
+>> +	# the .wic.zst and Isar the .wic.bmap
+>> +	for f in "${BASE_PATH}.wic.zst" "${BASE_PATH}.wic.bmap"; do
+>> +		if [ ! -f "$f" ]; then
+>> +			echo "not found: $f" >&2
+>> +			exit 1
+>>   		fi
+>> +	done
+>> +	echo "Uploading artifacts..."
+>> +	aws s3 cp --no-progress --acl public-read "${BASE_PATH}.wic.zst" "${S3_TARGET}"
+>> +	aws s3 cp --no-progress --acl public-read "${BASE_PATH}.wic.bmap" "${S3_TARGET}"
+>> +
+>> +	if [ -f "build/tmp/deploy/images/$TARGET/firmware.bin" ]; then
+>> +		aws s3 cp --no-progress --acl public-read "build/tmp/deploy/images/$TARGET/firmware.bin" "${S3_TARGET}"
+>>   	fi
 >>   else
->> -	echo "${IMAGE_BASE}-${RELEASE}-${TARGET}.wic: ${GREEN}Reproducible${NC}" | tee -a diffoscope_output.txt
->> +	image1_sha256sum=$(sha256sum "${artifacts1}/${wic_file}" | awk '{ print $1 }')
->> +	image2_sha256sum=$(sha256sum "${artifacts2}/${wic_file}" | awk '{ print $1 }')
->> +	if [ "$image1_sha256sum" != "$image2_sha256sum" ]; then
->> +		# set -e does not cover pipelines, test the archives first
->> +		if ! zstd -tq "${artifacts1}/${wic_file}" "${artifacts2}/${wic_file}"; then
->> +			# compare the partitions below, they are deployed separately
->> +			echo "${wic_file}: ${RED}corrupt archive${NC}" | tee -a diffoscope_output.txt
->> +		else
->> +			image1_sha256sum=$(zstd -dc "${artifacts1}/${wic_file}" | sha256sum | awk '{ print $1 }')
->> +			image2_sha256sum=$(zstd -dc "${artifacts2}/${wic_file}" | sha256sum | awk '{ print $1 }')
->> +			if [ "$image1_sha256sum" = "$image2_sha256sum" ]; then
->> +				echo "${wic_file}: compressed files differ, content is identical" | \
->> +					tee -a diffoscope_output.txt
->> +			fi
->> +		fi
->> +	fi
->> +	if [ "$image1_sha256sum" != "$image2_sha256sum" ]; then
->> +		echo "${wic_file}: ${RED}Not-Reproducible${NC}" | tee -a diffoscope_output.txt
->> +		res_wic=1
->> +		echo "Running diffoscope on individual partitions..."
->> +		for part_num in $(seq 0 7); do
->> +			part_file=${IMAGE_BASE}-${RELEASE}-${TARGET}.wic.p${part_num}
->> +			if [ -f "${artifacts1}/${part_file}" ] && [ -f "${artifacts2}/${part_file}" ]; then
->> +				run_diffoscope "$part_file" "$artifacts1" "$artifacts2"
->> +			fi
->> +		done
->> +	else
->> +		echo "${wic_file}: ${GREEN}Reproducible${NC}" | tee -a diffoscope_output.txt
->> +	fi
+>>   	if [ -f "${BASE_PATH}.tar.gz" ]; then
+>>   		echo "Uploading artifacts..."
+>>   		aws s3 cp --no-progress --acl public-read "${BASE_PATH}.tar.gz" "${S3_TARGET}"
+>> +	elif [ "${NO_KERNEL}" = "enable" ]; then
+>> +		# without wic and kernel, the tarball is the only image
+>> +		echo "not found: ${BASE_PATH}.tar.gz" >&2
+>> +		exit 1
+>>   	fi
+>>   
+>>   	if [ "${NO_KERNEL}" = "enable" ]; then
 > 
-> The changes beyond s/xz/zstd/ are unexpected here and not explained. Can
-> you elaborate?
-> 
->>   fi
->> -exit $(( res_swu || res_wic ))
->> \ No newline at end of file
->> +exit $(( res_swu || res_wic ))
->> diff --git a/scripts/submit_lava.sh b/scripts/submit_lava.sh
->> index 11f3a5c7..d36aed2e 100755
->> --- a/scripts/submit_lava.sh
->> +++ b/scripts/submit_lava.sh
->> @@ -213,7 +213,7 @@ create_job_mcom () {
->>   	else
->>   		# swupdate -d option does not work on M-COM, so .swu file is deployed to downloads
->>   		grep -A 7 "deploy:" "${job_dir}/${1}_${2}.yml" > "${job_dir}/swupdate_deploy_download.yml"
->> -		sed -i -e "s@flasher@downloads@g" -e "s@wic.xz@swu@g" "${job_dir}/swupdate_deploy_download.yml"
->> +		sed -i -e "s@flasher@downloads@g" -e "s@wic.zst@swu@g" "${job_dir}/swupdate_deploy_download.yml"
->>   		sed -i -e "/actions/r ${job_dir}/swupdate_deploy_download.yml" "${job_dir}/${1}_${2}.yml"
->>   
->>   		# Remove the deploy to download yml file once it is placed in the job definition
->> diff --git a/tests/templates/IEC_template.yml b/tests/templates/IEC_template.yml
->> index dd02bb75..bf7279e1 100644
->> --- a/tests/templates/IEC_template.yml
->> +++ b/tests/templates/IEC_template.yml
->> @@ -40,8 +40,8 @@ actions:
->>           image_arg: '-drive file={system},discard=unmap,if=none,id=disk,format=raw -m 1G -serial mon:stdio
->>                       -nographic -netdev user,id=net,hostfwd=tcp:127.0.0.1:22222-:22 -chardev socket,id=chrtpm,path=/tmp/qemu-swtpm.sock
->>                       -tpmdev emulator,id=tpm0,chardev=chrtpm #imageargs#'
->> -        url: #project_url#/#branch#/#architecture#/cip-core-image-security-cip-core-#distribution#-#architecture#.wic.xz
->> -        compression: xz
->> +        url: #project_url#/#branch#/#architecture#/cip-core-image-security-cip-core-#distribution#-#architecture#.wic.zst
->> +        compression: zstd
->>   
->>         #Firmware#
->>           #Firmware_args#
->> diff --git a/tests/templates/M-COM-x86.yml b/tests/templates/M-COM-x86.yml
->> index 107243d0..01adee94 100644
->> --- a/tests/templates/M-COM-x86.yml
->> +++ b/tests/templates/M-COM-x86.yml
->> @@ -31,7 +31,7 @@ actions:
->>       to: flasher
->>       images:
->>         image:
->> -        url: #project_url#/#branch#/x86-uefi/cip-core-image-security-cip-core-#distribution#-x86-uefi.wic.xz
->> +        url: #project_url#/#branch#/x86-uefi/cip-core-image-security-cip-core-#distribution#-x86-uefi.wic.zst
->>   
->>   # BOOT BLOCK
->>   - boot:
->> diff --git a/tests/templates/secureboot_negative_test.yml b/tests/templates/secureboot_negative_test.yml
->> index a8e42268..0814b868 100644
->> --- a/tests/templates/secureboot_negative_test.yml
->> +++ b/tests/templates/secureboot_negative_test.yml
->> @@ -37,8 +37,8 @@ actions:
->>         minutes: 30
->>       images:
->>         system:
->> -        url: #project_url#/#branch#/#architecture#/cip-core-image-security-cip-core-#distribution#-#architecture#.wic.xz
->> -        compression: xz
->> +        url: #project_url#/#branch#/#architecture#/cip-core-image-security-cip-core-#distribution#-#architecture#.wic.zst
->> +        compression: zstd
->>       postprocess:
->>         docker:
->>           image: debian:bookworm
->> diff --git a/tests/templates/secureboot_template.yml b/tests/templates/secureboot_template.yml
->> index 723adb34..2a150b8f 100644
->> --- a/tests/templates/secureboot_template.yml
->> +++ b/tests/templates/secureboot_template.yml
->> @@ -40,8 +40,8 @@ actions:
->>           image_arg: '-drive file={system},discard=unmap,if=none,id=disk,format=raw -m 1G -serial mon:stdio
->>                       -nographic -netdev user,id=net,hostfwd=tcp:127.0.0.1:22222-:22 -chardev socket,id=chrtpm,path=/tmp/qemu-swtpm.sock
->>                       -tpmdev emulator,id=tpm0,chardev=chrtpm #imageargs#'
->> -        url: #project_url#/#branch#/#architecture#/cip-core-image-security-cip-core-#distribution#-#architecture#.wic.xz
->> -        compression: xz
->> +        url: #project_url#/#branch#/#architecture#/cip-core-image-security-cip-core-#distribution#-#architecture#.wic.zst
->> +        compression: zstd
->>   
->>         #Firmware#
->>           #Firmware_args#
->> diff --git a/tests/templates/swupdate_negative_test.yml b/tests/templates/swupdate_negative_test.yml
->> index 70d4d770..950368f1 100644
->> --- a/tests/templates/swupdate_negative_test.yml
->> +++ b/tests/templates/swupdate_negative_test.yml
->> @@ -48,8 +48,8 @@ actions:
->>           image_arg: '-drive file={system},discard=unmap,if=none,id=disk,format=raw -m 1G -serial mon:stdio
->>                       -nographic -netdev user,id=net,hostfwd=tcp:127.0.0.1:22222-:22 -chardev socket,id=chrtpm,path=/tmp/qemu-swtpm.sock
->>                       -tpmdev emulator,id=tpm0,chardev=chrtpm #imageargs#'
->> -        url: #project_url#/#branch#/#architecture#/cip-core-image-security-cip-core-#distribution#-#architecture#.wic.xz
->> -        compression: xz
->> +        url: #project_url#/#branch#/#architecture#/cip-core-image-security-cip-core-#distribution#-#architecture#.wic.zst
->> +        compression: zstd
->>   
->>         #Firmware#
->>           #Firmware_args#
->> diff --git a/tests/templates/swupdate_template.yml b/tests/templates/swupdate_template.yml
->> index 63b3b10c..cd1c98cb 100644
->> --- a/tests/templates/swupdate_template.yml
->> +++ b/tests/templates/swupdate_template.yml
->> @@ -40,8 +40,8 @@ actions:
->>           image_arg: '-drive file={system},discard=unmap,if=none,id=disk,format=raw -m 1G -serial mon:stdio
->>                       -nographic -netdev user,id=net,hostfwd=tcp:127.0.0.1:22222-:22 -chardev socket,id=chrtpm,path=/tmp/qemu-swtpm.sock
->>                       -tpmdev emulator,id=tpm0,chardev=chrtpm #imageargs#'
->> -        url: #project_url#/#branch#/#architecture#/cip-core-image-security-cip-core-#distribution#-#architecture#.wic.xz
->> -        compression: xz
->> +        url: #project_url#/#branch#/#architecture#/cip-core-image-security-cip-core-#distribution#-#architecture#.wic.zst
->> +        compression: zstd
->>   
->>         #Firmware#
->>           #Firmware_args#
-> 
-> Jan
 > 
 
