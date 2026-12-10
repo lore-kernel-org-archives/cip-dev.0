@@ -1,43 +1,44 @@
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (DB3PR0202CU003.outbound.protection.outlook.com [52.101.84.13])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.25726.1796922141541456179
+Received: from GVXPR05CU001.outbound.protection.outlook.com (GVXPR05CU001.outbound.protection.outlook.com [52.101.83.38])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.26028.1796922847219321560
  for <cip-dev@lists.cip-project.org>;
- Thu, 10 Dec 2026 09:02:22 -0800
+ Thu, 10 Dec 2026 09:14:07 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@siemens.com header.s=selector2 header.b=OWhk8vlK;
- spf=pass (domain: siemens.com, ip: 52.101.84.13, mailfrom: jan.kiszka@siemens.com)
+ dkim=pass header.i=@siemens.com header.s=selector2 header.b=xmVrEAgc;
+ spf=pass (domain: siemens.com, ip: 52.101.83.38, mailfrom: jan.kiszka@siemens.com)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=R4OKKXUhTq9ibFb4gGBUiv67NLC5q4oCCsYbPgB55u5Q/goy9cokCOBkGC6XaKDVgJ0wGixA/FQ+nJkih1lGnurmmJVmlCTokgWVxLjYszRwRw6gsW49BfY4dFq5gsaZiGCwZxAMR48qqopeGqGw0NfXIjsQHhvDmbwuvOsrkMjZnAPEFkEONAqI+h6/8UeXJsqpM3EsBqWnKkAxr/IzSkJqIN/ZTEgYQPC02zjQsXTgJ2PHL43gjb/Y8ycoL3jPd6ptZj61ehbmA2yLFqseP90B0ecqRW28H7ZMkQy7wVtA0aBsgyBzxSQ+TYWOhe1Wu/ldQhRza3bOb+Y2A7fjRQ==
+ b=fpVKuf6YwiScBpTm0HqAu3Rcddh7ZpZawmtbnryHxdrjz+DUHDzKAZPv+t65ed4ZKheNCgodUQqi7Q95qlXJouXOZDv0yL91A7kpaEJL4RULN4gDkXY+JkcnEyl61m4lLuxJIDskgbKjQo6mDmdsPB8GLinoSuNLpZ3C8XzLQh+5waBJjgvssUMd0ouxrvl7L+PyWbRH15x6VuqJHCl7syxDM/56nazANosnUtDRc8YT+e9xRFQDmomvoSdZ9HDF9iqf+SKjVgsk41zIqwRQnRZ8dMf8Rvwea+NkkTrbv570M5/EkWlRmVOK3TzRPqlC9BE7Brwa1ZVLezEREgHPdw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cFcW6f08ABa+0UFG05eyOd8QFXdtdSllNstTBMjZmwc=;
- b=Ox0cKO7qSGeE6/t1cXpXniYCuptzY0nVukBFfLkGgZFAO0Ugra66bOjwP1QzdijDLX2g83VKfNRJlZw5iGfbpWLP3ahc/WBN+mJOIxbRo6U8DK2p42MmbvbeCwlEHOEtQl1aSamx+2ab3AF+n4fKdrdNBF8P2PXKmNZdf+/ja69gB44FI2/p0D3i/gVREtJAxP2xupxB2syZu2Zdx5s5CbRoxHr16GzvP0WocgZH3O0spSj35i0lXVUSY9lv9A7Oqxq9NomKIph0ymMf4QonaX2NqFH3+rC3bYDMnjv/bZcIkDPGkpMrbmkxoB4aindu4Nc8XBoED9Hvv9M7Sm3vrQ==
+ bh=QpIHvXupgG3wVohqrOTlMwG+VDuZVXf0aPaTc8BmSDg=;
+ b=Q9iKJtL35zCyRMBOfnXYuBmq7IozMWggeXq+eTcWoKp5JBSRDJ+Ww6nN1+QNPP2PJx8aDKKAtepAsE5YBqbhrhNtLvN8/1eUS9glGtL3bJC0KjzMu9cyajOy+aw4Nn3beQyYPty3ePlWEaUz0TCuuf9b22edKGfq69vF90q61yg5cXZNp7mMx2JyFNuZxH1nHM1yDtU0xtn1v/zo7AUjf32fOEMqmhHJ1GtVwpnjnjPwIDdClTr0kbMvgECCjrEU3vsbpEH+tpAx70hkOFpWfTqf3IR0r/5l65NJHh+KZ9X1YKdstjyjsFky3IRpoREhkPYAFzGZrnCA4RwnQCu6jQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
  dkim=pass header.d=siemens.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=cFcW6f08ABa+0UFG05eyOd8QFXdtdSllNstTBMjZmwc=;
- b=OWhk8vlK5KO2UdlYO9Sj5fmGxDfssRbILwTECKhdFHGbqydmDENpTbcprqTOQtGy4XCoHLRX/Etx/KcymIfGc3j/mDgeJ6hLP4xwxAxoatrS07qh+tkzMuXaIu88RKOBhKlExrML0JV/GkC682uw+01rTandFyoY8+4VgTNz3/U8FKrcyLQ5r/xs5o/G9Mp25nPRguwvM3D34hIpkQmAJZ+PLKhn3k7cY6HVQ9KEjfiuTFdmqBOxOXAUIi1SnlsuwiAtvNfS+ijXMkSJFb3o02QEr+WYN76g6g+qr0GWgHis+gaH9oyyocoIicicrTdieaPNM5lEK/DTcTj3UuVBmg==
+ bh=QpIHvXupgG3wVohqrOTlMwG+VDuZVXf0aPaTc8BmSDg=;
+ b=xmVrEAgcGaPQOIKkSKYndjvmi21d9G2Ta7yp9kWAg+R3UHz47iIYp4DryW9pZRiwY7L+z7Z5JrmVcEdzYp44g4svQbuFFYSr1cc4QPTb0D8sX0L7zFwW4St9D3mB0EMWGA/SLEO7XA45HYBFsEENeZR+NMnFkuG6j6tTMHibh6xfheKL+7+5KU0D120JokTShi6PfcGvC0Ub3gj5/cLXTyaBpYCnqoQD9q1wuUAWj51eGixZJvkcnf567gNCjZdAOM5RGBiV50M1hg6CK/mTz2iJPnoLyLlt7ParqQNZzTKWb7Cz+yRM5l/9FqoPT6MGGPgEE4Stnbo62fI27CyvXw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=siemens.com;
 Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:785::10) by DB9PR10MB5809.EURPRD10.PROD.OUTLOOK.COM with HTTP
- via P2P; Thu, 10 Dec 2026 17:02:17 +0000
+ (2603:10a6:20b:785::10) by DB8PR10MB3861.EURPRD10.PROD.OUTLOOK.COM with HTTP
+ via P2P; Thu, 10 Dec 2026 17:14:03 +0000
 Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::fbce:789a:27cf:d1e]) by AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::fbce:789a:27cf:d1e%5]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 17:02:16 +0000
-Message-ID: <da9b5751-404a-4741-8caa-fc9749615a93@siemens.com>
-Date: Thu, 10 Dec 2026 18:02:12 +0100
+ 17:14:03 +0000
+Message-ID: <6c7a1d35-4c9f-44fe-b858-cfedc0d14c03@siemens.com>
+Date: Thu, 10 Dec 2026 18:14:01 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [isar-cip-core][PATCH v4 16/21] ci: Add dracut build
+Subject: Re: [isar-cip-core][PATCH v4 17/21] Kconfig: add option to generate
+ initramfs with dracut
 To: Quirin Gylstorff <quirin.gylstorff@siemens.com>,
- cip-dev@lists.cip-project.org, Chris Paterson <Chris.Paterson2@renesas.com>
+ cip-dev@lists.cip-project.org
 Cc: felix.moessbauer@siemens.com
 References: <20261126103007.2922985-1-quirin.gylstorff@siemens.com>
- <20261126103007.2922985-17-quirin.gylstorff@siemens.com>
+ <20261126103007.2922985-18-quirin.gylstorff@siemens.com>
 From: Jan Kiszka <jan.kiszka@siemens.com>
 Content-Language: en-US
 Autocrypt: addr=jan.kiszka@siemens.com; keydata=
@@ -83,226 +84,184 @@ Autocrypt: addr=jan.kiszka@siemens.com; keydata=
  qH4kDzsqKX8zzTzfAWFxrkXA/kFpR3JsMzNmvextkN2kOLCCHkym0zz5Y3vxaYtbXG2wTrqJ
  8WpkWIE8STUhQa9AkezgucXN7r6uSrzW8IQXxBInZwFIyBgM0f/fzyNqzThFT15QMrYUqhhW
  ZffO4PeNJOUYfXdH13A6rbU0y6xE7Okuoa01EqNi9yqyLA8gPgg/DhOpGtK8KokCsdYsTbk=
-In-Reply-To: <20261126103007.2922985-17-quirin.gylstorff@siemens.com>
+In-Reply-To: <20261126103007.2922985-18-quirin.gylstorff@siemens.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: IA1P220CA0041.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:208:462::7) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+X-ClientProxiedBy: FR4P281CA0281.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:e6::14) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  (2603:10a6:20b:785::10)
 Return-Path: jan.kiszka@siemens.com
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|DB9PR10MB5809:EE_
+X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|DB8PR10MB3861:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 9140c512-8bb6-431a-8aa3-50e970524f9f
-request-id: 895c6da1-0d8a-4ddd-3d24-08df56df580a
-X-MS-Office365-Filtering-Correlation-Id: 895c6da1-0d8a-4ddd-3d24-08df56df580a
+client-request-id: 3b94610b-4b85-4527-9fcc-eff700c18e06
+request-id: 43167548-6b14-4db7-e3b0-08df56e0fd20
+X-MS-Office365-Filtering-Correlation-Id: 43167548-6b14-4db7-e3b0-08df56e0fd20
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|4143699003|11063799006|6133799003|18002099003|22082099003|10067099003|55112099003|261021123027099003|261009220027099003|56012099006|261021135927099003|261026121527099003|261102123227099003|261009221227099003|261009221727099003|261022075727099003|261009223027099003|261022115727099003|261009223327099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: P06IEe+ashP93EI31KLd8n9xsyRvdAVvgC2cnjeEMqtmRbl2SkMdW3S7ER01JCJTUIA3FszW5RiFBxitWcu8tRih5dMzX96eNrDFSl48CUzXC7ix3Uh6ShfZRArjqONWPFebnY4gMoP8hW+Ovoi+Er6KOZTSa9P0OXN05BKfG80I8dedlkE+ebD9zzAPqXMUKE3Sg9DkxPciFBFmVrBr33NJtPbYeHpxTLU9LwcbX47eDeuanX3YsOaRNFIvANfGLWNS1YHKXTve7MeUPdh40onYJtF8oiRinE2L7NEd10ZvYkE8DVkey1H9SP/t6aPJXj0Cx77fi7qBrP5niFQ846ZxkhmF0yc8dkoiIysrTs48F6QBhHnzxQzQcKDru92oYskIYD5QNQFDrfhzRbyAN61u4Y/xKf9a4v3K2SJkEqrRRH+I6dwkjDidXUr5ThdlLDHQ8WeVkNyazG8WZmcZAR/60OqyKbGSSOLz9RgqJBCz41EvAyTTx2Cwq0Gcsy9sVmgfzY7QtYTFjQmrCZyGaWHqobhXbCfOpZxA+rmV0W68OoNzxpFtwLG5a7DLXnuSkVZuW2B2MvHWi/11fA9D5Cs2ps0HF1RMHlKZy7u0xBrHj22gSkVQrRXWIXg8ZVzF5GZOGip4EsWedcu652aRswzDJizM/PXYRsMHeHiDNvk=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(4143699003)(11063799006)(6133799003)(18002099003)(22082099003)(10067099003)(55112099003)(261021123027099003)(261009220027099003)(56012099006)(261021135927099003)(261026121527099003)(261102123227099003)(261009221227099003)(261009221727099003)(261022075727099003)(261009223027099003)(261022115727099003)(261009223327099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|4143699003|56012099006|11063799006|6133799003|18002099003|22082099003|55112099003|10067099003|261022105027099003|261026140227099003|261022075727099003|261022115727099003|261026121527099003|261021121427099003|261021123027099003|261028144727099003|261102123227099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: DXqc3fjmgEQ4sfQo8KnFCKpsDBFEjrmdlDuL/GsxflsN8sgcOSJm6OeaSgfhBGGkAtYD2Jtkdrbg1eqPNUpHB+RrSCm4CQINbAPRIjo42K5P+PcQUAVt1iD7zva1lLQIbIdzeW8n+EH1lEeZoEDlsz95UNEWIqdnQSThu5478HNXjMDoPMEPUyxS2uOBZXo62gRvDa9lvXKxX5z6gzJA4saO3cx0e3YXx03CUtT53K11TfVL2MkaAe7NHELfM9PqwPO+HMfXUi1zcQjdHMPPHRPMw/Luk6rFgZ/yvsq1h/xRFjYSWm4CyI9H+sguQ8LZ3f8+Pkwi2oxmeiPgxkFzjlW5GwGkQTRu16SYirDvwaq9vXPx4iVuWSn5vnVcCj4pN+dUlzYMLSJqORd7kKxBb+L5SCUBhf2N29uxViCeL6erDnJKQmdkoQg+z0bth3Ua2ovb/ncgKJ3RRVSUEgeRTgSq+0T+iH2gPm1HI6JWZnzoKZUtdmNJxwGK5QS1hlNN+griK7TpFOvX5k+mhWAa7IDWcbpeZ3QkjM3K1J1B8+VtumZaB1KGND7fhcDoRurmDFVJaH3cigv4ePHEKPPqCawCLjx6K4ymIySUagGsN9EawS+TKq1SuK1R2xhbzFfzSkZ367QBgjmpQ8ty2l6vfW6wEr6EEzO6zTX/oRCfssE=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(4143699003)(56012099006)(11063799006)(6133799003)(18002099003)(22082099003)(55112099003)(10067099003)(261022105027099003)(261026140227099003)(261022075727099003)(261022115727099003)(261026121527099003)(261021121427099003)(261021123027099003)(261028144727099003)(261102123227099003)(261009223027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Zy9aU1RpWTdtd1hIMkU5aWkwZnN6ZVdqKzVDaks1YjVXNGhSYzJhSzhhL2l5?=
- =?utf-8?B?TXd4c2RxWm90d1c4a1RWZTRkNDJ6c2hySjRvUi9wZUxzSkpJTDNSU2VETVh2?=
- =?utf-8?B?U0dBWUg2azFvRlBGWldnYUtGcE5rK0lOclhZbmFlMHNwODV0akJOS0ptTloy?=
- =?utf-8?B?ODByUHVnWmRwYU5la29oemdqT0tHTk1FdGZqdkcwSHNiS0VTQ2tQUmVWRUlU?=
- =?utf-8?B?UzJmM1N0aisxT1hTOEZLb3JzeXcxUWlsQ0V2U2dBb1JkcHFWNWdUYmRWRXFK?=
- =?utf-8?B?c1ppYW9mejRUU0ZtVWZCK2tyeFJqVXB2UkdCcGYzakJmcERZbkVrdGFKL2NI?=
- =?utf-8?B?Nlk0S0xFU1o4UGRLZ21HaVVsaUUrek9hSGNpZllMZXc0VnB0QzNSSGU4c0wr?=
- =?utf-8?B?VWFHd2V6endyTUxxQ3IweEJ3WVcyWkpuaVZOQTd1Z2ljeVJQd2N0UC9qc0Qy?=
- =?utf-8?B?UjlSbkpQMXNnYldNNlRNQTBYOGF1T3RlWGlXa0RlYlFJeDVCbFpUTmdCYlBS?=
- =?utf-8?B?K3dRazdEMThkUGN4TGRtdFZleGRSV3paYitBK2w4VEZmRFgweWNudmtKTS8x?=
- =?utf-8?B?T2I3TnFoUHVjdUlrNmptK0lMaEpLby9uT1liK0hlZU9lMXd6Q0pFOGpQOWVN?=
- =?utf-8?B?ZDdHd0Iyc2lGNXEvNnhoc2ZvclBjUnV0bDZXUmNqWVFwR3RqYlFvb1QxbjVF?=
- =?utf-8?B?V09GK2kyTlNIOW0vdTY3T1I5NFdrdVpmNzdLNXE3Qm1NbmlKaHR4a1FscEhS?=
- =?utf-8?B?UzRHeU5HaCswenBNQ0I0OVZzOFN1YVI4UDNLa2VjY2JSekJSTnloeEEzc2xG?=
- =?utf-8?B?emVhcGYxRkF0aEJuK3o1VG55QXlRY2JBb2lYM25oNjdxSEZ2OUdIVm8zRXlx?=
- =?utf-8?B?QjhCU2poU2ZNb2F4cWN4YkdTMWh0NWhYUU5sdGN6Y013T2JMOWlVZHZOZUZH?=
- =?utf-8?B?azJ3Nm1zUGphZThuYXByWWo2WjRRcGJMalo5eXM0ZTd5cFlWMWx2SkVQci9n?=
- =?utf-8?B?NXRIYzNmQWdGY21WUUhqd3V6ajNhLzVSblhSYU1MVERPWjhmazN4aVNIUTgv?=
- =?utf-8?B?aW1oeGY3VUN3ZWhnTXE2TzBjaDRYWUtkL21OTFB0cDVjUWp4ZHAyZ2tSd1V2?=
- =?utf-8?B?Y2hqUDhvUWx1ZlY5Z2FiRVlpbmZLci9CRFBjeDZYOEZ4TTU5ZVN3VVVZZFRM?=
- =?utf-8?B?L0ZsTzN3NU5BcEwyczJxTGVGbmV0cW1QNGg0ajVrM01meXEvWUpMZm5nbSth?=
- =?utf-8?B?ZWhnbXNvdFU3QVJqYWRJcW9GdHRsb2s0Unl0aWVIZEJtSDl5d3BHYXVPRXFY?=
- =?utf-8?B?Y3BMZ0kySkt2WHZZcmI5bnlWSWo4YS9vNmwwK3VMOHkwaXR3bVdsZWk1cnp3?=
- =?utf-8?B?bmNCOEVCRkVUcktmY3ZMQUlDL0psNkxNRk9keUE4S1AwS1RGdHJ2KzV4R2x6?=
- =?utf-8?B?Z3c0T3lxYVkyekhzZmtwVWl6UEowMFZ5ejVidlNJNTExNUMrVE8xaUJRY3B3?=
- =?utf-8?B?c3cwRDlxZ2RicllmdkxEL25raXVOb0wyZHN4MnhyZTZQVnhnQXE2TG50WURp?=
- =?utf-8?B?cjJYZmpoR2lkVTV6UlRYR2UvSGNSZGdZakVQOU9qNDZicEN1ZUZWQ3gvOWlk?=
- =?utf-8?B?WEdlNjBoM1d2UnhTYVh2MUc3SjkvZWlpMEhGdmZQU0tkTzRybkE0VTluYm92?=
- =?utf-8?B?elVvM3djaWVIODFLWDEzZ0prRCt6TEZFQ1drV2p3V1BhVzgwQUVtZVpXaHNX?=
- =?utf-8?B?MTlSWGE1MmZGY2s4UkROMDg2QzhQWjhyenhZWlJrOXdFL2d0Vm5JTWNITGZT?=
- =?utf-8?B?Mkw0elg2QXd3VWtON3V3QmkyeVk3S0dtSDJjYW9VRzVJVDM1T2FJSE1qVFA3?=
- =?utf-8?B?cnY4VXZnWEtLY0dIVUM2Vlg5QmhaMndGM05EU3JEQWRtK05GUkpINUdoSGNs?=
- =?utf-8?B?bDEzdzByakdFNGxWUWExZ2RCcUErYlJ6bWFXSHJ4MWFSTVQ0b3d0WjRYUTgv?=
- =?utf-8?B?cXZjdXZnQjh4R2t4eXlDb1JOZGFKelYvODFYWThBd2s5QnBYZy9aaTZqNEpa?=
- =?utf-8?B?UnFUWFB6SDJockN2RkxDQ0hxSERNeXlJUENSZWI4L2F5ODBiQzI0eEQxc2Jp?=
- =?utf-8?B?cXNhT2lteFRUcjk1Wmk0QmRXOW82YVkxcEl1RGN0bzBmS3ZGOXI3OWpxUFpp?=
- =?utf-8?B?ZktHVEE1ZDIwZml6MFRpeHZYVlY2M1lsRTRKSDdYa0lGOFpyUUlXY2xZS2M5?=
- =?utf-8?B?NmhkSUZPUmZOdnhtbDlxN1p2cTU1S2JMb1pCQ0FnWlJZczVwWjV3TlB1cElO?=
- =?utf-8?B?Rk1NWnhnZG51eE04dlA5SjEwODQ5ditxZE5TcmpSNTFBSEF2ZktRUT09?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bnhSNFdKR2RPQkdCNldWSkpKWTZsQ0ZOS0NWMytmQ3ltc0oyL0ZnNHAyd1hU?=
+ =?utf-8?B?NmZkd0dZMXJjK0g5Wm5Rei9ySWpMeitRNThpMERBay9NMmo0R05NNG9iR3FX?=
+ =?utf-8?B?UUZaNDdTZU02dk1RQW9HRmlhYk5MekNMSnUzcjcvUDlpa1NkMEJ3YTBORnRn?=
+ =?utf-8?B?Mkw1cDFlaWpxcGtrTlBjdk1lZnd0ejNodkFsc0NiWEdRNEpicW5yTDZJZjJI?=
+ =?utf-8?B?aGpLNVlwNTQrOWh2aUkwYlVIQVpMRGM5eFZyU0IvT2Z3TFduUEpoVE5PeTY2?=
+ =?utf-8?B?WUxoMGR1R2E2b3NNcDZpcDNHeG5oaUpCUjF4VDJyQU5JOGpuN3pXVHd1T0VQ?=
+ =?utf-8?B?aEptMWdWWnJLb0h0QmE2aFBEV25JT1hhK1NNWEhkMmtDaVdKbjlGWEcrQW9v?=
+ =?utf-8?B?V3VjMnZsU0lWQjFLWVo5VC9MTzl5VGFnZEN3SU1hM29NUW1yQVc2SnB5L1ZZ?=
+ =?utf-8?B?STUzMlQyaVVBU04yOFU2U2g3MFlDcjFwaGZNK1R5bllDR0dKNGhaREFGWkNZ?=
+ =?utf-8?B?WGN2U1dYSDlLOENVWjlZYWR0ckh2Vml1NFNaZ2RwRnphRTlKSzVCRkw2bTZi?=
+ =?utf-8?B?SXY4RlYwY25iVFpSS1FoVTk2NHU3aGhnWXVUYnlGUU1KbEJvSzhZVzcwQStK?=
+ =?utf-8?B?Z0NZNDl0ZGlqdjBJOG44ZUwvb0d3RGEzS1hxQ0sxc05PYVJLYks4aGVZS0Ft?=
+ =?utf-8?B?U2h4cmIwR3phaWFBOCtRYXhSMFFscm9FQjNiWTZJSys3V3lXUXZGWlBtRytp?=
+ =?utf-8?B?RlFCaHh2d1hvL1o0ajFoeVZkR28vcEpxbkRMVDgwb29YbUdsd3F1OVVNamp6?=
+ =?utf-8?B?VW1mUVBxYnRnbW1vSlQ2ZURqYW9MQWJQVnFOdVFwRjBTS285QkRvVGJVcEYv?=
+ =?utf-8?B?V29YL1FMTE92MTMzY3AxVXlEbHMvTDdqY0hWSG5CbU52UWxOdERJNEV4WHA4?=
+ =?utf-8?B?NGExU2VWZzlPK29UVXcySGhxSzArc1ZJWFdMRStWSU01STBZZlhDeDdxUUZh?=
+ =?utf-8?B?bm9ncEtTekJ4U2E5MlZCRW1NM2FNMElRVU4yWXQrNEtLcXNUakp2dWRyV2RT?=
+ =?utf-8?B?bHFRWE4yY0dPSEtwL1YrRFo1a2QwQWkwaldaaVB0Z3RXSUNITFdJMWNOaWJw?=
+ =?utf-8?B?NGoxV0JneTA3Umg2REYyRU1uWEhud2FCMGxIY3pkUWlUVlRxS21lSkk4cTFM?=
+ =?utf-8?B?bmJRVDFKcmlRb0c1RThhL25JeVRmbEtSZTZqK1BscmhZenREcWpZb2VhUjlN?=
+ =?utf-8?B?eWdNN0FzTjBHbkJzcnpuL01YdnNWUmhZZGhFWmhWcG1zLzRZU3c5a2dEdWdZ?=
+ =?utf-8?B?eFZwRiszaHRPbHdaenJoS1YrQlZUc2ZIK2ozbzQ3VStaczJ3d3hEOGtlVURj?=
+ =?utf-8?B?dVhZSytlVmpCU2ljNWJ4MmQvUXBCOWh2MWIvMUtsQUFDT05FUVpVSUZ5QnZR?=
+ =?utf-8?B?bytidWZlRm5TRjhscE5XODlkeG1PYlVialNhNStjNjh6TmJxejdxdUdxMWdG?=
+ =?utf-8?B?cVhxUkY0TTlSV0lJRG9KTDJvVTRRTVVDbWZsWHJKNFZEY2tuaFdVOWhEVG5s?=
+ =?utf-8?B?bDZSWmFlMFduQ05ZQWRqRm1GS0RWeW5tUTVEcmJUV3hybnRxQnFPLzgxemdW?=
+ =?utf-8?B?K1dwZXV2S3FXYkJ5S1FtSDlrYzZHL0swOVJiQWJmTVBSbDNTUlk2OTQzSGxU?=
+ =?utf-8?B?ampNa0hXSFhwanJLWXM2NFRxR1luWHZucVNOL2ZUSnFQWGtTR25rZkJYdXIv?=
+ =?utf-8?B?R1kvTjA3OHlINDBtMGt0VlNJR3JKNksxVWtpMkNlL0N2STFVc2w5UFArMzEx?=
+ =?utf-8?B?b0RHSW9ZUmNaaWF5UFhHb1RrcHhnRjZuclFlVFphbDJWVU5UNTg5SnZJWUxC?=
+ =?utf-8?B?TkNvSXI0T2FBbk55bWdSbmFLeE45UjNOVmJhbDJZc3pDdzNiUTM3QmRlNDNo?=
+ =?utf-8?B?U1FoQkYyWENwTS9uQ09VVjhGQURWY29KelpabjNnV245ejBBQnZseE9kUUZV?=
+ =?utf-8?B?M0Yya3FrQ052QitpM3VxeHh3ZmFxK1NIUGRFMFo2WXI5dXJMSFZ5K2hxZUNU?=
+ =?utf-8?B?RXVFdjVZc1E2b0x4RVdJWFgxYnNwTXAyUzBTNncvZ0J3WlZiWnE5TVpzZGZz?=
+ =?utf-8?B?NTBJMUlvbEw3SS9LRVdmVGFhcUg4R3loQ28weERpRE9YR0lEcENaZi9Jb05D?=
+ =?utf-8?B?RkZnTnNnTzV1WndOcG5PL3VMWU5FKzZrZ254elZ3UktsTnpBZWN5eDczbzZ4?=
+ =?utf-8?B?WjFMdnhFSWZtTTNKOEh5eGVnMlhuWmdXY1pJZjAwMHNCcDdRTHFhcHR5VEFa?=
+ =?utf-8?B?eW5ZREVVZmt0ektKTUNyZlNXYlFBMGtVY0diZkdROEpwZ0NkOG5zUT09?=
 X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 895c6da1-0d8a-4ddd-3d24-08df56df580a
+X-MS-Exchange-CrossTenant-Network-Message-Id: 43167548-6b14-4db7-e3b0-08df56e0fd20
 X-MS-Exchange-CrossTenant-AuthSource: AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 17:02:16.5464
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 17:14:03.0189
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 9vQSat+KwNl62u9+dxUPCHdmxzvJCPGq7GSHirmv6XdzHGUBs4HgC90s5oPLEbN20/V/jTOFqHWadx/4KD6ysg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR10MB5809
+X-MS-Exchange-CrossTenant-UserPrincipalName: zO1jrPd7+Elp7MthHTzhEXImpMHqjJi5wvUye4u0EVf9cZPWfEb9u+/8Qa0ODs+dC5ZzUKbBG7Cps0boR6CsYA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR10MB3861
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Thu, 10 Dec 2026 17:02:26 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25341
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Thu, 10 Dec 2026 17:14:16 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25342
 
 On 26.11.26 11:30, Quirin Gylstorff wrote:
-> Add dracut builds for qemu-amd64 and qemu-arm64 with the security
-> extension, separate home and factory reset, and run the secure boot
-> LAVA test on them as a simple boot test.
+> Let the kas menu select kas/opt/dracut.yml. The dracut initramfs is only
+> used with the efibootguard-boot wic plugin and a verity root, which come
+> with SWUpdate, so the option depends on it. As dracut always uses a
+> verity root, the separate verity option is not offered with it.
 > 
-> The dracut images are deployed under <pipeline id>-dracut (via
-> deploy_suffix), so that they do not overwrite the artifacts of the
-> initramfs-tools images of the same target, which the test templates
-> look up by pipeline id. The SWUpdate tests are not run for dracut yet.
+> Factory reset requires EFI variables with dracut, so it is not offered
+> without them. fTPM/StMM is supported: the initrd gets the TEE and fTPM
+> drivers, and tee-supplicant if it runs in userland. Encrypted data
+> partitions and, with kas/opt/encrypt-all.yml, an encrypted rootfs are
+> supported.
 > 
 > Signed-off-by: Quirin Gylstorff <quirin.gylstorff@siemens.com>
 > ---
->  .gitlab-ci.yml | 69 +++++++++++++++++++++++++++++++++++++++++++++++---
->  1 file changed, 66 insertions(+), 3 deletions(-)
+>  Kconfig | 25 ++++++++++++++++++++++++-
+>  1 file changed, 24 insertions(+), 1 deletion(-)
 > 
-> diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml
-> index bf21e744..4a386083 100644
-> --- a/.gitlab-ci.yml
-> +++ b/.gitlab-ci.yml
-> @@ -27,6 +27,12 @@ variables:
->    separate_home_partition: disable
->    factory_reset: disable
->    no_kernel: disable
-> +  dracut: disable
-> +  ftpm_stmm: disable
+> diff --git a/Kconfig b/Kconfig
+> index df71aa36..a3b89e60 100644
+> --- a/Kconfig
+> +++ b/Kconfig
+> @@ -279,6 +279,25 @@ config KAS_INCLUDE_TESTING
+>  	string
+>  	default "kas/opt/test.yml" if IMAGE_TESTING
+>  
+> +config IMAGE_DRACUT
+> +	bool "Use dracut to generate the initramfs"
+> +	depends on !DEBIAN_BUSTER && !DEBIAN_BULLSEYE && !DEBIAN_BOOKWORM
+> +	# IMAGE_SWUPDATE is only available with a kernel (not 4.4, 4.19 or
+> +	# NO_KERNEL), so these are excluded as well.
 
-ftpm_stmm depended on latest backported QEMU on all runners. I've lost
-track where we are now with that update, though. Do we need to ping all
-lab owner once more, or can we check this centrally?
+This AI comment is not consistent. Better drop it.
 
-BTW, does dracut on arm64 require ftpm_stmm?
+> +	depends on IMAGE_SWUPDATE
+
+Why that? Why can't we allow generating dracut initramfs for
+non-swupdate images, even if does not pull anything interesting from
+isar-cip-core?
+
+> +	help
+> +	  Generate the initramfs with dracut instead of initramfs-tools.
+> +	  The rootfs is always protected with dm-verity. Without secure
+> +	  boot the unified kernel image and its root hash are unsigned:
+> +	  verity then only selects the A/B rootfs and detects accidental
+> +	  corruption; it does not protect against tampering.
+> +	  Encrypted data partitions and, with kas/opt/encrypt-all.yml, an
+> +	  encrypted rootfs are supported.
+
+AI slob. Please explain the thing that are of real interest to users. If
+secure boot is off, you don't get secure boot, no matter which initramfs
+generator is used and what limitations it has. Also kas options are
+irrelevant in the Kconfig menu. And more.
+
+Comments, many documentation, and such help texts are still not well
+generated *unsupervised* by AI. It babbles way too much.
+
+> +
+> +config KAS_INCLUDE_DRACUT
+> +	string
+> +	default "kas/opt/dracut.yml" if IMAGE_DRACUT
+> +
+>  if !KERNEL_4_4 && !KERNEL_4_19 && !NO_KERNEL
+>  
+>  config IMAGE_SECURITY
+> @@ -341,10 +360,12 @@ config IMAGE_SECURE_BOOT
+>  config IMAGE_ROOTFS_CONTAINER_VERITY
+>  	bool "Protect the read-only rootfs with dm-verity"
+>  	depends on !IMAGE_SECURE_BOOT
+> +	depends on !IMAGE_DRACUT
+
+...which is logically wrong.
+
+>  	help
+>  	  Wrap the read-only rootfs in a dm-verity container. Without secure
+>  	  boot, dm-verity detects corruption of the rootfs, but the root hash is
+> -	  not authenticated. Secure boot always enables dm-verity.
+> +	  not authenticated. Secure boot and the dracut initramfs always
+> +	  enable dm-verity.
+
+As explained here. We must avoid that by designing the option files
+properly.
+
+>  
+>  config KAS_INCLUDE_ROOTFS_CONTAINER_VERITY
+>  	string
+> @@ -383,9 +404,11 @@ config SEPARATE_HOME_PARTITION
+>  config FACTORY_RESET
+>  	bool "Enable factory reset"
+>  	depends on IMAGE_SWUPDATE && (HAS_EFIVARS || !(IMAGE_FULL_ENCRYPTION || IMAGE_DATA_ENCRYPTION))
+> +	depends on HAS_EFIVARS || !IMAGE_DRACUT
+>  	help
+>  	  This adds the necessary packages to request and execute a factory
+>  	  reset of the persistent partition. See also ./doc/README.factory-reset.md.
+> +	  With the dracut initramfs, factory reset requires EFI variables.
+
+And this is what the logic above already states. And if that dependency
+kicks in, the help is useless because its invisible in the menu.
+
+// add 1 to i
+i += 1;
+
+Even latest models must have been trained on such nonsense...
 
 Jan
-
-> +  # appended to the pipeline id of the deployed artifacts, to keep variants of
-> +  # the same target apart
-> +  # deploy-cip-core.sh and submit_lava.sh only use the id as a path segment
-> +  deploy_suffix: ""
->  
->  stages:
->    - build
-> @@ -66,6 +72,8 @@ default:
->      - if [ "${release}" = "trixie" ]; then base_yaml="${base_yaml}:kas/opt/trixie.yml"; fi
->      - if [ "${release}" = "forky" ]; then base_yaml="${base_yaml}:kas/opt/forky.yml"; fi
->      - if [ "${release}" = "sid" ]; then base_yaml="${base_yaml}:kas/opt/sid.yml"; fi
-> +    - if [ "${dracut}" = "enable" ]; then base_yaml="${base_yaml}:kas/opt/dracut.yml"; fi
-> +    - if [ "${ftpm_stmm}" = "enable" ]; then base_yaml="${base_yaml}:kas/opt/ftpm-stmm.yml"; fi
->      - if [ "${encrypt}" = "enable" ]; then base_yaml="${base_yaml}:kas/opt/encrypt-data.yml"; fi
->      - if [ "${factory_reset}" = "enable" ]; then base_yaml="${base_yaml}:kas/opt/factory-reset.yml"; fi
->      - if [ "${watchdog}" = "disable" ]; then base_yaml="${base_yaml}:kas/opt/disable-watchdog.yml"; fi
-> @@ -74,7 +82,7 @@ default:
->      - if [ "${no_kernel}" = "enable" ]; then base_yaml="${base_yaml}:kas/opt/no_kernel.yml:kas/opt/targz.yml"; fi
->      - echo "Building ${base_yaml}"
->      - kas build ${base_yaml}
-> -    - if [ "${deploy}" = "enable" ]; then scripts/deploy-cip-core.sh ${release} ${target} ${extension} ${no_kernel} ${dtb} ${CI_PIPELINE_ID} wic; fi
-> +    - if [ "${deploy}" = "enable" ]; then scripts/deploy-cip-core.sh ${release} ${target} ${extension} ${no_kernel} ${dtb} ${CI_PIPELINE_ID}${deploy_suffix} wic; fi
->      - if [ "${build_updates}" = "enable" ]; then
->            mkdir build/previous-image;
->            if [ "${extension}" = "security" ] || [ "${extension}" = "ebg-secure-boot-snakeoil" ]; then
-> @@ -93,7 +101,7 @@ default:
->            for swu in build/previous-image/*-broken.swu; do
->                mv "$swu" build/tmp/deploy/images/${target};
->            done;
-> -          scripts/deploy-cip-core.sh ${release} ${target} ${extension} ${no_kernel} ${dtb} ${CI_PIPELINE_ID} swus;
-> +          scripts/deploy-cip-core.sh ${release} ${target} ${extension} ${no_kernel} ${dtb} ${CI_PIPELINE_ID}${deploy_suffix} swus;
->        fi
->  
->  # base image
-> @@ -271,6 +279,43 @@ build:qemu-amd64-swupdate:
->      use_rt: disable
->      factory_reset: enable
->  
-> +build:qemu-amd64-dracut:
-> +  extends:
-> +    - .build_base
-> +  variables:
-> +    target: qemu-amd64
-> +    extension: security
-> +    dracut: enable
-> +    use_rt: disable
-> +    separate_home_partition: enable
-> +    factory_reset: enable
-> +    deploy: enable
-> +    deploy_suffix: "-dracut"
-> +
-> +build:qemu-arm64-dracut:
-> +  extends:
-> +    - .build_base
-> +  variables:
-> +    target: qemu-arm64
-> +    extension: security
-> +    dracut: enable
-> +    use_rt: disable
-> +    separate_home_partition: enable
-> +    factory_reset: enable
-> +    deploy: enable
-> +    deploy_suffix: "-dracut"
-> +
-> +build:qemu-arm64-dracut-ftpm:
-> +  extends:
-> +    - .build_base
-> +  variables:
-> +    target: qemu-arm64
-> +    extension: security
-> +    dracut: enable
-> +    ftpm_stmm: enable
-> +    use_rt: disable
-> +    encrypt: enable
-> +
->  build:ti-am62px-sk-secure-boot:
->    extends:
->      - .build_base
-> @@ -479,7 +524,7 @@ build:qemu-arm-base-forky:
->    tags:
->      - small
->    script:
-> -    - scripts/submit_lava.sh ${test_function} ${target} ${CI_COMMIT_SHORT_SHA} ${release} ${CI_PIPELINE_ID} ${iec_test_timeout}
-> +    - scripts/submit_lava.sh ${test_function} ${target} ${CI_COMMIT_SHORT_SHA} ${release} ${CI_PIPELINE_ID}${deploy_suffix} ${iec_test_timeout}
->    artifacts:
->      name: "$CI_JOB_NAME"
->      when: always
-> @@ -553,6 +598,24 @@ test:x86-uefi-swupdate:
->      target: x86-uefi
->      test_function: swupdate
->  
-> +test:qemu-amd64-dracut-secure-boot:
-> +  extends:
-> +    - .test-cip-core
-> +  needs: ["build:qemu-amd64-dracut"]
-> +  variables:
-> +    target: qemu-amd64
-> +    test_function: secure-boot
-> +    deploy_suffix: "-dracut"
-> +
-> +test:qemu-arm64-dracut-secure-boot:
-> +  extends:
-> +    - .test-cip-core
-> +  needs: ["build:qemu-arm64-dracut"]
-> +  variables:
-> +    target: qemu-arm64
-> +    test_function: secure-boot
-> +    deploy_suffix: "-dracut"
-> +
->  test:qemu-amd64-swupdate-kernel-panic:
->    extends:
->      - .test-cip-core
 
 -- 
 Siemens AG, Foundational Technologies
