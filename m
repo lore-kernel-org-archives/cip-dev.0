@@ -1,45 +1,44 @@
-Received: from AS8PR04CU009.outbound.protection.outlook.com (AS8PR04CU009.outbound.protection.outlook.com [52.101.70.16])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.25473.1796921486634454985
+Received: from AS8PR04CU009.outbound.protection.outlook.com (AS8PR04CU009.outbound.protection.outlook.com [52.101.70.53])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.25570.1796921715814744041
  for <cip-dev@lists.cip-project.org>;
- Thu, 10 Dec 2026 08:51:27 -0800
+ Thu, 10 Dec 2026 08:55:16 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@siemens.com header.s=selector2 header.b=Wp2LKlPH;
- spf=pass (domain: siemens.com, ip: 52.101.70.16, mailfrom: jan.kiszka@siemens.com)
+ dkim=pass header.i=@siemens.com header.s=selector2 header.b=ctTZil+R;
+ spf=pass (domain: siemens.com, ip: 52.101.70.53, mailfrom: jan.kiszka@siemens.com)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IzDPea+r9g6A3UMQp4tsPla+KDSPX/aIeIUt/umTI/GMNG8aMbs4+R5sf06pWyd83fIzQ9mmYIFNVEzPXm7pYtseEGWsgnhaTO4DtqzDAb+Idoc8KdsgnjvgFQXOf9Vsw2ILDTxe4Eq0lbdpsVhnU52ZejuuVPYjq4ljiEof/GRcVOF5fNmGt7JAKGnD2iUXnkA0kcATViZrzGdCqiTXFfIrbaLg3puQGtma5GA8DR+IAed54W3uQtMEGUMNGaRlxM5M7Zr7BRfx29cDc5ZVw+fSFVPHOUDE0V+KxUw3RhERKr7vqSEj8/xwLKMR+NIGlNpgTlXVvoqBccdKBFcafw==
+ b=htBo4Ks12Cmf3xeb5jYDxO2WNksWyhIgMg+yhqXVhyWEdwyQurniD8QNdQC3nlwc7TmfefujzdN/1F6wpmGnp650YzOOQfM62Mh2GW5VfqzJfy2WI5iF8cbx8DfHhJMcgWpKPua7M3+2DkXIJDkMwAljMpWVBMcOkFIeQHIQmqvF/mb4MbDApFpZl0QlhZHrWlFHeF5/H9AXRWEjrO1NO4jIuaXYlGgJFTXoKvtaTw2NRPevCELpzHuV7UodQbNQHBpYHU8uftwugT2eRQqI4q9GDmh/4wFcAY5e6j6x9sZUO+2uaBrFOlUtrw0IT4kBQBpTeUW/oq7KQISITXgWBg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Vgg+5X8L3NHwZOU18IKnAkvUkM+f8KvyBfqGD3XtBS4=;
- b=sGI8l+GXKStw5GM6dhOFekSU9nxmJ6wr2Mg6dcFDUSzcihZI+ihdoKxMoNdExL98huCQiSNUTYZwTvTthllE3iQGihIgJgBdKc/3z11Ls1dERbgU5tOCKJnE3ltLEHjEanuNBHSOV5kYJvl8M8z9mcRdBlttfJsH2MN3KBHSKIY3FXUtJoEj57QDiUh5lPzi2j4tpYcEiR3bbwUhlp+i0/J/ELAW80qj3YP/7DT0PTn5d6u6RoL7HASq4JVSM6/OBe/AVM/xiQi93AtcEx1vAgD0XEidVQo2gfHT19ND3imQ5MyxyA58JBrc8XecOANdRv4G88UIFaINxQYsfOv0SA==
+ bh=yBxJc6Pd77IykwK1PIRDmBNgZYlxVG4O2ZwerMNDRkg=;
+ b=FdKzxqQgCL0c15jWsvxCNHMatyoH0eVFgdzwAKkvrYdmnLPBZ3+qV2Bp1Y/HJ9IHa5wiLTR86AK/audeLGK3o/aHGga5hz3UlArPt7UrUCni1xJhXI6JO7ccS2VzRWnLNusv4nadlPu9mFtSr+IX8W7wknSilHYprTw9yN3ceEGVAgHwsvrQt7/QMlcNFbg6LgHjeo9dAbIuBJn2cGnj3yCfDxkZDHnmd9+9UVWRQsC0kr5q406C2yfiN5qma7Iy99wtRUNYZqNFxsrP9b1CNIECN62wjLahmEvrV7YgxylxCsV2zMk6DQPQSS75JZ9j5yfrTI/k0kQq2em9jjtVcA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
  dkim=pass header.d=siemens.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Vgg+5X8L3NHwZOU18IKnAkvUkM+f8KvyBfqGD3XtBS4=;
- b=Wp2LKlPHFlMmhYoiD5MoJTO9uFNXQlaysb6iKfUvm9B0P98lzoSx3V/JtT7LAeOr0FbGm8GC7rlZ70DixzWZNpwxuE0lWvoxza6ywbHH/kxJqAS2A0drLNNStE6vmAeu16h4oLC4i3+wAePdCRULIPKuaL4sZlx5kZNkjL40Wlq3kdVgQHmnMYL/DK218E+sK16bVeLCVOquCxPWZYYc/Hp3i737T9pYYnOJLwGhXlQpKznnA9Kj6vKxK51YDKL7fOGx6d1/1uiCs//E3oEqMp+pgi/jfPljmn3OSZ3jEEpAXvamIw/x3ek31wnkTmfqh/I8mdIDobbfCo8ArJoRwA==
+ bh=yBxJc6Pd77IykwK1PIRDmBNgZYlxVG4O2ZwerMNDRkg=;
+ b=ctTZil+Rbapz9stgZL3W61BWzKjDmqzwqICTeh+620nLa8k25qKU7L8cnwbSw8tpOkMkyyHV5BAfPEW/utiJbj5G26ycZvVGlNcjtA4UfroRazsUgFqneWJhgBHGaxUbTAPZswKpRZQqwBTpD3eMgeQXC9p+bwISTUPSq8cjlSqiWon/ujP0mrQcKnYFbskZu0RbqvBEOmisLuYmoIcnJveQOrRJM6zfEOgHy8p/OPTL6U5emctzleKwAcHHZp9dGRFB2C7oH4r8F2DwsEtr2EuDqZN+ddO9C898TsDgRd5/oX9eevh0I6hOgduBegNcab6POSWYSw3Mw9CBABFkbg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=siemens.com;
 Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:785::10) by CPHPR10MB389054.EURPRD10.PROD.OUTLOOK.COM with
- HTTP via P2P; Thu, 10 Dec 2026 16:51:23 +0000
+ (2603:10a6:20b:785::10) by VE1PR10MB866729.EURPRD10.PROD.OUTLOOK.COM with
+ HTTP via P2P; Thu, 10 Dec 2026 16:55:11 +0000
 Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::fbce:789a:27cf:d1e]) by AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::fbce:789a:27cf:d1e%5]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 16:51:23 +0000
-Message-ID: <fb167ed4-4da6-4028-93ae-77a681475d40@siemens.com>
-Date: Thu, 10 Dec 2026 17:51:22 +0100
+ 16:55:11 +0000
+Message-ID: <32d52ccb-9413-4af7-82c0-8ab771cd0373@siemens.com>
+Date: Thu, 10 Dec 2026 17:55:08 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [isar-cip-core][PATCH v4 08/21] customizations: make systemd
- watchdog timeout configurable
+Subject: Re: [isar-cip-core][PATCH v4 13/21] efibootguard-boot: disable the
+ dracut emergency shell
 To: Quirin Gylstorff <quirin.gylstorff@siemens.com>,
- cip-dev@lists.cip-project.org,
- Alexander Heinisch <alexander.heinisch@siemens.com>
+ cip-dev@lists.cip-project.org
 Cc: felix.moessbauer@siemens.com
 References: <20261126103007.2922985-1-quirin.gylstorff@siemens.com>
- <20261126103007.2922985-9-quirin.gylstorff@siemens.com>
+ <20261126103007.2922985-14-quirin.gylstorff@siemens.com>
 From: Jan Kiszka <jan.kiszka@siemens.com>
 Content-Language: en-US
 Autocrypt: addr=jan.kiszka@siemens.com; keydata=
@@ -85,238 +84,150 @@ Autocrypt: addr=jan.kiszka@siemens.com; keydata=
  qH4kDzsqKX8zzTzfAWFxrkXA/kFpR3JsMzNmvextkN2kOLCCHkym0zz5Y3vxaYtbXG2wTrqJ
  8WpkWIE8STUhQa9AkezgucXN7r6uSrzW8IQXxBInZwFIyBgM0f/fzyNqzThFT15QMrYUqhhW
  ZffO4PeNJOUYfXdH13A6rbU0y6xE7Okuoa01EqNi9yqyLA8gPgg/DhOpGtK8KokCsdYsTbk=
-In-Reply-To: <20261126103007.2922985-9-quirin.gylstorff@siemens.com>
+In-Reply-To: <20261126103007.2922985-14-quirin.gylstorff@siemens.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR0P281CA0206.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:ad::15) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+X-ClientProxiedBy: BN9PR03CA0232.namprd03.prod.outlook.com
+ (2603:10b6:408:f8::27) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  (2603:10a6:20b:785::10)
 Return-Path: jan.kiszka@siemens.com
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|CPHPR10MB389054:EE_
+X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|VE1PR10MB866729:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 5f82a970-6021-4381-8ba0-67263ca42352
-request-id: 3780342f-e3e0-42da-6e22-08df56ddd292
-X-MS-Office365-Filtering-Correlation-Id: 3780342f-e3e0-42da-6e22-08df56ddd292
+client-request-id: 3112fd78-a2f0-400f-8957-3de745a6459d
+request-id: bc556b6c-6f1c-466e-360c-08df56de5ab3
+X-MS-Office365-Filtering-Correlation-Id: bc556b6c-6f1c-466e-360c-08df56de5ab3
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|22082099003|55112099003|261022115727099003|261022075727099003|261022105027099003|10067099003|261009223027099003|261102123227099003|261028144727099003|261021123027099003|261026140227099003|261026121527099003|261021121427099003|18002099003|11063799006|4143699003|56012099006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: 0GF5B8AXRiuzm4oDykVciB2g4pBdEVfAsv7gKZIj+UrO9qsc+G1Q+B1/o1fTk9sbnpubPzIJ+Fc/rEhwoA4g4krLb9aHtAefJR+ZrFBSfMbyPQlfaCY2I0qW2m/h7FJqK3cL3LJuNjtzEnfatQzc660Mjy+jW6hNjDJ+R2eV8TSncPpwDHxfwv+cdlNvxQdpy7OtyMc6ycOSKV/FQsprWAEVbZM80kziKWVH52zXJjCsBKceSHEqbPUv02sURNRF3eLi++z2E3beKYwf0VnViEN9kBb6nfRQyOsdZEpurge3IUxZyzq+iC69CGxc8o0XwwFHYpGwWBbzSWi9ZHEle0U8ypEzQVT1NFMjnV0goCM16R3pqmusx4RDctZML2dlLvfUUqrBD5pz1joQQRj26S6X/QebB4Teckf5WGvFvHcJ7RYLqImFmcyannbgjMOWTQRQ4Nm3jM7mNqzCbD39myqGgVH8Q0BjZ7a/HZKDQOzNBANzjO37XOF57wM7KLXU+rHsXwyBFtztqh8axjjBk+6F324E/fA9BBA867noKycjyL+eAkyp56UOoQ90LnNVeYJMQXI9JMc97uABXU35+jb6u2YenuAaeACVuDX/qzhswHmTOSJpfxTf7Jci7U7IhMODx/TmVTXdddMqnwaFWgk2bUJ6sGHXYpzHNV/Zpss=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(22082099003)(55112099003)(261022115727099003)(261022075727099003)(261022105027099003)(10067099003)(261009223027099003)(261102123227099003)(261028144727099003)(261021123027099003)(261026140227099003)(261026121527099003)(261021121427099003)(18002099003)(11063799006)(4143699003)(56012099006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|55112099003|261022115727099003|10067099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261021135927099003|261028144727099003|261026140227099003|261026121527099003|261102130727099003|261102123227099003|261009223027099003|6133799003|11063799006|56012099006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info: d/3mS2sXU2XxIG2UZ6qrqUy4kECMsCcak0Qr9QwZ7VWn0HFeVkhnjPBQOL3fbKr68J0L+tLhnbTw/DJITAxkb9m41J6d0oVSxWUu3YVt+J42AX3jwaWccH2d0HiLJ0JzxjKMEQj8YYA2dfYWMnXSxdj6um3tvhFuzfxhEKvI1xoXS7TUSbJplgl3rQx7WNjVCn9a9/eB84z6l+uZhs9KZ7ymbCotKgGMF7mLNKD7xEeigZQBxtSQGX0JCs4yHdRua82U9yQ9G1yZqQgkVpjl5Z7kaF8udyRO/ox9+xuR6Iv1QiH6pBbYmslsbY1UR5UY3B2RjEg4sA7v45LDFP16DTuBGAYULcAwn0IBrFH3RSkto4csXT88paddlpvxiy1X1Upw05NHd5IVqBW7WcRRO5837mPgNEwiknHyIA2t0GyTEns+CdYBy3qHmVOQA4DykntcNpStolcDPhxX2sX5NCmtwypJzREo+fVu3yUxW27CGkazU4nlscmgl64rAvAKd0jS3RfUJeJ6kXJbh2UD174b5DzImsNV/meuN6J6I70awL5XKEhqHE6WqEtuq9GN4zHFXEsc4Q8B6kMfKLspQfXbd5vWZNB3FqUaLZGMlKfvuFUq1RaiTSjw+CM6GzqAAZO9jBGPRHCxJkBus2awT+j1k47HWHWHZf1uoz37ASA=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(55112099003)(261022115727099003)(10067099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261021135927099003)(261028144727099003)(261026140227099003)(261026121527099003)(261102130727099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(56012099006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZmtIbzJyWTBLZG1PK0VQOUZsMFFnTHA1cFhuVTRoUHM0dllQemVNcm1UazVD?=
- =?utf-8?B?dFJiemxVRXFCc2lmdDJQeXNxd1BlQ2tlaU41WjBMN2k5M2FaYlg5dlQ5Qllk?=
- =?utf-8?B?N2NZTUlnM2tEbm1VMjl1S2x4ZHkraGVvRGt5UmErL0F0UDZUN3JoWnkwTkIr?=
- =?utf-8?B?MHRxTkk0TlNpZmQzL1NXQmQ4b2hjdE94OTV3SXc5SjVVQTlzQnRTRENCR0Mz?=
- =?utf-8?B?MDNjRkF2ZXV6THFTeERONkxETkhVYjgyclZlYkwyTnNxSW5WdzNtcExBeGZ3?=
- =?utf-8?B?eTRBNDB6S1FjVmVUV3NaODdoMkNEbFpUcy9MMVRjNkNyUXJSOExhcFZ2QkFy?=
- =?utf-8?B?MVhiNmZnZytFQU50NEJhTnAzODhFU1VHYlp4WkZ0Z1cxVmVxbXpYWlVWazVG?=
- =?utf-8?B?SkVVUmlYRUl3V2c4RXM0VDlFSGhpbUUxTHVlclVNekZvSUJwOVlkTGg4eXBX?=
- =?utf-8?B?NmFFb2VtV2s4azY1cXhyR1Aya25NeExtMGJ0N3JJQ2dDS0lDdUxMUm1OSXJD?=
- =?utf-8?B?QWIyL2pqdmg3V05DdGtQeEtycC9IZlhScnNyZkZXRG45STJDOHBlaE5KWXpx?=
- =?utf-8?B?aHZuYXhVU3VHdkhuMXFTODZIQlc5dmxaM0Rra0VXUDJnbXQwS3J2dXNIaG1H?=
- =?utf-8?B?TjhLMnZvMlJFTXBpS3Bzb3RnTExOZ1pya2xRQnA3NFZXVUtuNTdqV3A4YzJQ?=
- =?utf-8?B?UEdhZHVFNUwwQzdTREJHQWNvRkx1NFYwOEhLMDBNSDljRHJTSjc2a2xBVFBw?=
- =?utf-8?B?ckZ0WFFtNjJ6Tm0rR2ZGTkllcjZsenFMVE83L25PaVpPQ3Vsb01iV2Fna2Yz?=
- =?utf-8?B?cFR2clNxZkZwdkZKc21Hd083Vit2aDJFeW9sRGg5WWtIc3V0R3NlcmZVb0Mz?=
- =?utf-8?B?WWc5K0FsRWxaT2pFbUROREt2aEZaSVNwN1VhSDNGc0kycG1NZkRHSUF3WmFS?=
- =?utf-8?B?UmNuVmZKZC9XQXY0ZUlRRVdTc05CcTB3WkFMaEo4KzRCWEpCcXI4LzM1ZFhP?=
- =?utf-8?B?b2FNN1c0endCbExVRVhZaUFHVmFrRVlGNk8zcjZOVWl6MEJZMlpnc01TaW0x?=
- =?utf-8?B?UjBRVlk4N3RYbXR3ZUhNWlQ2aGRlSHdxN3hnWFdhc1NOSlBMQ1RWQnNiUEI5?=
- =?utf-8?B?MlZqSkVuNi92NDJPQWJYakJZL3hac0ZqRGZSYUU5RnhhS2xrSUVvRUxKTWFL?=
- =?utf-8?B?TFhCM2Y2dXVSYmFxMEc2eWNaY1ZkNlZERUlHQitiUDBKYS9nTGVQcFJTSFlT?=
- =?utf-8?B?K21xS1FpZGt6dTlOYVd1dm9YSmRvZ2VsVWZZWjgvYUZHSDhGaXg5eUloNFNh?=
- =?utf-8?B?MmJOZkI3YXAyVlNzZG8rTnllelBmN3YzVGxlK1pOWlNibWFRdmhhdEZ4amJo?=
- =?utf-8?B?QWw5TDZlQ2ZkUi9SUDdHRjhZVHVJZVNEWENlZm9KL2I2cUtCaUtMRmwzeUVv?=
- =?utf-8?B?NVlrY1NiQllpTk5Eb2hqZmZOb01NbXM0aWRuSjdpNk1TVHhDQXJsczNNamFh?=
- =?utf-8?B?UStubUo2VXo2MDZaNTJlYUhPUVpYNFo3SXpVTkx3Y1lwR2xoUHAyd3VieG1n?=
- =?utf-8?B?MXFWa0FWRlNLT2ltOHZsSFUvc3JXcHpqTHQxTlNDL01OVWg2RURmU0t5ajEx?=
- =?utf-8?B?bFRNZ3c5eHZ5am9memJNUEVuNytJV1liTk93Nm45MHluUS9Na3BvUDNDdjEw?=
- =?utf-8?B?SHAxK0NmQmNncHJhMnowM09RSDVOdVp2TG1VMWFOZHNleTBRaDY0L3ZscUt2?=
- =?utf-8?B?OVBuMTQwNEFyaGFnNXVMbVllS3NuZXZPL1ZVMGFjYUpUOUtielBGTXVnWGpz?=
- =?utf-8?B?WmNyOStJdWsrQ0ZSQW8yKzFxQVR3ZGl4ME54Q2V4UlVPdVRRZE0rWHBkdnU0?=
- =?utf-8?B?Y1FzN0Y2YlRtWjZVUXRqVVh5NGZWT3AwMUJrNVdRcGVxMGN6NjlRUVUva1RG?=
- =?utf-8?B?VWdiZ2xQKzRxbE1kOTh2N1ZhaWZ4emw0UEdwZ1lVQVpkYlRQZDBBUXExblVV?=
- =?utf-8?B?QTQyUk9QV3ZvSzRrY3liMURSSDZLR05LL0x2SlJsT0UvUGxBZnJkM21sd1J4?=
- =?utf-8?B?TURBNDl6RGJ0anVjSWVQYmxma1Y3b0d0K1Q3ek04LytpelAyaE5WREFlWld6?=
- =?utf-8?B?ajY1RmFmVmVHMHZMN011MzJEaVhScjlKelZQbW9Jbm5aZGVUbjRtQkkvU2xH?=
- =?utf-8?B?ZERwZkg3eTJXUHdQTmZMK2EyakhoSFhKZG9XOStHNFRJQnloa1hPb1NrRnB1?=
- =?utf-8?B?SzRQeXBpU1hXQ3JFcE96U1pPTFd2UjAxYmdhQnRwQXo5VWtVbnRFbWovNTg0?=
- =?utf-8?B?aVRwcDZYZjN0U2txcWdiWm1YbTVQNTRBTmxuWUV4M2daVEk4MXU4Zz09?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?OGRXSGljZXlxeTZlZ28zY0JjY0tkeW9YbnRKQVRsSmJMTUNWdXUxZ0loZ0tr?=
+ =?utf-8?B?VlZUOHhsWFpNenpRT1Fkb0hsc0U1VFRlRHJJTmhDVUJoMlRKZ084WE8rQkZ2?=
+ =?utf-8?B?ZFNpd2M1TVQ4QnJ4S0Z1OFJWanlYaUZ6Rm1mVlkzL09iUGJRRU5NOUQ0YkZN?=
+ =?utf-8?B?UmhWRTZjQWgxS2k5UmdKd29kekM5Zjlnb0lKRm51ZGVqK1BBMzJFQXFqdXpu?=
+ =?utf-8?B?c0M3SG56LzcxSTRLUTNxblhaWVpLYVRnWUN6c0M0ZU9Zb0dhVHRMWmQ3c2c5?=
+ =?utf-8?B?TzlHV3dIWTBDdUJLYWFVb0hQRlU3K1Z0WGt2ano0U0w2ZFh5cndyQ3FZbFNw?=
+ =?utf-8?B?WWdxK3Z1K043dWxYMTIrY1YzQStRSllycVRCSGJOVUsvTTFtSlhnSGRQWks4?=
+ =?utf-8?B?TzVMTVpaR2Q2UDN1WHlqVFZhbEdReFlzbW81U0VtUDZNMEViSTB6YklrVjJl?=
+ =?utf-8?B?SVFVemlOcCs1S0djT0xReDlsNjdON1pYNW9oaWdkREVrU0poSkZraFBuMVJL?=
+ =?utf-8?B?a2w1M2IwdnQ4YnJ6Y0xiajhaTWZ0WXpEcFQ3dGFIR1BPUjEySCtibWpXRXZz?=
+ =?utf-8?B?VytSblpYdytLOVpvaWxObHpFN3lpeWgvWEY5bFBjSG5FRmpUb2x3dlZZUVRM?=
+ =?utf-8?B?YVh6WGpVbmtCdDYwWGpsMnpGNWJDVnVvQUxiTHVremtxQ2Yva0cwWWp1bkZQ?=
+ =?utf-8?B?Tzd5eWxObVlCOXN2N2pMVU1Wb3k4dHlzTWs3ODhKTkZ2WGk4cUkzSU1yMDJy?=
+ =?utf-8?B?UE1YQnJXK3hvT2MzdzE3NHNFTTQydXVmVWR2VFNFMzF6WG9kd3hOcDhnbDlt?=
+ =?utf-8?B?R29tdGM5emZhRG5naWpHWTBCV1hVWUI5VVZ4cjdxL1dWcGlYbXB1bWVhaTVU?=
+ =?utf-8?B?RDBIK0QwcndZQk55M2t1QjB6K0Q4TzJQTHBnQUxLK0ZRQnpnSGhHRGs3QTRP?=
+ =?utf-8?B?TVNPeGZmTTUzNmVEUHhWWjQvNGxTUWhLb2tGaFZGRTBBWjVMUCs0REdyckky?=
+ =?utf-8?B?SkE3TFgrNDRGSkQ4ZFB1UVpwZXJuMGxCb2ZXaG1PKzlvTEFkdk4vS1NMVHlm?=
+ =?utf-8?B?b0VvbTdkZTVMbXlKZkp0Q0M1WXlJVG1KZjdaZ1dPTDRxdk55b0s5eGt1U1hO?=
+ =?utf-8?B?TkNlMElSbUxVMWkzNDk4VHRpRjBtcTZUVVBtRUFIZW1iRURLY3B2Q2FIaTF4?=
+ =?utf-8?B?bmJyNm9iY2EwelJKK2dUaHVESEFZZi9sd05PVTA1RTE2aWF0anpQM0haSE9i?=
+ =?utf-8?B?b2UvQUh5N29PNTYrYkFNWUtUWC9kVE5XQkYwTm9GZ2poN0tlR1J4dmJFbExQ?=
+ =?utf-8?B?YVBuYXAyRmM1cXFtd2ZvZ2ViNTVvaTl6WTAzNFQ0WU9IYmpjODBJL2NUYUJN?=
+ =?utf-8?B?OFNoejAvdG02QThvVXk2YjRrMWwzSHpGSmQ0SE85M1dJakVrRi90ckVucHBn?=
+ =?utf-8?B?ZzdFQ1lKbjNNTmlnWGdQZElKMmE4RVJVaUVqQ3dNTXZxaFZEOXpVU3pUaXVB?=
+ =?utf-8?B?aDR3ZjJDUzhJdEhYcmUzZVoxRjlxVEFId0hMTGg0Y3dYUEFTT2NoQktJS1Zx?=
+ =?utf-8?B?RDV6YnIxWG9EZWhVYUJpNUZuc21SMUd5MUx5ZStaRWhoTmh5d1dNZjJwZVVh?=
+ =?utf-8?B?azU4b3J5U1BDQmlCNDJPa09YWjhZYWJ3cTNSeXdQWElkYnBMZFBDWFFrNjR4?=
+ =?utf-8?B?bGQrL3ZZODR1dHlqS1RZREg2cWpuSU1rdHlqMU8zREtxVXkzMkhYNG0raXBF?=
+ =?utf-8?B?RVJCR09EUmM5N3VPRmRoVGZpS2luYXVIcnRtdWRIRlpnU2VTaENOZnRKRzJF?=
+ =?utf-8?B?bnB3L0pTT1pmSU9wdVZRVCtyRmFDY29ZVG5sTEV3WWtXdm4xb1ZSZms3NmZU?=
+ =?utf-8?B?K2VKNHpadHpVbkIwV3VZd2pscTRaeG9Uclh3SlFJOVgyaFp5V1VpNGxKMHhG?=
+ =?utf-8?B?cUZSUDBjTWpGT0RGQ2Zmc3dWaHJKN1VkSUZRVm9aa0p1OHVhSisrTU1JK3Fw?=
+ =?utf-8?B?ZTdhbnJ1Z1RKdjg5YWpLWnNIWjhSU05qNmY5ZjBnS2VGdkZONW1hbjVIVnkv?=
+ =?utf-8?B?ZCs4TnUxeDZzWlZUUnRqMUxleFRoWTFhMHV0a0NmOTZRTGxGMVZNTDNrYzlZ?=
+ =?utf-8?B?d3N5b1ppa3lFQy9WaGwrYnFrbEw3SU1VenZYWkhmcUVHN1BCRXdjVnlKRnFt?=
+ =?utf-8?B?NHJkU3JCK2VlVnU1ODE3VGRzdFZFWG51NjZiYWt0d21rNWQyRUo1T2NPdzFJ?=
+ =?utf-8?B?M1dVV09LTXlhVExEc0xQYUJtVkZFZ3ZqK29RZUVrN0RCWmxpWkNTODYxa3RB?=
+ =?utf-8?B?M0pCNGR3MTF4Uk9KdVRDbGpPWUZsYjdNZGYyRWZXdWJQRkJHeUR1QT09?=
 X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3780342f-e3e0-42da-6e22-08df56ddd292
+X-MS-Exchange-CrossTenant-Network-Message-Id: bc556b6c-6f1c-466e-360c-08df56de5ab3
 X-MS-Exchange-CrossTenant-AuthSource: AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:51:23.1462
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:55:11.4954
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ioqtFNNspXVBR2HQm+sRNS7/TVvpv3UilUTCdE9ZigRGOMA/mK4s3deFlPpbev1klnUqocn2yFNq7kEV5cx7JA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CPHPR10MB389054
+X-MS-Exchange-CrossTenant-UserPrincipalName: KqdSOG7OS+pMKrMryIz668rO6A7kyjoDtUbj8rJqeI6WRB3jePrcho+YWQDTi3J/M/2FBNRfqrw0qADdRSoGuw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VE1PR10MB866729
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Thu, 10 Dec 2026 16:51:36 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25339
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Thu, 10 Dec 2026 16:55:26 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25340
 
 On 26.11.26 11:29, Quirin Gylstorff wrote:
-> The runtime watchdog timeout of systemd in the rootfs was fixed in
-> 99-watchdog.conf. SYSTEMD_WATCHDOG_TIMEOUT sets it now. It follows
-> WDOG_TIMEOUT, the timeout of the bootloader, but falls back to 60 seconds
-> when WDOG_TIMEOUT is 0: that value means that EFI Boot Guard does not
-> enable the watchdog, as U-Boot or the kernel already started it, and
-> systemd still has to service it. Set SYSTEMD_WATCHDOG_TIMEOUT to 0 to
-> disable the runtime watchdog, as kas/opt/disable-watchdog.yml does.
+> When the dracut initramfs fails, for example because the verity root
+> cannot be found or fails verification, it drops into an emergency
+> shell by default. On a field device this gives an unauthenticated root
+> shell before the verified rootfs is mounted, which circumvents secure
+> boot and dm-verity.
 > 
-> WDOG_TIMEOUT now has a default in the distro configuration. As
-> INITRAMFS_WATCHDOG_DEVICE depends on it, machines that did not set it
-> before (for example hihope-rzg2m or x86-uefi built without the kas menu)
-> now also get /dev/watchdog serviced by the initramfs-tools crypt and
-> factory-reset hooks.
+> Add rd.shell=0 rd.emergency=reboot to the dracut kernel command line
+> so that a failing initramfs reboots instead. With efibootguard, the
+> reboot lets the boot counter expire so that the other partition set is
+> tried.
+> 
+> The options are taken from INITRD_EMERGENCY_CMDLINE, so a development
+> image can override them, for example with rd.shell=1. The default is
+> defined once, in read-only-rootfs.bbclass. An empty
+> INITRD_EMERGENCY_CMDLINE emits no arguments: wic does not receive empty
+> variables, so the plugin takes an unset variable as empty and has no
+> default of its own.
 > 
 > Signed-off-by: Quirin Gylstorff <quirin.gylstorff@siemens.com>
 > ---
->  Kconfig                                             |  5 ++++-
->  conf/distro/cip-core-common.inc                     | 13 ++++++++++++-
->  conf/machine/qemu-amd64.conf                        |  3 ++-
->  kas/opt/disable-watchdog.yml                        |  1 +
->  recipes-core/customizations/common.inc              |  6 +++---
->  recipes-core/customizations/files/99-watchdog.conf  |  6 ------
->  .../customizations/files/99-watchdog.conf.tmpl      |  8 ++++++++
->  recipes-core/images/swupdate-efibootguard.inc       |  1 -
->  8 files changed, 30 insertions(+), 13 deletions(-)
->  delete mode 100644 recipes-core/customizations/files/99-watchdog.conf
->  create mode 100644 recipes-core/customizations/files/99-watchdog.conf.tmpl
+>  classes-recipe/read-only-rootfs.bbclass             | 5 ++++-
+>  scripts/lib/wic/plugins/source/efibootguard-boot.py | 6 ++++--
+>  2 files changed, 8 insertions(+), 3 deletions(-)
 > 
-> diff --git a/Kconfig b/Kconfig
-> index 929373d9..df71aa36 100644
-> --- a/Kconfig
-> +++ b/Kconfig
-> @@ -413,7 +413,10 @@ config WDOG_TIMEOUT
->  	  needs to be large enough so that systemd can take over the watchdog,
->  	  continuing to drive it via Linux.
+> diff --git a/classes-recipe/read-only-rootfs.bbclass b/classes-recipe/read-only-rootfs.bbclass
+> index bea339b5..0c30f131 100644
+> --- a/classes-recipe/read-only-rootfs.bbclass
+> +++ b/classes-recipe/read-only-rootfs.bbclass
+> @@ -14,7 +14,10 @@ IMAGE_INITRD = "${INITRAMFS_RECIPE}"
 >  
-> -	  Set to 0 for disabling the watchdog in case hardware lacks support.
-> +	  Set to 0 if EFI Boot Guard should not enable the watchdog, for
-> +	  example because the hardware lacks support or firmware or the kernel
-> +	  already drive it. The systemd runtime watchdog is configured
-> +	  separately via SYSTEMD_WATCHDOG_TIMEOUT.
+>  do_image_wic[depends] += "${INITRAMFS_RECIPE}:do_build"
 >  
->  endif
->  
-> diff --git a/conf/distro/cip-core-common.inc b/conf/distro/cip-core-common.inc
-> index da48b47f..d2fcb7da 100644
-> --- a/conf/distro/cip-core-common.inc
-> +++ b/conf/distro/cip-core-common.inc
-> @@ -46,9 +46,20 @@ ROOTFS_IMAGE_TYPE ?= "${RO_ROOTFS_TYPE}"
->  ROOTFS_IMAGE_TYPE:rootfs-container-verity ?= "verity"
->  OVERRIDES .= "${@':rootfs-container-' + d.getVar('ROOTFS_CONTAINER_TYPE') if d.getVar('ROOTFS_CONTAINER_TYPE') else ''}"
->  
-> +# Watchdog timeout in seconds that EFI Boot Guard sets. 0 means EFI Boot Guard
-> +# does not touch the watchdog, e.g. because U-Boot or the kernel already
-> +# started it.
-> +WDOG_TIMEOUT ?= "60"
-> +# Timeout of the systemd runtime watchdog. It is independent of WDOG_TIMEOUT:
-> +# a watchdog that is already running must still be serviced. Set it to 0 to
-> +# disable the watchdog completely.
-> +SYSTEMD_WATCHDOG_TIMEOUT ?= "${@'60' if d.getVar('WDOG_TIMEOUT') == '0' else d.getVar('WDOG_TIMEOUT')}"
->  # Watchdog to service by initramfs hooks during lengthy operations like
->  # partition encryption or factory reset. In our integration, enabling
->  # fTPM/StMM implies a U-Boot-based firmware which may enable a watchdog early.
-> -INITRAMFS_WATCHDOG_DEVICE ?= "${@'/dev/watchdog' \
-> +# SYSTEMD_WATCHDOG_TIMEOUT = 0 disables the watchdog completely, including
-> +# in the initramfs, so no device is serviced then.
-> +INITRAMFS_WATCHDOG_DEVICE ?= "${@'' \
-> +    if d.getVar('SYSTEMD_WATCHDOG_TIMEOUT') == '0' else '/dev/watchdog' \
->      if int(d.getVar('WDOG_TIMEOUT') or 0) > 0 \
->          or 'ftpm-stmm' in d.getVar('OVERRIDES').split(':') else ''}"
-> diff --git a/conf/machine/qemu-amd64.conf b/conf/machine/qemu-amd64.conf
-> index 748aaa33..6cec9b97 100644
-> --- a/conf/machine/qemu-amd64.conf
-> +++ b/conf/machine/qemu-amd64.conf
-> @@ -13,5 +13,6 @@ USE_CIP_KERNEL_CONFIG = "1"
->  
->  PREFERRED_PROVIDER_factory-reset-helper:swupdate = "factory-reset-helper-efi"
->  
-> -# when running without kvm (as in CI so far), 60 seconds might be to short
-> +# when running without kvm (as in CI so far), 60 seconds might be to short,
-> +# for the bootloader and for the watchdog serviced by systemd and the initrd
->  WDOG_TIMEOUT = "120"
-> diff --git a/kas/opt/disable-watchdog.yml b/kas/opt/disable-watchdog.yml
-> index 64695b83..56cc1a76 100644
-> --- a/kas/opt/disable-watchdog.yml
-> +++ b/kas/opt/disable-watchdog.yml
-> @@ -13,3 +13,4 @@ header:
->  local_conf_header:
->    no-watchdog: |
->      WDOG_TIMEOUT = "0"
-> +    SYSTEMD_WATCHDOG_TIMEOUT = "0"
-> diff --git a/recipes-core/customizations/common.inc b/recipes-core/customizations/common.inc
-> index 0fd3d4f8..016e558b 100644
-> --- a/recipes-core/customizations/common.inc
-> +++ b/recipes-core/customizations/common.inc
-> @@ -19,14 +19,14 @@ SRC_URI = " \
->      file://postinst.tmpl \
->      file://ethernet \
->      file://99-silent-printk.conf \
-> -    file://99-watchdog.conf"
-> +    file://99-watchdog.conf.tmpl"
->  
->  CUSTOM_HOSTNAME ??= "demo"
->  WIRELESS_FIRMWARE_PACKAGE ?= ""
->  INSTALL_WIRELESS_TOOLS ??= "0"
->  
-> -TEMPLATE_FILES += "postinst.tmpl"
-> -TEMPLATE_VARS += "CUSTOM_HOSTNAME"
-> +TEMPLATE_FILES += "postinst.tmpl 99-watchdog.conf.tmpl"
-> +TEMPLATE_VARS += "CUSTOM_HOSTNAME SYSTEMD_WATCHDOG_TIMEOUT"
->  
->  DEPENDS += "sshd-regen-keys change-root-homedir"
->  
-> diff --git a/recipes-core/customizations/files/99-watchdog.conf b/recipes-core/customizations/files/99-watchdog.conf
-> deleted file mode 100644
-> index 1f38c559..00000000
-> --- a/recipes-core/customizations/files/99-watchdog.conf
-> +++ /dev/null
-> @@ -1,6 +0,0 @@
-> -#
-> -# SPDX-License-Identifier: MIT
-> -#
-> -[Manager]
-> -RuntimeWatchdogSec=60s
-> -ShutdownWatchdogSec=60s
-> diff --git a/recipes-core/customizations/files/99-watchdog.conf.tmpl b/recipes-core/customizations/files/99-watchdog.conf.tmpl
-> new file mode 100644
-> index 00000000..c75cae0c
-> --- /dev/null
-> +++ b/recipes-core/customizations/files/99-watchdog.conf.tmpl
-> @@ -0,0 +1,8 @@
-> +#
-> +# Copyright (c) Siemens AG, 2026
-> +#
-> +# SPDX-License-Identifier: MIT
-> +#
-> +[Manager]
-> +RuntimeWatchdogSec=${SYSTEMD_WATCHDOG_TIMEOUT}s
-> +ShutdownWatchdogSec=${SYSTEMD_WATCHDOG_TIMEOUT}s
-> diff --git a/recipes-core/images/swupdate-efibootguard.inc b/recipes-core/images/swupdate-efibootguard.inc
-> index a9be514d..3a0c17c5 100644
-> --- a/recipes-core/images/swupdate-efibootguard.inc
-> +++ b/recipes-core/images/swupdate-efibootguard.inc
-> @@ -13,7 +13,6 @@ IMAGE_INSTALL:append = " efibootguard-tools libebgenv0"
->  IMAGER_INSTALL:wic:append = " efibootguard:${DISTRO_ARCH} efibootguard-tools:${DISTRO_ARCH}"
->  IMAGER_BUILD_DEPS:wic:append = " efibootguard"
->  IMAGER_BOM:wic:append = " efibootguard:${DISTRO_ARCH}"
-> -WDOG_TIMEOUT ?= "60"
->  WICVARS += "WDOG_TIMEOUT IMAGE_FULLNAME KERNEL_IMAGE INITRD_DEPLOY_FILE DTB_FILES EFI_ARCH EFI_LIB_ARCH UKI_FILENAME"
->  IMAGE_TYPEDEP:swu:append = " wic"
->  
+> -WICVARS += "RO_ROOTFS_TYPE ROOTFS_CONTAINER_TYPE IMAGE_FULLNAME INITRD_CMDLINE_STYLE DRACUT_VERITY_DEVICE_LINK"
+> +# Kernel command line arguments that keep the dracut initrd from stopping in an
+> +# emergency shell. Set it to an empty string to emit none of them.
+> +INITRD_EMERGENCY_CMDLINE ?= "rd.shell=0 rd.emergency=reboot"
 
-Someone promised to write up an overview of the possible watchdog
-scenarios and configuration needs. I guess we need that first before
-touching the existing (incomplete) API.
+This depends on :secureboot. We very likely want to keep the debuggable
+default for other configs.
 
 Jan
+
+> +WICVARS += "RO_ROOTFS_TYPE ROOTFS_CONTAINER_TYPE IMAGE_FULLNAME INITRD_CMDLINE_STYLE INITRD_EMERGENCY_CMDLINE DRACUT_VERITY_DEVICE_LINK"
+>  
+>  python () {
+>      if d.getVar('RO_ROOTFS_TYPE') == 'verity':
+> diff --git a/scripts/lib/wic/plugins/source/efibootguard-boot.py b/scripts/lib/wic/plugins/source/efibootguard-boot.py
+> index 1259c89d..e87b8610 100644
+> --- a/scripts/lib/wic/plugins/source/efibootguard-boot.py
+> +++ b/scripts/lib/wic/plugins/source/efibootguard-boot.py
+> @@ -259,14 +259,16 @@ class EfibootguardBootPlugin(SourcePlugin):
+>              raise WicError("efibootguard-boot: no root-hash in %s.verity.env"
+>                             % cls._required_var("IMAGE_FULLNAME"))
+>          rootfstype = cls._required_var("RO_ROOTFS_TYPE")
+> +        # An empty variable is not exported to wic, it is unset here: no arguments
+> +        emergency = get_bitbake_var("INITRD_EMERGENCY_CMDLINE") or ""
+>          verity_link = cls._required_var("DRACUT_VERITY_DEVICE_LINK")
+>          return (" roothash=%s"
+>                  " systemd.verity_root_options=panic-on-corruption,%s"
+>                  " systemd.verity_root_data=/dev/%s"
+>                  " systemd.verity_root_hash=/dev/%s"
+> -                " root=/dev/mapper/root rootfstype=%s ro"
+> +                " root=/dev/mapper/root rootfstype=%s ro%s"
+>                  % (root_hash, ",".join(rest), verity_link, verity_link,
+> -                   rootfstype))
+> +                   rootfstype, " " + emergency if emergency else ""))
+>  
+>      @classmethod
+>      def _get_abrootfs_opts(cls):
 
 -- 
 Siemens AG, Foundational Technologies
