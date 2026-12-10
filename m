@@ -1,44 +1,42 @@
-Received: from MRWPR03CU001.outbound.protection.outlook.com (MRWPR03CU001.outbound.protection.outlook.com [40.107.130.6])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.25126.1796920929429406002
+Received: from AM0PR83CU005.outbound.protection.outlook.com (AM0PR83CU005.outbound.protection.outlook.com [52.101.69.36])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.25268.1796921100407526518
  for <cip-dev@lists.cip-project.org>;
- Thu, 10 Dec 2026 08:42:09 -0800
+ Thu, 10 Dec 2026 08:45:01 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@siemens.com header.s=selector2 header.b=q90ilxDD;
- spf=pass (domain: siemens.com, ip: 40.107.130.6, mailfrom: jan.kiszka@siemens.com)
+ dkim=pass header.i=@siemens.com header.s=selector2 header.b=iMP+wqEt;
+ spf=pass (domain: siemens.com, ip: 52.101.69.36, mailfrom: jan.kiszka@siemens.com)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lL9L8hvQPwcDlDZ8QCjhqjcjbB0kdxArG87dFgFgO+yy5AykAMN7IclUirYMFxJRE3P8BhmWZJ/swbcW6wDsgNnzO1CXwNhElNcEnj5sD2eTw7E776lwtjCtpUZeGPWwmmUpGaH67+9oiGfxVxTOKc1ZCYiSGGygtYiTz9ciRrKyfE2CS9BZeKY63xgWLX9Urj0h98rClvIs080DBvdvFMFLnqjvLzi/0dvscdDFP6v8QlQVGwolf36ZR4C0+R276zLodR7wuHN7Qd+/EPcoS/YEYquhOxG/ASXIi8CosmP315Kiqs10c0jtTd3sxwvIKUuxmsgflY54OO0oBbVVRw==
+ b=gbcDrAdHIEI/OEFmAZSM8gQAVgUySO75Xbjd1U/uuoVQzqqDXwG8tsqK3iNnVyIOsvKRjOI90S6H8oV76A810fmnj6OyfgD27JLHGd76WUQ42qYQ2APTMOdJJNU7P6LBce+yRS4y62aGq6y0/oNt0Ap3FxFKESzCvwItyC8QO9iYVNN+ojy6TRJqLotybfFVYG+24fxa3aYrjG/js7x+DPO87dc/KJW+QP8EzCBKy9csyhmH+zIaZ0mitz3yo01SV1Vi/2xO+XbpuzRFHQLQxgybpmtm+m4TmHe+qrac4G4cFSf+rcdamz66RkRbIA05rZxib/O3aRO0LiGQtE8MEg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Kds608rNinnseHx97tIV2yOE0KR66lAST8k1MPkF+S0=;
- b=DI+PGR1Ygj6LHWcmOm5kx4MoXlj+LqVXeyd+aA0QK7jfDhQeJCHd31fGDUp8ywu0Q7MX14N2oyrzfoh3Uj1hvizFv2NG7XcD6DsHEIId9ZZ3fzzY24rIS+IjCW1ROLOsHoIAV4WdPco6X40+aGHdvcz4IW5gh1W9zA4sieOL2o2OsYimm3LVhKs5LTksinhi632+DRb03KaKGWDEhE5C1dWvkENLYygGlp0w69v15YdSXgUPn3PjqoqbTt7QTLzMpke2PdvHq+oYHTkiqmP0SMHb55P2zky9SLVuBPPTzfGSIS6xQ8XzyM72UkSx7AOVNaD6X9v9x7gYz5WiedNXCA==
+ bh=tivGntiRx3Pxj+QbTdnnse843TtRe/fv8z9U9HH8vGo=;
+ b=DwSNMJGUKcfjjRMuF1yUYtiIrvAJvW95LPmgIWsLr0VnmnIH4l+3tu4G0QAy+9VFrdTeCMdz4PKPZEo/0yHI09NvgEINj9HMY9tU2s7L9G3x527kPIrUYNECRaNZGMrtRLrb6BSTIDF2AtsR4Dd9gl8k+kVpKAFMQ2U6w4SmAENilSzp3SRiItkOAga8YxIP0qACoOYJnrZgCJNSoP3VbPoNLtINyltA+/KP+Dd/R928nd6XOkPMFaUZ1dYSzyE1TfSw8XrAXEK9HJdnxlBA6pXbr96XuMQn7pwKv5aG4yRjzVkznEvn/Lem/qagmJA4M/WlE4IYm53EmJRk4simdw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
  dkim=pass header.d=siemens.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Kds608rNinnseHx97tIV2yOE0KR66lAST8k1MPkF+S0=;
- b=q90ilxDDOxU0FO3Vf4EqtjIcSbMUTdWIpjGOIPJsO6Ts3tYIWKSrR2R2hQx3XqiCkj18MBmQhZmy2/GYqVzxHbhxuykfPjO+kCQzxlizTBisv9H/TAUHsa3GlELd9u+DP0w+GjvVXZe9MSt3HwOuRha/P14LCv3SzLy5p7BJvs5lXSMLLvesGIoVKhTJvj1bDTSn9b/OVY6Onllv+dcO7ifCF5jQk7uWLfgAkDvXRZEjqB04aAP3pwye/PthfjfillncldFWG+UEuz2HRzlxeJVKY5CPTptDgkTtRrWWvsNluW+Q/wMoLfYeM+m0Wq4WJ0I3XYDnvlU0UJTwx74LRg==
+ bh=tivGntiRx3Pxj+QbTdnnse843TtRe/fv8z9U9HH8vGo=;
+ b=iMP+wqEto5Ai6IGlEv+UPK0G34VddUphrSm/oL+bKh8ag2nYNOAj5M3g5ZCW8nccVTACM9t5VMvCJ8NNS0yQNKLVZmlsn/cc8XNqgqoR/U+JTlXledQPvsmqCc0UH3qEh8ixS+X7Eh/x6ibpTjBj6RNXt3vAYYhFBJ39PfHsSOTgSP5IOyy7Y+RaFxvkIgPE4raGhFmKZaE4mYRPwclY+pPbApskBPro0lAJr21eu9p4vufbMBXklM/3CjStCP7qJ/5g3vhmdl0CpcbZe1uPo6I5nPvPPM+RuzJPKXZQ8lcK/i6ShYbaznUZ5xEqcz/W7RiANUpoLars2+5VNxBfwQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=siemens.com;
 Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:785::10) by DU0PR10MB5431.EURPRD10.PROD.OUTLOOK.COM with HTTP
- via P2P; Thu, 10 Dec 2026 16:42:05 +0000
+ (2603:10a6:20b:785::10) by AM0PR10MB3249.EURPRD10.PROD.OUTLOOK.COM with HTTP
+ via P2P; Thu, 10 Dec 2026 16:44:57 +0000
 Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::fbce:789a:27cf:d1e]) by AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::fbce:789a:27cf:d1e%5]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 16:42:05 +0000
-Message-ID: <60616883-9287-49e2-96aa-9727f8b4f3fb@siemens.com>
-Date: Thu, 10 Dec 2026 17:42:04 +0100
+ 16:44:57 +0000
+Message-ID: <6a075837-b104-4504-8480-e831ca9e0ae7@siemens.com>
+Date: Thu, 10 Dec 2026 17:44:56 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [isar-cip-core][PATCH v4 04/21] efibootguard-boot: derive root
- mode from ROOTFS_CONTAINER_TYPE
+Subject: Re: [isar-cip-core][PATCH v4 00/21] Add a dracut based initramfs
 To: Quirin Gylstorff <quirin.gylstorff@siemens.com>,
  cip-dev@lists.cip-project.org
 Cc: felix.moessbauer@siemens.com
 References: <20261126103007.2922985-1-quirin.gylstorff@siemens.com>
- <20261126103007.2922985-5-quirin.gylstorff@siemens.com>
 From: Jan Kiszka <jan.kiszka@siemens.com>
 Content-Language: en-US
 Autocrypt: addr=jan.kiszka@siemens.com; keydata=
@@ -84,155 +82,254 @@ Autocrypt: addr=jan.kiszka@siemens.com; keydata=
  qH4kDzsqKX8zzTzfAWFxrkXA/kFpR3JsMzNmvextkN2kOLCCHkym0zz5Y3vxaYtbXG2wTrqJ
  8WpkWIE8STUhQa9AkezgucXN7r6uSrzW8IQXxBInZwFIyBgM0f/fzyNqzThFT15QMrYUqhhW
  ZffO4PeNJOUYfXdH13A6rbU0y6xE7Okuoa01EqNi9yqyLA8gPgg/DhOpGtK8KokCsdYsTbk=
-In-Reply-To: <20261126103007.2922985-5-quirin.gylstorff@siemens.com>
+In-Reply-To: <20261126103007.2922985-1-quirin.gylstorff@siemens.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR3P281CA0072.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:4b::23) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+X-ClientProxiedBy: FR3P281CA0055.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:4b::18) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  (2603:10a6:20b:785::10)
 Return-Path: jan.kiszka@siemens.com
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|DU0PR10MB5431:EE_
+X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|AM0PR10MB3249:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 9e8459d1-b9cd-4820-9744-3cbed7863f0c
-request-id: 681d9b14-046d-4887-159b-08df56dc85f5
-X-MS-Office365-Filtering-Correlation-Id: 681d9b14-046d-4887-159b-08df56dc85f5
+client-request-id: 6f3cba51-a961-4ccc-a620-f9b9f2def70f
+request-id: 177cfe50-e929-42cd-c319-08df56dcec87
+X-MS-Office365-Filtering-Correlation-Id: 177cfe50-e929-42cd-c319-08df56dcec87
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|22082099003|18002099003|55112099003|261102123227099003|10067099003|261026121527099003|56012099006|261022115727099003|261102130727099003|261026140227099003|261028144727099003|261021121427099003|261021123027099003|261021135927099003|261022105027099003|261022075727099003|261009223027099003|6133799003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: Zlg+C2DH1wwieg7qWzUJeSj5C2YoqtsqZyiK0rRR8+dhXxTcw7sBiPi/J3JcYWUXCA5fI7XwldTeygWfNM4WMAvlIc5dqDdQIZBsC+UCyRTCthR7rdGr+JlDcPEgQm75Ylj++H8fmtcCmANFjYvbi8NYfIyN5hdW1gnXDnP5EXdmitVNW7L45VlGbuj1is7MBphOOn1Ft6qsd6Gvw1OXbu0T6Nd/BtgIzEFM8dFHqCwAV/8sLYWhgurEjS2Ypapck3OnXiVSEX/8BvOa4tpu6PW0jUXZ81p5n/a5pBdjq092jbmKfUN3yJ+Rsk6GhVtWplBv3WVXz92C87aKPnwFsnLsOOGJ0R8GgcPMRCa/I1+y22Gimuehy1lEwVNfZWkjYQObk64c1Z7LQNlZXmnHFtb0BncyxfxSdTT1cG1+NPPCm2bJgXjmmx8W1Z0IpzjFJf2OSIezkwBiuneY851mcSBbgYJ9Tfy4k/JNuZN3urodVURJGgKcmS6Bs415y3TZTB94j48/duMQ3S+OTSaA7YuCgu4bpSSjGL9jzbK0pM0KNcOyIr9BSKNU83oDdsRBEM/8B4mLYI8bVrAFCt9nGd8pgOIjzZ8Gfll7dQoZbRB0Rt8Jk3Y7FT8vxu4x3GgrowWEDiz1NoEGuHmw7NsbR7dn7JyX9qGsmmD8mt844Ws=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(55112099003)(261102123227099003)(10067099003)(261026121527099003)(56012099006)(261022115727099003)(261102130727099003)(261026140227099003)(261028144727099003)(261021121427099003)(261021123027099003)(261021135927099003)(261022105027099003)(261022075727099003)(261009223027099003)(6133799003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|1800799024|23010399003|18002099003|22082099003|55112099003|10067099003|56012099006|261026140227099003|261026121527099003|261022115727099003|261021121427099003|261102123227099003|261022105027099003|261028144727099003|261021123027099003|261021135927099003|261022075727099003|261009223027099003|261009221227099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: fpeEv0bkr3eY3gG1qbHGJgGNwMTkf+/X9OwKZcoF+ritFj2M3KUxYGVgJo8cobpa+hCy2y1wAD068Iv2+xO4h65soUkIEhrKJwbyIHLQldC2n9mRfFxojkWpvQtbEhWmxFb7y+gG8HaWqq4+KSpDVsSs1ZZgK48vlU7FHfjhWCf0eRXZlupPxi7YnOGeNTd13l56t53yyZvffrZdVUM4SvqyD1/TrXpGE7tLOOa07JgDBBCUu3xKq24tzBu1Tc/3fmDCcjCoBjNoE1qnczb02tO/8ryB+MCsl0RMGPR9JHkIfdLCorvX3fcQVZVQAZS051lePN9lWF7/sDJGKExQmJZX6IGrb43cZPtZmsYJ3bE9ByC+dkjCGc9HY/1TmI+DK73zv6p67dfhaHpL/4lsK+ybnyKkcABrhle4DAc3LeyNt2na8xM4kUsChl2xlj9CLVpEs60gYpzmjYUU7T/znfkRi5GQA5HID5H4J8QDXp1ZB3UuG06W9VBwaFS+VeM4Jzm0s2cOJcEG44tF3z+wIpNy7LjUC835vL3P2fediIpjFssdWfhMS25H6lXf8nki8fGpxlU6NbJK3xyGNzte4JRUyyQy52h9JGY9xMdDbXA/yS4/xE+n3SbEhx/SxeS8
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(18002099003)(22082099003)(55112099003)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261022115727099003)(261021121427099003)(261102123227099003)(261022105027099003)(261028144727099003)(261021123027099003)(261021135927099003)(261022075727099003)(261009223027099003)(261009221227099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dlZYUGRGbWxQYzJUekJiN0YxSXBsWjdqaWN3TWNZZVVDNlg3SzVwR0pkeWFI?=
- =?utf-8?B?U2ZxRzhuNm5YSkVJaURJOU1mRE53cm1waDhIZmo0d2NjaitoMGdHUnZyZjB1?=
- =?utf-8?B?eVJMZWRCOVhRZjBHQ1JzZ3F2WFBTVGczZnJRc3NWdkFVMXAxSEg0WHJ1d0Z5?=
- =?utf-8?B?UnpoeExLa0dQVE5HdDRHZU9RbTFwekJFd3lXblBHTnBXd3VjTW5ySnJKWks0?=
- =?utf-8?B?R2lERncxZHQxSWV5Z1JrdjNZc0REWkVnTzlNZkNjS241aEFtYXEzU2dtSmtD?=
- =?utf-8?B?QTN3cTVENVV5NytnTEhOQVQ5Sk9McFNqR1E4LzB5bUFkZ2drNWZwMGQ3YjVG?=
- =?utf-8?B?RzF2YysyYTVlV0VxTndzb3BRMy9oTExQVVJwZXlDNHFNKzhxT0xpbHMvalFv?=
- =?utf-8?B?TkR1LzEzM1A5cEJCMXFMOWdjdk9ROHozR3dQcEtsMlR4eDlZSGpKRWhZb2dB?=
- =?utf-8?B?OWN5Tk82bVNJZkk3Qk1Cb3B0ZnM2a1dlV3hjR0NBMzhJVlZ2czBSRmxiSEU5?=
- =?utf-8?B?SDlpM1NkWENvd3lSK1RjZ0lCUEpDSS9WckFXS3dNbDUydGdZcXBJVS8wemZD?=
- =?utf-8?B?SEIzUlFwUTl5dmk4TmI5My9melhjMFpkNEFycUZaNHhEOUJId25XQU4wWTZp?=
- =?utf-8?B?YkdROEpsY2ZjWUNHZEJ0R0xqQ3pvUnc4ZTZZeE5IUTFhT3JBaG5MZ1pLWHNK?=
- =?utf-8?B?WmsyR0ZzOVJOSDQ5dDIrTjlsSVdISEcrZGxRUjEzdHAyUFlpN2VneWNPazF1?=
- =?utf-8?B?QnpUZFZYZE0zRmZ6S015czlMTTdlR2d6bW14WENUMTNOdkdpOGlWNFdQR0lN?=
- =?utf-8?B?N2s1NFJlZHE3b1NSUlhwQ1oyZjhxLzJBUGh5QUFYQm0vcGJlRFRjYUdxL3h2?=
- =?utf-8?B?T3RJdHFCd25PUDBvQndqbm1RN3Fwb1g2eFRTTjhjNFVXQ0RzY1lMM3J1WnJy?=
- =?utf-8?B?cXlOVXhTLzE4VVppU0lTaVBnclV3eHREQWhsaDlvcXVwbDFrazFPSWwwdTVD?=
- =?utf-8?B?MEZsNEV2ZUs3UmtxVWhZTVNzUU9BNFNBVGVPcDJRcWI2RkNJaW1CcWJDb1lF?=
- =?utf-8?B?b2RlSlYxV0Y4TVBQMEowcy9Sd2w2c3I3eXlQQzgrK2ZQQWlwQWxKT1ppcUxa?=
- =?utf-8?B?WmtPeTByY2VwdTdCOHNxL0phWWN6UHFIdWRqeGtoelZiSGNwZjF4NjkxQWEz?=
- =?utf-8?B?eXFrWWZSN2VTbXVRS2l5MHAxYnRTZ2NoZ1p3VzNKdFBKQW1HdUlPa3gyRFEw?=
- =?utf-8?B?VzJONjhTVWVDKzBqM05BbXk5dkVQQjZKeGlSSTcxR2hTZ3ZIWXFyaEFoY0Y1?=
- =?utf-8?B?Snp1WkFtWWc1ajFrL21ibTl2dGxhdkF1YzRyZlRxb1FyaVB1dGRIaEcwZE1k?=
- =?utf-8?B?bWNFemRDdkdWbC9PeWdYeHpuUHZNVHMxVFlBN1NzTXBnbDVaUGpTZVFXWWd6?=
- =?utf-8?B?Rmd6dUJmN1huUXYxNGE5RnU1WDJtdFZKMTBCcWROOCtpalU1MEJiSjdYNHRh?=
- =?utf-8?B?cVN3bTZXNTJKRjd3YVlTaHFBU2MzYVJJTi9YN1gvTWlYbHlKeVdMY1V1VEh1?=
- =?utf-8?B?eU43OHB5aHp1ZXcya2Q4a3J6ZDllUXdNSy96UW9mSjFoTzRLRVBkMUU2aFYv?=
- =?utf-8?B?aXZlcy9zR2FYemFEK1N1YWxaZWhrSHV3VVJZSzEyOWVTTzg1S3E3ajRXNDVM?=
- =?utf-8?B?OFo2bWNBUjdRTnNnaUlSN055Z2REUnFwa3J1akV3QVR4cVFRZEVHYkNQdlhT?=
- =?utf-8?B?SWpVZU5SMDF2R3pPd01BckJ1eitQaE9zeUNPQkJqb3lzQlgzQzNpQmtvYUgw?=
- =?utf-8?B?eTcwa2M4RGZ2YXh5NzN3cnhNeFRINnlOdy9sTFpjTGg1ekNRV0JNQlZEWWwx?=
- =?utf-8?B?bE5XcWoxZTRWallYdGRFd1piTE9tdncwaUFTdkovVEJ0dGU1TFo5cFRlTUJS?=
- =?utf-8?B?cnRXOU84b1FqYnZtK1ZmN3NSOGREYlJ3N0IrSWlDdHZhQkxQSmprVGdXMTFp?=
- =?utf-8?B?c2QxUHFvUXd3L0k0MS9vVHhRS3pRaWFBZjY3b2hxY3F6NmdBTzZYSFRQbm14?=
- =?utf-8?B?WWZzL2F5cmpyLzdTQUZKTjBTU0NVRVJDY1pUeGVjeGhqdXk3OXZvUkQ5YzVN?=
- =?utf-8?B?eUZ2NUJEN0lSUVNORnltazJrUWMzWjFvMkt0dzVUN1ZjVTg2bmVucDhxRm5i?=
- =?utf-8?B?UEIxM3lSYW1xNm9nV1BaaldkQStCa2NJMlJsbk9wcFd1UGFKTXdpcEJMT0V2?=
- =?utf-8?B?RGtSZjZxWjJCRVNXK0NQQmV5VVd1V3IwREszeUZoVmhYZXUwNHdXckpibmZo?=
- =?utf-8?B?Q29aNGVtQmVCNUp3SWtEdXBDb3VsWTIxM3FieFpEWHRIYnJoa3N3UT09?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?c0k1aFU5aFhkaXJYVmxlcTBjWC9qQ2FLSXl2N3NEaVRxYTBJMzRoNklNMGpx?=
+ =?utf-8?B?OW45dDRKNUpnaGcvdWlDQVh4REZZRXFKUDRvL3I3YXhMRGlLc1Ziazg1T1Jw?=
+ =?utf-8?B?a3RySnRqM0lNUXhwYmNReUxaQzVyd2pFRlNDSkJtbDdydXFWRzBZd3lIb0ZZ?=
+ =?utf-8?B?TDBjSnp3emU5YWJSZHRyVkk5N3daVG1mVzFXRnlGNDZ3Y1p6Y1YyTWZlbXdz?=
+ =?utf-8?B?b0RjbUV5TU5iZGdDWjJaRWdVMGdlYXVkdDJKTmxRT09OaGpiU0g0MUlKZUQz?=
+ =?utf-8?B?MzZreHd1UXByRmkvNWtQenhlbmVETVBUL3JUYnNkQjZMYmpDYXBZdmdTQ3lT?=
+ =?utf-8?B?SmZpTU0vdWJFUmZBVkxyVFhpTzkxWWpMWWxQSHkyWWVjSnRhNXliL1hhNnBV?=
+ =?utf-8?B?dlJ3YkFjZmdVT1lsQ0dZYWV3ellhWUhwUmlVOHEvQ1lpWE84enNZMHczdE1h?=
+ =?utf-8?B?NkxjVTNoSlZSWGJjdkpWYkdXa0lVaDIzQW9ENmF2Z1c2K1l3bzFGckZOQlQ1?=
+ =?utf-8?B?WXpqMlNKNDJOSzBCYW5PQ1p5cElUakg2TUxrdDBDVGZKbTBaM0xlLzg1RFJ0?=
+ =?utf-8?B?ejhrRUxMWmc3bnBpWjI4YWhqMzdxWUVjSjdhQ2loVmVFZVpIRjZ4Skk5VE9u?=
+ =?utf-8?B?SzhuME1vaXZWUXBHb1hDK1ZQcXhzVm1ucEhCNE5JYzJxOEorU3BmSDhScUVJ?=
+ =?utf-8?B?WC9wQk5aT0tRdmFUNEx5blEvUGlkRWNQWHhQY0wvNTBacW5IL00ybW02MS9K?=
+ =?utf-8?B?amhmdkRWaGJGeFdNeGVTT3pWVUZsL1JkZ0ZTMFlhckE2VXRsU0duWXdVVzZY?=
+ =?utf-8?B?L1VPUXZDc0FoQUFTVGlYWlF1eHRvbW8xTmphYnV5MmZ5emx0VHlaSG4yRTZM?=
+ =?utf-8?B?RWM5NzFML1dXZXFLUktQRW9XUm5DdFJnMTlXZ2hXeCtJYXhJUVRqQW9OM2ty?=
+ =?utf-8?B?MzNBVmUvWm5CNmVpYkZBVUorQWxncWVwb3doMVVhZlRHWlUxS05kbnNQZXJI?=
+ =?utf-8?B?cXNreDQ4ckxvRVFqN1lUSHBKanZTaXFzeloxWXV1M011VXFiZ1pxQ29yVE8z?=
+ =?utf-8?B?Q01qVnZMcGhYUG9GZjVpeldON0xxR0UrVmlDVHZ4MGM4SlpsYnFKbXZvSE9Z?=
+ =?utf-8?B?Uk0vMkd1amVkWFNzYTFFU3orMmJyWGtXdlQvclJpQ1FFVVVDcjNGaklTV1ov?=
+ =?utf-8?B?MjZ1ZVIyQzVpWStJWGFnTDdTTERmQ0ZPMjdUb0tjRTNNNlF1bWU2ZTh4d2o3?=
+ =?utf-8?B?Q2h0K2E5VHYzdS95bk9FVGVvOGVmK2NhVnhFczlEZEVCTS9aeC9zVmVPZWJO?=
+ =?utf-8?B?ayt1cjdjWmwzc2J5RTgyVnBCRWQ4OURPNFkreW1hemJQVkRXcWY2R2IyRFRN?=
+ =?utf-8?B?cnFJc1p4N2JGM3hocml5WlVQbjZpc0V3bnlrZm5ieVBZcmkzZ0xlM2hRRVhu?=
+ =?utf-8?B?Y3ZZZUppTzFXUlFqUjlQMmlsQ3hwUWhnUGJQL3JrTURNZlI5c1lUR2VKUS9U?=
+ =?utf-8?B?bUxJRy8vK1JDb2JXb29kTHk4RXJ0UVJtNnR5VnlCNXlqcXRVOHZsbmZpb1RD?=
+ =?utf-8?B?RVMyK2owMi9yR0dGeUFvaHk1SDA1MG1sWTdFSFlIa0RXQXZ1NjBzQ1M4cXVO?=
+ =?utf-8?B?dkFQOWV6VWJFcVBEU29GZXkrdFJYU0w3UG9rc1ovb2U5dW85aXNKczF6Q21n?=
+ =?utf-8?B?SHQrZDBaWGpsa0VGSnBDeW9JemJxeHZwRXB5RGdsMDFsYnAzbFlwSTBUWnRV?=
+ =?utf-8?B?a0I0TEJ5ZlZZNXpVTmZpQzc2Qmg5ZEhmZ3JpeVF2RURaa085bElIeDM1Zm9K?=
+ =?utf-8?B?cGt6MlErdHR2RzExVjViQVd1Um10Zm9nWWZvaGZKNlZvSC9rNjBLMERKTnV5?=
+ =?utf-8?B?WWlERmRSVWRHWjFhamJFeGdJSTJKcmdGSkZrQzR4aEZKUU4wVWNXa3dGQ09U?=
+ =?utf-8?B?NEhCay93UW9OSU1sTGhIOE4yTHpuK3J5anRWSEhTSy9DM0R6d3ZmNGZZNFZN?=
+ =?utf-8?B?cVZMZ2tVblg0V3orVEpvVkRPdnI5TnJTeWY0OHBPRzFnOTEyekxIVXdEbklX?=
+ =?utf-8?B?V0RSSnZTZ2h4dDB1UFZDK2R5WVB6SWw4M0FCbEpqN1c2QlduVXJPVnRUMkYy?=
+ =?utf-8?B?Qm9Zai9TbFQzVUVDRkpjTWxnRmxmMW0yalN3eUl5Rm85RmRhTFdTbzJlckpK?=
+ =?utf-8?B?a3M3KzlyN3c1RTVIelJiS0JGMjNlbUtjVW8vc0RxWkxhaGxxVERScjRFV0I0?=
+ =?utf-8?B?bkFSdFpSRjdUMDZsQ0NHWVMwTis2U1h1dGVnU0Rxc1N5dkRIYTM2VTYxbW1M?=
+ =?utf-8?B?aHI2RHZ0b01MbmhDb205QTBUTE9MTThYK3pEWFBXR3F3KzlWNjJpZz09?=
 X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 681d9b14-046d-4887-159b-08df56dc85f5
+X-MS-Exchange-CrossTenant-Network-Message-Id: 177cfe50-e929-42cd-c319-08df56dcec87
 X-MS-Exchange-CrossTenant-AuthSource: AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:42:05.2827
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:44:57.1783
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: NEM957B2MvoFuhodf2ty7mFthRXcMod+n179FYXEy00qnNAlTCHfpRoE/Y4Te70tdPzX5/i5cIEy1O10DkntzQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR10MB5431
+X-MS-Exchange-CrossTenant-UserPrincipalName: GDgPhhyVqMl3K6k15SGg+v0KBbA0NLftyxeXKNgOfxQI1G61eRanvEi/0LqcXs/5CcwwrMf40ZLAe3XMRTTCRw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR10MB3249
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Thu, 10 Dec 2026 16:42:12 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25335
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Thu, 10 Dec 2026 16:45:02 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25336
 
 On 26.11.26 11:29, Quirin Gylstorff wrote:
-> Whether a partition boots an A/B root (abrootfs) or a dm-verity root is
-> decided per image by ROOTFS_CONTAINER_TYPE, but the wic layout repeated
-> that decision in the wks sourceparams abrootfs_root=y and verity_root=y.
-> Two switches for the same thing can disagree, and wic .inc files cannot
-> be parametrized as wic does not expand BitBake variables there.
+> This series adds a dracut based initramfs next to the existing
+> initramfs-tools one. Debian forky switches the default initramfs
+> generator from initramfs-tools to dracut; this lets CIP Core images
+> move early and tests the dracut modules in advance. Trixie is the
+> minimum release. It is selected with kas/opt/dracut.yml or in the kas
+> menu and requires SWUpdate with the efibootguard-boot wic plugin.
 > 
-> Export RO_ROOTFS_TYPE and ROOTFS_CONTAINER_TYPE to wic via WICVARS and
-> select the root mode from them: the "verity" container emits a verity
-> root, no container uses abrootfs. Remove the
-> sourceparams from ebg-sysparts.inc and ebg-signed-sysparts.inc.
+> The initramfs is built from the embedded-dracut-modules package
+> (embedded-verity, -overlay, -crypt, -factory-reset, -watchdog,
+> -sbcerts), which replaces the corresponding initramfs-tools hooks. One
+> dracut-config-cip-<module> package per module writes the existing
+> BitBake configuration to /etc/dracut-embedded/.
 > 
-> Empty variables are not exported to wic, so an empty container is seen as
-> unset. RO_ROOTFS_TYPE is never empty and tells the plugin that the image
-> exports the root settings, as opposed to an out-of-tree wks file of an
-> image that does not.
+> Supported with dracut: dm-verity root (with or without secure boot),
+> overlay, factory reset (systemd FactoryReset EFI variable), encryption
+> of data partitions (/var, /home) and, with kas/opt/encrypt-all.yml, of
+> the rootfs partitions, separate home, secure boot key enrollment
+> (embedded-sbcerts) and fTPM/StMM (TEE and fTPM drivers in the initrd,
+> tee-supplicant if it runs in userland).
 > 
-> This also fixes images without secure boot and a verity container, which
-> used to get an abrootfs cmdline although the initramfs has no abrootfs
-> hook in that case. The signed layout now follows ROOTFS_CONTAINER_TYPE as
-> well instead of always selecting verity.
+> Note: the embedded-dracut-modules source is still fetched from
+> gitlab.com/cip-playground/embedded-dracut-modules (branch main). The
+> final location is pending a decision by the CIP TSC. This does not
+> block the series: once it is decided, a follow-up updates SRC_URI in
+> the recipe.
 > 
-> The sourceparams verity_root=y and abrootfs_root=y are only used for
-> out-of-tree wks files of images that do not export the root settings. If
-> the image exports them, an explicit sourceparam that conflicts with the
-> mode derived from ROOTFS_CONTAINER_TYPE fails with a WicError instead of
-> being ignored.
+> Not part of this series, to be done as follow-ups:
+> - CI/LAVA coverage of the dracut paths beyond the secure boot boot
+>   test: verity corruption, SWUpdate update and rollback, factory reset,
+>   encrypt-all, a runtime watchdog check, and a /proc/cmdline check that
+>   the dracut initrd was booted. Also encrypt-all with initramfs-tools.
 > 
-> With the root mode following the container, dm-verity can be used without
-> secure boot too, by adding kas/opt/verity.yml or selecting it in the kas
-> menu.
+> Changes since v3:
+> - Rootfs encryption (kas/opt/encrypt-all.yml) is supported with dracut.
+>   The mountpoint / in CRYPT_PARTITIONS marks the A/B rootfs; the
+>   initramfs-tools crypt hook understands the marker too.
+> - Secure boot key enrollment (embedded-sbcerts) and fTPM/StMM are
+>   supported with dracut.
+> - New: VERITY_ON_CORRUPTION configures the reaction to dm-verity
+>   corruption (default restart, panic with dracut). All efibootguard
+>   wks files set panic=5, so a panic falls back to the other A/B slot.
+> - New: SYSTEMD_WATCHDOG_TIMEOUT for the systemd runtime watchdog;
+>   kas/opt/disable-watchdog.yml disables the watchdog completely.
+> - The dracut-config-cip packages that depend on the machine are named
+>   <recipe>-${MACHINE}.
+> - qemu-arm64 doubles the crypt setup timeout, as encrypting the rootfs
+>   with encrypt-all takes longer on the emulated CPU.
+> - Dropped "qemu-amd64: load watchdog drivers early via force drivers"
+>   and the Isar update it needed: CIP kernels build lpc_ich in, the
+>   change was only required for Debian kernels, which build it as a
+>   module.
+> - "Fix expand-on-first-boot with separate home" is merged.
+> - Review fixes, CI and documentation updates.
 > 
-> Signed-off-by: Quirin Gylstorff <quirin.gylstorff@siemens.com>
-> ---
->  Kconfig                                       | 12 ++++++
->  classes-recipe/read-only-rootfs.bbclass       |  2 +
->  doc/README.secureboot.md                      | 12 ++++++
->  doc/README.swupdate.md                        |  2 +-
->  kas/opt/verity.yml                            | 18 +++++++++
->  .../wic/plugins/source/efibootguard-boot.py   | 38 ++++++++++++++++++-
->  wic/ebg-signed-sysparts.inc                   |  4 +-
->  wic/ebg-sysparts.inc                          |  4 +-
->  8 files changed, 85 insertions(+), 7 deletions(-)
+> Tested on qemu-amd64 and qemu-arm64 (trixie, 6.12, erofs, secure boot,
+> SWUpdate, separate home, factory reset, encrypted data partitions).
+> Rootfs encryption (kas/opt/encrypt-all.yml) was checked on the
+> qemu-amd64 initrd.
+> 
+> Quirin Gylstorff (21):
+>   initramfs-crypt-hook: treat mountpoint / as rootfs marker for A/B
+>   kas: encrypt-all: mark the A/B rootfs with mountpoint /
+>   Add ROOTFS_CONTAINER_TYPE to wrap the read-only rootfs
+>   efibootguard-boot: derive root mode from ROOTFS_CONTAINER_TYPE
+>   efibootguard-boot: look up verity and uuid env by image name
+>   read-only-rootfs: check ROOTFS_CONTAINER_TYPE and secure boot settings
+>   read-only-rootfs: do not mount LABEL=var from fstab with dracut
+>   customizations: make systemd watchdog timeout configurable
+>   embedded-dracut-modules: add recipe
+>   dracut-config-cip-*: add build configuration packages
+>   factory-reset-helper-efi: use systemd FactoryReset variable with
+>     dracut
+>   efibootguard-boot: emit systemd verity cmdline for dracut
+>   efibootguard-boot: disable the dracut emergency shell
+>   cip-core-initramfs-dracut: add dracut initramfs
+>   read-only-rootfs: do not install home.mount with dracut and encryption
+>   ci: Add dracut build
+>   Kconfig: add option to generate initramfs with dracut
+>   doc: document dracut initramfs
+>   wic: reboot on kernel panic with efibootguard
+>   verity: make the reaction to corruption configurable
+>   qemu-arm64: double the crypt setup timeout
+> 
+>  .gitlab-ci.yml                                |  69 +++++++-
+>  Kconfig                                       |  41 ++++-
+>  classes-recipe/read-only-rootfs.bbclass       |  72 +++++++-
+>  classes-recipe/swupdate.bbclass               |   2 +-
+>  classes-recipe/verity.bbclass                 |   8 +-
+>  conf/distro/cip-core-common.inc               |  45 ++++-
+>  conf/machine/qemu-amd64.conf                  |   3 +-
+>  conf/machine/qemu-arm64.conf                  |   6 +
+>  doc/README.dracut.md                          | 162 ++++++++++++++++++
+>  doc/README.factory-reset.md                   |  59 +++++++
+>  doc/README.secureboot.md                      |  39 ++++-
+>  doc/README.swupdate.md                        |   2 +-
+>  doc/README.tpm2.encryption.md                 |  19 +-
+>  kas/opt/disable-watchdog.yml                  |   1 +
+>  kas/opt/dracut.yml                            |  20 +++
+>  kas/opt/ebg-secure-boot-snakeoil.yml          |   2 -
+>  kas/opt/encrypt-all.yml                       |  10 +-
+>  kas/opt/verity.yml                            |  18 ++
+>  recipes-core/customizations/common.inc        |   6 +-
+>  .../customizations/files/99-watchdog.conf     |   6 -
+>  .../files/99-watchdog.conf.tmpl               |   8 +
+>  recipes-core/images/swupdate-efibootguard.inc |   3 +-
+>  recipes-core/images/swupdate.inc              |   2 +-
+>  .../cip-core-initramfs-dracut.bb              |  54 ++++++
+>  .../cip-core-initramfs/cip-core-initramfs.bb  |   5 +-
+>  .../dracut-config-cip-crypt_0.1.bb            |  97 +++++++++++
+>  .../files/embedded-crypt.conf.tmpl            |  16 ++
+>  .../dracut-config-cip-crypt/files/postinst    |  18 ++
+>  .../dracut-config-cip-factory-reset_0.1.bb    |  43 +++++
+>  .../files/embedded-factory-reset.conf.tmpl    |  11 ++
+>  .../dracut-config-cip-overlay_0.1.bb          |  48 ++++++
+>  .../files/embedded-overlay.conf.tmpl          |  12 ++
+>  .../dracut-config-cip-verity_0.1.bb           |  46 +++++
+>  .../files/embedded-verity.conf.tmpl           |  10 ++
+>  .../dracut-config-cip-watchdog_0.1.bb         |  36 ++++
+>  .../files/embedded-watchdog.conf.tmpl         |   9 +
+>  .../dracut-tee-supplicant_0.1.bb              |  28 +++
+>  .../dracut-tee-supplicant/files/install.sh    |  12 ++
+>  .../files/installkernel.sh                    |  10 ++
+>  .../files/tee-supplicant.service              |  26 +++
+>  .../embedded-dracut-modules_0.1.bb            |  24 +++
+>  .../files/local-bottom-complete               |   7 +-
+>  .../files/local-top-complete                  |  21 ++-
+>  .../initramfs-verity-hook_0.3.bb              |   3 +-
+>  .../factory-reset-helper-efi_0.1.bb           |   3 +
+>  .../factory-reset-helper-file_0.1.bb          |   3 +
+>  .../wic/plugins/source/efibootguard-boot.py   | 129 +++++++++++---
+>  wic/bbb-efibootguard.wks.in                   |   4 +-
+>  wic/beaglev-fire-efibootguard.wks.in          |   4 +-
+>  wic/de0-nano-soc-efibootguard.wks.in          |   4 +-
+>  wic/ebg-signed-sysparts.inc                   |   4 +-
+>  wic/ebg-sysparts.inc                          |   4 +-
+>  wic/hihope-rzg2m-efibootguard.wks.in          |   4 +-
+>  wic/qemu-arm64-efibootguard-secureboot.wks.in |   2 +-
+>  wic/qemu-arm64-efibootguard.wks.in            |   4 +-
+>  wic/qemu-riscv64-efibootguard.wks.in          |   4 +-
+>  wic/rzt2h-evk-efibootguard.wks.in             |   4 +-
+>  ...i-am62px-sk-efibootguard-secureboot.wks.in |   4 +-
+>  wic/ti-am62px-sk-efibootguard.wks.in          |   4 +-
+>  wic/x86-uefi-efibootguard-secureboot.wks.in   |   2 +-
+>  wic/x86-uefi-efibootguard.wks.in              |   4 +-
+>  61 files changed, 1231 insertions(+), 95 deletions(-)
+>  create mode 100644 doc/README.dracut.md
+>  create mode 100644 kas/opt/dracut.yml
 >  create mode 100644 kas/opt/verity.yml
+>  delete mode 100644 recipes-core/customizations/files/99-watchdog.conf
+>  create mode 100644 recipes-core/customizations/files/99-watchdog.conf.tmpl
+>  create mode 100644 recipes-initramfs/cip-core-initramfs-dracut/cip-core-initramfs-dracut.bb
+>  create mode 100644 recipes-initramfs/dracut-config-cip-crypt/dracut-config-cip-crypt_0.1.bb
+>  create mode 100644 recipes-initramfs/dracut-config-cip-crypt/files/embedded-crypt.conf.tmpl
+>  create mode 100644 recipes-initramfs/dracut-config-cip-crypt/files/postinst
+>  create mode 100644 recipes-initramfs/dracut-config-cip-factory-reset/dracut-config-cip-factory-reset_0.1.bb
+>  create mode 100644 recipes-initramfs/dracut-config-cip-factory-reset/files/embedded-factory-reset.conf.tmpl
+>  create mode 100644 recipes-initramfs/dracut-config-cip-overlay/dracut-config-cip-overlay_0.1.bb
+>  create mode 100644 recipes-initramfs/dracut-config-cip-overlay/files/embedded-overlay.conf.tmpl
+>  create mode 100644 recipes-initramfs/dracut-config-cip-verity/dracut-config-cip-verity_0.1.bb
+>  create mode 100644 recipes-initramfs/dracut-config-cip-verity/files/embedded-verity.conf.tmpl
+>  create mode 100644 recipes-initramfs/dracut-config-cip-watchdog/dracut-config-cip-watchdog_0.1.bb
+>  create mode 100644 recipes-initramfs/dracut-config-cip-watchdog/files/embedded-watchdog.conf.tmpl
+>  create mode 100644 recipes-initramfs/dracut-tee-supplicant/dracut-tee-supplicant_0.1.bb
+>  create mode 100644 recipes-initramfs/dracut-tee-supplicant/files/install.sh
+>  create mode 100644 recipes-initramfs/dracut-tee-supplicant/files/installkernel.sh
+>  create mode 100644 recipes-initramfs/dracut-tee-supplicant/files/tee-supplicant.service
+>  create mode 100644 recipes-initramfs/embedded-dracut-modules/embedded-dracut-modules_0.1.bb
 > 
-> diff --git a/Kconfig b/Kconfig
-> index 163813b9..929373d9 100644
-> --- a/Kconfig
-> +++ b/Kconfig
-> @@ -338,6 +338,18 @@ config IMAGE_SECURE_BOOT
->  	bool "Secure boot support"
->  	depends on HAS_SECURE_BOOT
->  
-> +config IMAGE_ROOTFS_CONTAINER_VERITY
-> +	bool "Protect the read-only rootfs with dm-verity"
-> +	depends on !IMAGE_SECURE_BOOT
 
-This looks strange: verity is mandatory for secure boot. I suppose it is
-technically selected elsewhere, but the it should also be harmless to
-have this option force-enabled under secure boot, removing the
-configurability.
-
-> +	help
-> +	  Wrap the read-only rootfs in a dm-verity container. Without secure
-> +	  boot, dm-verity detects corruption of the rootfs, but the root hash is
-> +	  not authenticated. Secure boot always enables dm-verity.
-> +
-> +config KAS_INCLUDE_ROOTFS_CONTAINER_VERITY
-> +	string
-> +	default "kas/opt/verity.yml" if IMAGE_ROOTFS_CONTAINER_VERITY
-> +
-
-Why do we have this option again? To test dm-verity separatly from
-secure boot? I doubt this is useful enough to justify a kas option and a
-kconfig entry.
+I'm afraid AI makes things too complex now: Please split up into at
+least two series, one doing refactorings of the existing infrastructure,
+also documenting those breakages of existing layer interfaces, and the
+second one adding dracut as new feature and alternative implementation.
 
 Jan
 
