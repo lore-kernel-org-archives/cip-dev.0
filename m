@@ -1,222 +1,122 @@
-Received: from mo-csw.securemx.jp (mo-csw.securemx.jp [210.130.202.158])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.6775.1796972732462313763
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.8076.1796980344736507919
  for <cip-dev@lists.cip-project.org>;
- Thu, 10 Dec 2026 23:05:33 -0800
+ Fri, 11 Dec 2026 01:12:25 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=shivanand.kunijadar.v45@mail.toshiba header.s=key2.smx header.b=uMaxuVgu;
- spf=pass (domain: mail.toshiba, ip: 210.130.202.158, mailfrom: shivanand.kunijadar.v45@mail.toshiba)
-DKIM-Signature: v=1;a=rsa-sha256;c=relaxed/simple;d=mail.toshiba;h=From:To:
-	Subject:Date:Message-ID:References:In-Reply-To:Content-Type:
-	Content-Transfer-Encoding:MIME-Version;i=shivanand.kunijadar.v45@mail.toshiba
-	;s=key2.smx;t=1796972729;x=1798182329;bh=M984rAHW3yLM7LJ/+YuQVWeiz/IJU9uj2EIz
-	f4h72Z0=;b=uMaxuVguOaTqf1cnx/2DB1OD6N1hVuoiqqydOmu/rUHT9VHUGjFYdhVb2tt4TqJxC9
-	CyWeulKmiCEGURQfLy5wk5j5MA71SC7xxRwCU2RlivXZk7DWNNwakHA1FZBJtQ32hXXFrIIlvvbWt
-	m6mG7bbVKOTl/OcX/nBbKJFv16ZHycWVunIi6CReXVr78EwCPt/JHqjdsTGcgRR3SEZiiEpBoY+rF
-	02wH5Mn8GCluRPvGdOYiWGCoB5lV7CO36nbYg4SsHss1X+UhnvMijfracnuTFCe6qM5vBws9sjIdT
-	yNEoqIxa92RhHUCVBy2ys9yaUR1DMuM0bx8+pD5LtyDBg==;
-Received: by mo-csw.securemx.jp (mx-mo-csw1122) id 6BB75Sxv3871765; Fri, 11 Dec 2026 16:05:29 +0900
-X-Iguazu-Qid: 2rWhqUWdpei82LQ92X
-X-Iguazu-QSIG: v=2; s=1; t=1796972728; q=2rWhqUWdpei82LQ92X; m=getAmL6UOoAb68m2P5fnaRPCZf2FEVd6hVANaErNNm4=
-Received: from imx2-a.toshiba.co.jp (imx2-a.toshiba.co.jp [106.186.93.35])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	 id 4jm0vq5kTZz1xng; Fri, 11 Dec 2026 16:05:27 +0900 (JST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rnAtbUa1RrLYyhjXYdKHZ5/ci2oTOhBtTiHz/LQUm4nx/+vKj1dn3OokylQc5JjLzCMz/T5uoqROV85ZvoJd3GCc8b6Dkuu2jUeBtrTdlnnEpxUjt23c5C/sUHw/QrBsqXVC0fcAW+TfMfx+BNZlmAuwCP8EUSx5rsp/50gJYnYXjLavb+93S7N921XEPzB17JA7cPalmdTkIBuIvhTivxwr3rFw8Bq8uc5MobhAbirCVx15GibIgfxD/Ita9hP9Cq9XiWb8bD+/8zN35/Z71DkRYivfMYRuAijQbYghNPZ4mgbb5HTxT+AN4lCvb0p90ySAJKO6+ViAo5wM6zXNNw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=M984rAHW3yLM7LJ/+YuQVWeiz/IJU9uj2EIzf4h72Z0=;
- b=Z/EzUvRTRUnGRAMdE5+Ql82ldXihCZyUdsRxBm/hyb14nHiGIigZQ7gOk5lkf8s1o6g3UFCWCjoJ2lS5nnuXLl0XYOkx7IdTYx6M80FVHBNWUovkJnY1w/ad8RD/fa1w5yRAw7tflZDj8oCLDRvkmrzrNSpvL5DAPGRfK/GrFxqhnhiHbindcYAnLhRd66jAamCZLEPAFpDhPT9k28emb5Y8KJtEGauTAhWNlih+PRICYTkSJHRuQDVtq3sJU1kmVMy+g4ej1T2dxUobpNmBUHJMkGj9o2PIDy7GamJuTalJ1ddL3ACUdw7nYLnZuO7P9aQ/iEe3mVXLtX90Cjsudw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mail.toshiba; dmarc=pass action=none header.from=mail.toshiba;
- dkim=pass header.d=mail.toshiba; arc=none
-From: <shivanand.kunijadar.v45@mail.toshiba>
-To: <jan.kiszka@siemens.com>, <gouravsingh@siemens.com>,
-        <cip-dev@lists.cip-project.org>, <adithya.balakumar.f33@mail.toshiba>
-Subject: RE: [cip-dev] [isar-cip-core][RFC][PATCH] security-customizations:
- Fix CR 2.6 remote session idle termination
-Thread-Topic: [cip-dev] [isar-cip-core][RFC][PATCH] security-customizations:
- Fix CR 2.6 remote session idle termination
-Thread-Index: AQHdiKY4dmgpv8nugUydAP4cfCgNAbdWPhAAgAEmnICAAAEWwA==
-Date: Fri, 11 Dec 2026 07:05:25 +0000
-X-TSB-HOP2: ON
-Message-ID: <TYWPR01MB11063837CC53B6E7D2D11CB53C5532@TYWPR01MB11063.jpnprd01.prod.outlook.com>
-References: <20261210125807.350053-1-gouravsingh@siemens.com>
- <4b955d74-fb00-4715-87b8-30ceb801c2b0@siemens.com>
- <99bf3fc4-384e-45ee-8de8-10a06eb5f71d@siemens.com>
-In-Reply-To: <99bf3fc4-384e-45ee-8de8-10a06eb5f71d@siemens.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=mail.toshiba;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYWPR01MB11063:EE_|OS7PR01MB17141:EE_
-x-ms-office365-filtering-correlation-id: 3df42136-192b-423b-7fd0-08df5755213e
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|366016|376014|1800799024|23010399003|38070700021|261026140227099003|10067099003|261028144727099003|261022105027099003|261026121527099003|261102123227099003|261009223027099003|261022075727099003|261102130727099003|261021121427099003|261021123027099003|18002099003|22082099003|4143699003|56012099006|11063799006|6133799003;
-x-microsoft-antispam-message-info: LXhvceTdSctSoL7WTfSR/+WhCZQSSfmINZ3YCLhmq6hwVO4BQe3jAvG4JTW1sQRHSCf6PhZk2SDNdwKIdwThzss1lPmbAd3ODZ93lpl1lomcNedMZoWIVs5nJaceK3fOw5bt/EW40Ut/uVOOoK8zysoYDCuP541oZRzExpCJ/pZw2KuCZTDy+Kg00gRSnoahhoyG5Y2nC7tDS31BxM3RjdNH64zDUDqPZqq+eQw6aLYjlwbuUEw9hphHr9RVJxWjckQZ81TT1muQiYZeYrtnwTIa58+lvRVlEkoK227Mj2QHluq7BLbCzAPN53XRijxUnVAiwGxrNInFPzwunyYMyztzWjgzw9jGIV1P0pvA2F6w93UuSS5ZA2dXcaAq3L14c3pHJrXTzfKv1i0D5q6CbJQShvdfDnkRRFw2gl+XpTo3ukWZymaCIleke7+1ytVMs1hf6p90lgTBNHONQzuqvsQBz0LXgnV8pqgMZxXLCdJgaIerZF1TeMy+bgQMuLHopZOlYayYnbwKYAqjFkj/hfBEilWqJgva/QnYNn9BPPlhRxjS0i+kWvGokVDtSSOvA9XBIdqU7ozVmZzIUpiO60FL43Oyzgio7fSoKxahLILkIOKJ4VHD/TlVOykJImqGorSKbwu9ma3ZhaolYoBI07ZGrXohoWm+CHRfrgA1Bw4=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYWPR01MB11063.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(38070700021)(261026140227099003)(10067099003)(261028144727099003)(261022105027099003)(261026121527099003)(261102123227099003)(261009223027099003)(261022075727099003)(261102130727099003)(261021121427099003)(261021123027099003)(18002099003)(22082099003)(4143699003)(56012099006)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?NHdBOXlXK2F2cXhsbnZTN1JRUUF3dTZLSE5BN3FGK3pBNW95Vm92L0VsKy93?=
- =?utf-8?B?ZTkrMTlxR1dYYXh1YzVsVWlWaHk1bjZyVDVNRVdnUVlQUmZmcDYwSVh6UDh4?=
- =?utf-8?B?cGF4bUNraDNKaUZLQ3BySE5QTXY3Q0tHSWo5Y3JhT3ZxcUY1V0h2WGdZUmVL?=
- =?utf-8?B?UDhkTUxESThaT3FVUlowVFJwWVJhTTc4bHJhcXZpMm1OL2d4eU93NGowaGtC?=
- =?utf-8?B?dG5Jb0lSRmI3VjZ5OXVxUDNWa29NY0xEeVR4a2kvamNxWXNta3o0ZlFxT1FT?=
- =?utf-8?B?V25tZkdNM3RHZ2w5dmllY3NTQVBDcHQ3VTFPekExakxXK3cyTThTSjNaaDVh?=
- =?utf-8?B?eExxRno5aTI3RXpnQXJKUnNrdERxRGdiN0hXSStpeGplTDkrWm9MM2tmSnZQ?=
- =?utf-8?B?c3lzYXFmbjY4aFZxOWV0VWErd0tlbnZiWHNJWjVQZDZ0M0NLWkZ4WkRZYXJ5?=
- =?utf-8?B?REYvWlhHdFF2eVJ5VkdZeXRHb2JzYVphWGdmTml0ZWlCd0wzdHc3WDU5dFov?=
- =?utf-8?B?clVsQk05VkdDMkhaTnVRY2lyUjdvNUdXK1o1MXJocHlCanV1YkpybjNLWk9C?=
- =?utf-8?B?OUpEc3N6Z0FNY3k4Nm9YNW1Eenl4d0g4NlV4TVUwelk1RUIzRDd4Z3YvMVRv?=
- =?utf-8?B?M2lCQy90N2hTUlcwSHBOS08zWUphdGVYYnM1VjVUaVhxenV4OEMwRlNBVDg4?=
- =?utf-8?B?QWZGdUpIZUxHQVUwZmhiYW9jc09iaGlQTHJUUWRmVmd5SFJaRkNIeC9nWDBS?=
- =?utf-8?B?VXF6V0dkS1NkN0NiTDRRZU9Oak43dHVnckp0S1RTRWhWTkZrUTlURmQ5RThr?=
- =?utf-8?B?Tjl3UVFlakJsKzhPVHlHL2lJUFpNY1ZwQjV3SUluK29uLzVpQkZOQytXUm1a?=
- =?utf-8?B?c05yamUzKzBYVEl0RGtNV1hsSEM3YzZYS21hTUtzbWVZNEEvS29LK3F2ejEv?=
- =?utf-8?B?d01FTWx3V3Z1TmtmNG1Qa0J3ampqcXQ4bTB5akZjVnJYR2FGTG1yUmlEUHpy?=
- =?utf-8?B?T1ZxalpoSG5EZFVDTUVIZ0ZyVjlvbVU4Z0YxYXcwV2hEbHNpb0JMMGRqRHFY?=
- =?utf-8?B?NlNvWCtia012Tm9XQmRlNllKbW9yWXM3NlFBMG9yVXg3bzJtV01zcElxUHND?=
- =?utf-8?B?eDBzcitJcDBLSmVGY2M1QXNwRjhPdFRrc1V2WVRDbTVDUmFCMVkxbGlyaW1I?=
- =?utf-8?B?TXF5VE9yQ21iblVzb20wdVgxNWhweGhBNUU0QmRHZjkweTBrQWxtdlQzUDA3?=
- =?utf-8?B?bXlBMDZxOHBXckZXT2x5TFRkVjVFZFkvb1l4ZkpJSUxGSStNS2kyd3dma3pL?=
- =?utf-8?B?ekdtODVUbnE1U0Z1TmJ1MjNXalNlNnNMelBSV3BEWFhETEQydGtXc29BV0Z6?=
- =?utf-8?B?UDBFUG02SE8rZW5sQmZqVWIrNVo3Yy9pdDBaRGZ3eFN1djFlMlNKZ2lZSkFs?=
- =?utf-8?B?TXE4UndrSVdtVk5hSXF1YUxFMXB2OTFxZ0JsYnpUZnFpcmlaZWN2WEowMzNW?=
- =?utf-8?B?UjF5NlZuRytmV3J4OXEwcUE0QWFDZUdlc0tWb3pla3pHK3FVaHVyS2I1Y3ZN?=
- =?utf-8?B?b1plNWJNc29Ja2ZMaDVra1dhb2MxbzVRTWdONFRyTXdONzNHSFdvdUptd0Jx?=
- =?utf-8?B?RVR3c3AraTJldzhXczhiak1xNjliNVR2VHVqcEpVWkJ5SmdyQmNXSEZWMTFR?=
- =?utf-8?B?SmM5ZjNNUmduWVNhZXduMVdCL3lhSWNLVkdaVHpKWW14cTVra3lxL3ZQTmxs?=
- =?utf-8?B?Z1Y4VG5aem1yL1hxaEN4dG9VbzFXVW8yWHVhZjBpK1hUdGZ4ZDF5UDE1WW9T?=
- =?utf-8?B?VnF6U2lLa0NudDQyc3dLRjF6VVd4bk5pMTRsSkY5bjBkMUVVRnVSUTUwcHg3?=
- =?utf-8?B?aTJVeFRKclVqcTg0dEpFVFBUbTVPRkpzd1lUOWRrU3pUa0JGTHNMd2t1djlJ?=
- =?utf-8?B?Rm1ZOHE1OUFEemo1eEszNXJWS2g4UlY2amQyM2pQcS9JQzU3c1hDcXFnRTBi?=
- =?utf-8?B?bWJJTGVZMndPZ0FiaXZMMWFWZlRNdnJjaWZUNUVtWVhFcTRUcGhUT21oSEQ4?=
- =?utf-8?B?S1lCcFlCTHJFVlFUZXhMNkN3VU9USndYcTVBK3RsVnBsUDlibU9vRVkrczVW?=
- =?utf-8?B?QXczWEUrOEVjOUlpVmVCNU13T3V2S1M0L0prSVZ1SXRnc2owYUEwK3A0NHg4?=
- =?utf-8?B?cTQxdjhLREpENGlienhKN3Z0YXhsb3RkZk0yaE5uN2tLKzZNNGlzRHUrV01s?=
- =?utf-8?B?TzhtM3lqU3lkbDFZSlpuWnpLOWRMYmJ3Q0hiNFdXdDlvS3hzbzZWUFc2TUY3?=
- =?utf-8?B?WE1HK1FNdTdFdmpQMCtvMUlmSk1nelZYZjNybjZBRVlxYzRUVjBDMkYvSnZ1?=
- =?utf-8?Q?FnZSQA75Aa6gOFZE=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+ dkim=pass header.i=@tuxon.dev header.s=google header.b=lcUn5Zmm;
+ spf=pass (domain: tuxon.dev, ip: 209.85.128.43, mailfrom: claudiu.beznea@tuxon.dev)
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so2476905e9.1
+        for <cip-dev@lists.cip-project.org>; Fri, 11 Dec 2026 01:12:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=tuxon.dev; s=google; t=1796980343; x=1797585143; darn=lists.cip-project.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tILUsnsTQ1ootZEbq1zQF0CyAbEG6lur/hju60V7BEc=;
+        b=lcUn5ZmmD0rkCEo3atejDr6mux/58c6drFFpHVbel+CGf9of3/49eYtlqLEQouvVyy
+         x++NfLtTUmddDNBO3T0HXoGsk2soRHRphrunRUEpG1RwxLxW+eUH7G1JLxfaI3m4PnHR
+         +MWtVpaj7iFDkWD69AQgltznBp/bG+Idg6tVdj5d167E23+ZuELox/mDh/qja+4t21h3
+         71UKubHbhoJVPPnsMfjFp3rio2N5gLpVzAtnJJ3SEp2cqN3gBq4ChFLWhMDiHyFlbaAq
+         Jv0TpR/RQ2C6P8vuTM/ts5xyiXg+N+ak/4bN3q79RKm4fwTI+VapoRw/S/95T4eL9u5G
+         daww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796980343; x=1797585143;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tILUsnsTQ1ootZEbq1zQF0CyAbEG6lur/hju60V7BEc=;
+        b=xRyQt7kdASK1oC5CT+09CSypHyd8VwwtRkG60p+w9IBKhXOLzoso5dnyRy7MJVtzo2
+         r7q3q373txlRn+OHoqsL1UnDY+l1Y/F40juqsU/URZqqPWiMa8r3o8SfGhLehe++7C7c
+         yQI/4JwQGXDYIxwCSvnbfAFnDJqdPR+LAQchh5hKb1oOhvCTz8iQPBZTa+u6Qg6nYbcT
+         vkaUbk5KiYOmT3NRegi6MbWiLWOp8rDSMTos/vRGnvypQ1SrdOCr7sB+wC6nGNrIdLUm
+         9lUAJjwpij7xRdYPBzw1h42gk7WHIz73nJZkkzMDYm/BRr1QzlMEO7HDGXt/wvX5/Oe7
+         xMIw==
+X-Forwarded-Encrypted: i=1; AL+hErFq2IwUU5IJi8e9s7uOpTgL5gYc2uDH4zw0GZD/0jLhOpPfqXxWo99ofWr038hiF+SY58PSyXVV@lists.cip-project.org
+X-Gm-Message-State: APuU4Z+YkOfkRPKcdVCxNIvEiG7P49szWPQZrhqerSKZTTASvpyhfLoo
+	dozyHxdpX2DcN6shw4aeO/BhAXivpCrcUVSmE9aNsUsTz+g6GBaH1MKx5DksctFtL4A=
+X-Gm-Gg: AZFdTZeJaLQq9rvqPAwjiT94QXyFYXhad9Ao1sP/efWARgGn06w6LYt4IMaIyFpc7UV
+	tfEYDF+XeyJfTtu9fEthHx30zj6fglubdGFx/7PAqKSmXbrCDkkr3EnBnQOys5A4P6d7LaC3ZLb
+	IQsVddMB0YCItTWWh8U9c48RxzIqA0Q1yMEsYpMmUGotxT5/m5qWhGAhHK6Pw755upSodopTEsj
+	q9wxuzSawEQSPW2ksCg+LNnRGWoja9EdoD8IMtHhs6rrLyt+S0zmKRJHI905ypR8owIZikOk0vu
+	Q3IBrUes8GxQ4Bu540qpP/ZZ/lNAOHXNqAgbdaagELblFX0gUlvJblex8K8cPdxMQc9WrOw7t2J
+	hFnwzVfUbsEguerL1Ac9Xb/y5zlNngalzu2wuxPTWl1e1iBi1nvJrIPCFEIJx7HEEXI95iGG4K/
+	X1uiIVed5AVGQj41tn35g/e9Yuf8dWgZGnuUKjEphi+aPAaQ+JVRqXJHIlJk4I23FoMcabO0Ayg
+	LV42o1mzDlQUeDOpu5Ya1aKmiYhSxQ5efBUgsJSi9BbQgN4AxHNSPPt1APxvT0j+bWQO/v424/R
+	0ZUXS6njOKkvMOi2XxVwh1NFvjZbYiptuzr7
+X-Received: by 2002:a05:600c:4ec9:b0:4bc:2b5d:d371 with SMTP id 5b1f17b1804b1-4bc2c948419mr16465245e9.15.1796980343043;
+        Fri, 11 Dec 2026 01:12:23 -0800 (PST)
+Return-Path: <claudiu.beznea@tuxon.dev>
+Received: from [192.168.50.4] ([82.78.167.35])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e33f5f8b85sm3913489f8f.2.2026.12.11.01.12.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 01:12:21 -0800 (PST)
+Message-ID: <ea46978b-5ba9-48b4-96db-7cf4f9f8247b@tuxon.dev>
+Date: Fri, 11 Dec 2026 11:12:20 +0200
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: I/FwVI/D0ZS5lrRv+HxNdsQoI/krdZNwllYp7WdgAOV8m8nzmhdzPCMiH3Aztnfkqv2MdARS0hfY6n1s2OCfoJurqi+XwCEvktwJTaegY1WMrEo4xri8jFXX5sEmZ24n3Xbo44YXx3/jFDJr4yaZy1bt1sWWHq2ogk1nIK8x8aGcJnDkWZ3MUtfXgNXokndvvXnOBu7L9ayShIp+TYtG6GN/fAG6k1Izo6m2AcJ5q5QLUfaIg63Id0i5fvc4vPkFQZw/dNJiRPK/pye4pZVJ3yK6YtttQlh/IGDN5eCiY8eCK+IIUYmLrC+5DRUArOUMgkkgBbrsly+XYD8J5nUsGw==
-X-OriginatorOrg: mail.toshiba
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYWPR01MB11063.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3df42136-192b-423b-7fd0-08df5755213e
-X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 07:05:25.1040
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: f109924e-fb71-4ba0-b2cc-65dcdf6fbe4f
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: hEXEeqo/C5F8CDZTS/3DsHBLZYrxHuPfH7C2gBgIvkzHt4uchKrlf63WmRNhSRKr2BJeUfv5jxTYVbvDm/D+hBsT3xRr1yV75AC5i9TWyi3Ta799D8gyRBwCOt0zlSg1
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS7PR01MB17141
+User-Agent: Mozilla Thunderbird
+Subject: Re: [cip-dev] [PATCH] net: ravb: re-add rtnl lock in resume path
+ after merge
+To: dominique.martinet@atmark-techno.com, pavel@nabladev.com
+Cc: jan.kiszka@siemens.com, cip-dev@lists.cip-project.org,
+ Chris.Paterson2@renesas.com, nobuhiro.iwamatsu.x90@mail.toshiba,
+ claudiu.beznea.uj@bp.renesas.com
+References: <axmvFN9g9bF3Dpxk@duo.ucw.cz>
+ <20261210010727.1929136-1-dominique.martinet@atmark-techno.com>
+Content-Language: en-US
+From: claudiu beznea <claudiu.beznea@tuxon.dev>
+In-Reply-To: <20261210010727.1929136-1-dominique.martinet@atmark-techno.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Fri, 11 Dec 2026 07:05:43 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25351
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Fri, 11 Dec 2026 09:12:27 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25352
 
-SGkgR291cmF2LCANCg0KVGhhbmtzLCBJIHVuZGVyc3RhbmQgdGhhdCBzZXR0aW5nIHRoZSBUTU9V
-VCBzYXRpc2ZpZXMgdGhlIElFQyBDUiAyLjYgcmVxdWlyZW1lbnQuIA0KQXMgeW91IG1lbnRpb25l
-ZCBpdCBpcyBhbHJlYWR5IGNvbnNpZGVyZWQgaW4gdGhlIElFQyB0ZXN0IHN1aXRlLg0KDQpBbHNv
-LCB3aXRoIFRNT1VUIG5vdyByZWFkLW9ubHksIHdlIHNob3VsZCBleHBsb3JlIGhvdyB0byB0ZW1w
-b3JhcmlseSByZWR1Y2UgdGhlIHRpbWVvdXQgZHVyaW5nIHRlc3RpbmcgdG8gYXZvaWQgdGhlIGZp
-dmUtbWludXRlIHdhaXQuDQoNClJlZ2FyZGluZyB0aGUgb3RoZXIgU1NIIHNldHRpbmdzLCBJIHdv
-dWxkIHN1Z2dlc3Qga2VlcGluZyB0aGVtIGFzIGl0IHNlcnZlcyBkaWZmZXJlbnQgcHVycG9zZSwg
-d2hpY2ggaGVscHMgdG8gZGV0ZWN0IHVucmVzcG9uc2l2ZSBTU0ggY2xpZW50cy4gVGhlcmUgaXMg
-YSBzc2ggaGFyZGVuaW5nIGNvbmZpZyBmaWxlWzFdIHNvIHdlIGNhbiBtb3ZlIHRoZXNlIHNldHRp
-bmdzIHVuZGVyIHRoYXQgZmlsZS4gV2hhdCBkbyB5b3UgdGhpbms/ICANCg0KWzFdIGh0dHBzOi8v
-Z2l0bGFiLmNvbS9jaXAtcHJvamVjdC9jaXAtY29yZS9pc2FyLWNpcC1jb3JlLy0vYmxvYi9tYXN0
-ZXIvcmVjaXBlcy1jb3JlL3NlY3VyaXR5LWN1c3RvbWl6YXRpb25zL2ZpbGVzL3NzaC1oYXJkZW5p
-bmcuY29uZj9yZWZfdHlwZT1oZWFkcyANCg0KVGhhbmtzICYgUmVnYXJkcw0KU2hpdmFuYW5kIEsN
-Cg0KLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCkZyb206IEphbiBLaXN6a2EgdmlhIGNpcC1k
-ZXYgPGphbi5raXN6a2E9c2llbWVucy5jb21AbGlzdHMuY2lwLXByb2plY3Qub3JnPiANClNlbnQ6
-IEZyaWRheSwgRGVjZW1iZXIgMTEsIDIwMjYgMTI6MTQgUE0NClRvOiBHb3VyYXYgU2luZ2ggPGdv
-dXJhdnNpbmdoQHNpZW1lbnMuY29tPjsgY2lwLWRldkBsaXN0cy5jaXAtcHJvamVjdC5vcmc7IGJh
-bGFrdW1hciBhZGl0aHlhKO+8tO+8s++8qe+8sCDvvKTvvKnvvLTvvKPvvL/vvKTvvKnvvLQt77yv
-77yz77y0KSA8YWRpdGh5YS5iYWxha3VtYXIuZjMzQG1haWwudG9zaGliYT4NClN1YmplY3Q6IFJl
-OiBbY2lwLWRldl0gW2lzYXItY2lwLWNvcmVdW1JGQ11bUEFUQ0hdIHNlY3VyaXR5LWN1c3RvbWl6
-YXRpb25zOiBGaXggQ1IgMi42IHJlbW90ZSBzZXNzaW9uIGlkbGUgdGVybWluYXRpb24NCg0KW3Jl
-cG9zdCwgY29ycmVjdGluZyBBZGl0aHlhJ3MgZW1haWxdDQoNCk9uIDEwLjEyLjI2IDE0OjA5LCBK
-YW4gS2lzemthIHdyb3RlOg0KPiBPbiAxMC4xMi4yNiAxMzo1OCwgR291cmF2IFNpbmdoIHdyb3Rl
-Og0KPj4gT3BlblNTSCBDbGllbnRBbGl2ZSBwcm9iZXMgZGV0ZWN0IHVucmVzcG9uc2l2ZSBuZXR3
-b3JrIHBlZXJzIHJhdGhlciANCj4+IHRoYW4gaWRsZSB1c2VycyBhdCB0aGUgdGVybWluYWwgcHJv
-bXB0IFsxXS4gQ29uc2VxdWVudGx5LCB0aGUgDQo+PiBleGlzdGluZyBDbGllbnRBbGl2ZSBjb25m
-aWd1cmF0aW9uIGZhaWxzIHRvIHRlcm1pbmF0ZSBpZGxlIFNTSCANCj4+IHNlc3Npb25zIHdoZW4g
-dGhlIGNsaWVudCBob3N0IHJlbWFpbnMgY29ubmVjdGVkLCBsZWF2aW5nIElFQyA2MjQ0My00LTIg
-Q1IgMi42IHVuc2F0aXNmaWVkLg0KPj4NCj4+IEZpeCB0aGlzIGJ5IHJlcGxhY2luZyB0aGUgc3No
-ZCBDbGllbnRBbGl2ZSBjb25maWd1cmF0aW9uIHdpdGggYW4gDQo+PiAvZXRjL3Byb2ZpbGUuZC8g
-c2NyaXB0IHRoYXQgc2V0cyBhbmQgZXhwb3J0cyBhIHJlYWRvbmx5IFRNT1VUIGZvciANCj4+IGlu
-dGVyYWN0aXZlIFNTSCBzZXNzaW9ucy4gVGhpcyBhbGlnbnMgd2l0aCB0aGUgQ0lQIHNlY3VyaXR5
-IHRlc3QgDQo+PiBzdWl0ZSBleHBlY3RhdGlvbnMgWzJdLg0KPj4NCj4+IFsxXSBodHRwczovL2J1
-Z3ppbGxhLm1pbmRyb3Qub3JnL3Nob3dfYnVnLmNnaT9pZD0yNjI3I2M0DQo+PiBbMl0gDQo+PiBo
-dHRwczovL2dpdGxhYi5jb20vY2lwLXByb2plY3QvY2lwLXRlc3RpbmcvY2lwLXNlY3VyaXR5LXRl
-c3RzLy0vY29tbWkNCj4+IHQvMTNhNTc0MjIyNDUwMzIzOTUxYzRlYWQ4YjAyYmM4ZjNkNGIyMzFm
-NA0KPj4NCj4+IFNpZ25lZC1vZmYtYnk6IEdvdXJhdiBTaW5naCA8Z291cmF2c2luZ2hAc2llbWVu
-cy5jb20+DQo+PiAtLS0NCj4+ICAuLi4vZmlsZXMvc3NoLXJlbW90ZS1zZXNzaW9uLXRlcm0uY29u
-ZiAgICAgICAgICAgICAgICB8ICA4IC0tLS0tLS0tDQo+PiAgLi4uL2ZpbGVzL3NzaC1yZW1vdGUt
-c2Vzc2lvbi10ZXJtLnNoICAgICAgICAgICAgICAgICAgfCAxMSArKysrKysrKysrKw0KPj4gIC4u
-Li9zZWN1cml0eS1jdXN0b21pemF0aW9ucy5iYiAgICAgICAgICAgICAgICAgICAgICAgIHwgIDYg
-KysrLS0tDQo+PiAgMyBmaWxlcyBjaGFuZ2VkLCAxNCBpbnNlcnRpb25zKCspLCAxMSBkZWxldGlv
-bnMoLSkgIGRlbGV0ZSBtb2RlIA0KPj4gMTAwNjQ0IA0KPj4gcmVjaXBlcy1jb3JlL3NlY3VyaXR5
-LWN1c3RvbWl6YXRpb25zL2ZpbGVzL3NzaC1yZW1vdGUtc2Vzc2lvbi10ZXJtLmNvDQo+PiBuZiAg
-Y3JlYXRlIG1vZGUgMTAwNjQ0IA0KPj4gcmVjaXBlcy1jb3JlL3NlY3VyaXR5LWN1c3RvbWl6YXRp
-b25zL2ZpbGVzL3NzaC1yZW1vdGUtc2Vzc2lvbi10ZXJtLnNoDQo+Pg0KPj4gZGlmZiAtLWdpdCAN
-Cj4+IGEvcmVjaXBlcy1jb3JlL3NlY3VyaXR5LWN1c3RvbWl6YXRpb25zL2ZpbGVzL3NzaC1yZW1v
-dGUtc2Vzc2lvbi10ZXJtLg0KPj4gY29uZiANCj4+IGIvcmVjaXBlcy1jb3JlL3NlY3VyaXR5LWN1
-c3RvbWl6YXRpb25zL2ZpbGVzL3NzaC1yZW1vdGUtc2Vzc2lvbi10ZXJtLg0KPj4gY29uZg0KPj4g
-ZGVsZXRlZCBmaWxlIG1vZGUgMTAwNjQ0DQo+PiBpbmRleCAxNzFlYTliLi4wMDAwMDAwDQo+PiAt
-LS0gDQo+PiBhL3JlY2lwZXMtY29yZS9zZWN1cml0eS1jdXN0b21pemF0aW9ucy9maWxlcy9zc2gt
-cmVtb3RlLXNlc3Npb24tdGVybS4NCj4+IGNvbmYNCj4+ICsrKyAvZGV2L251bGwNCj4+IEBAIC0x
-LDggKzAsMCBAQA0KPj4gLSMNCj4+IC0jIFNQRFgtTGljZW5zZS1JZGVudGlmaWVyOiBNSVQNCj4+
-IC0jDQo+PiAtIyBDUjIuNjogUmVtb3RlIHNlc3Npb24gdGVybWluYXRpb24NCj4+IC0jIFRlcm1p
-bmF0ZSByZW1vdGUgc2Vzc2lvbiBhZnRlciBpbmFjdGl2ZSB0aW1lIHBlcmlvZA0KPj4gLQ0KPj4g
-LUNsaWVudEFsaXZlSW50ZXJ2YWwgMTIwDQo+PiAtQ2xpZW50QWxpdmVDb3VudE1heCAwDQo+PiBk
-aWZmIC0tZ2l0IA0KPj4gYS9yZWNpcGVzLWNvcmUvc2VjdXJpdHktY3VzdG9taXphdGlvbnMvZmls
-ZXMvc3NoLXJlbW90ZS1zZXNzaW9uLXRlcm0uDQo+PiBzaCANCj4+IGIvcmVjaXBlcy1jb3JlL3Nl
-Y3VyaXR5LWN1c3RvbWl6YXRpb25zL2ZpbGVzL3NzaC1yZW1vdGUtc2Vzc2lvbi10ZXJtLg0KPj4g
-c2gNCj4+IG5ldyBmaWxlIG1vZGUgMTAwNjQ0DQo+PiBpbmRleCAwMDAwMDAwLi41NjZmMjM3DQo+
-PiAtLS0gL2Rldi9udWxsDQo+PiArKysgYi9yZWNpcGVzLWNvcmUvc2VjdXJpdHktY3VzdG9taXph
-dGlvbnMvZmlsZXMvc3NoLXJlbW90ZS1zZXNzaW9uLXQNCj4+ICsrKyBlcm0uc2gNCj4+IEBAIC0w
-LDAgKzEsMTEgQEANCj4+ICsjDQo+PiArIyBTUERYLUxpY2Vuc2UtSWRlbnRpZmllcjogTUlUDQo+
-PiArIw0KPj4gKyMgQ1IyLjY6IFJlbW90ZSBzZXNzaW9uIHRlcm1pbmF0aW9uDQo+PiArIyBUZXJt
-aW5hdGUgaWRsZSBpbnRlcmFjdGl2ZSBTU0ggc2Vzc2lvbnMgYWZ0ZXIgaW5hY3RpdmUgcGVyaW9k
-Lg0KPj4gKw0KPj4gK2lmIFsgLW4gIiR7QkFTSF9WRVJTSU9OOi19IiBdICYmIFsgLW4gIiR7U1NI
-X1RUWTotfSIgXTsgdGhlbg0KPiANCj4gVGhpcyBpcyBsaW1pdGluZyB0byBiYXNoIHNlc3Npb25z
-LCByaWdodD8gVE1PVVQgaXMgYmFzaC1vbmx5PyBUaGVuIA0KPiB3aGF0IGRvIHdlIGRvIGZvciBk
-YXNoIHNoZWxscz8NCj4gDQo+PiArICAgIFRNT1VUPSIke1RNT1VUOi0zMDB9Ig0KPj4gKyAgICBy
-ZWFkb25seSBUTU9VVA0KPj4gKyAgICBleHBvcnQgVE1PVVQNCj4+ICtmaQ0KPj4gZGlmZiAtLWdp
-dCANCj4+IGEvcmVjaXBlcy1jb3JlL3NlY3VyaXR5LWN1c3RvbWl6YXRpb25zL3NlY3VyaXR5LWN1
-c3RvbWl6YXRpb25zLmJiIA0KPj4gYi9yZWNpcGVzLWNvcmUvc2VjdXJpdHktY3VzdG9taXphdGlv
-bnMvc2VjdXJpdHktY3VzdG9taXphdGlvbnMuYmINCj4+IGluZGV4IGU1ODU1YTQuLjY4YzA2YTQg
-MTAwNjQ0DQo+PiAtLS0gYS9yZWNpcGVzLWNvcmUvc2VjdXJpdHktY3VzdG9taXphdGlvbnMvc2Vj
-dXJpdHktY3VzdG9taXphdGlvbnMuYmINCj4+ICsrKyBiL3JlY2lwZXMtY29yZS9zZWN1cml0eS1j
-dXN0b21pemF0aW9ucy9zZWN1cml0eS1jdXN0b21pemF0aW9ucy5iYg0KPj4gQEAgLTE2LDcgKzE2
-LDcgQEAgTUFJTlRBSU5FUiA9ICJjaXAtZGV2IDxjaXAtZGV2QGxpc3RzLmNpcC1wcm9qZWN0Lm9y
-Zz4iDQo+PiAgREVTQ1JJUFRJT04gPSAiQ0lQIFNlY3VyaXR5IGNvbmZpZ3VyYXRpb24gZm9yIElF
-QzYyNDQzLTQtMiBldmFsdWF0aW9uIg0KPj4NCj4+ICBTUkNfVVJJID0gImZpbGU6Ly9wb3N0aW5z
-dCBcDQo+PiAtICAgICAgICAgICBmaWxlOi8vc3NoLXJlbW90ZS1zZXNzaW9uLXRlcm0uY29uZiBc
-DQo+PiArICAgICAgICAgICBmaWxlOi8vc3NoLXJlbW90ZS1zZXNzaW9uLXRlcm0uc2ggXA0KPj4g
-ICAgICAgICAgICAgZmlsZTovL3NzaC1wYW0tcmVtb3RlLmNvbmYgXA0KPj4gICAgICAgICAgICAg
-ZmlsZTovL3NzaC1oYXJkZW5pbmcuY29uZiINCj4+DQo+PiBAQCAtMzEsOSArMzEsOSBAQCBERUJJ
-QU5fREVQRU5EUzphcHBlbmQgPSAiLCBsaWJwYW0tcGFzc3dkcWMgfCBsaWJwYW0tY3JhY2tsaWIi
-DQo+PiAgIyBBcHBlbmQgc3lzdGVtZCBQQU0gcGFja2FnZSB0byBsaW1pdCBjb25jdXJyZW50IHNl
-c3Npb25zIGluIERlYmlhbiANCj4+IHRyaXhpZSAgREVCSUFOX0RFUEVORFM6YXBwZW5kOnRyaXhp
-ZSA9ICIsIGxpYnBhbS1zeXN0ZW1kIg0KPj4NCj4+IC1kb19pbnN0YWxsW2NsZWFuZGlyc10gKz0g
-IiR7RH0vZXRjL3NzaC9zc2hkX2NvbmZpZy5kLyINCj4+ICtkb19pbnN0YWxsW2NsZWFuZGlyc10g
-Kz0gIiR7RH0vZXRjL3NzaC9zc2hkX2NvbmZpZy5kLyAke0R9L2V0Yy9wcm9maWxlLmQvIg0KPj4g
-IGRvX2luc3RhbGwgKCkgew0KPj4gLSAgICBpbnN0YWxsIC1tIDYwMCAke1dPUktESVJ9L3NzaC1y
-ZW1vdGUtc2Vzc2lvbi10ZXJtLmNvbmYgJHtEfS9ldGMvc3NoL3NzaGRfY29uZmlnLmQvDQo+PiAr
-ICAgIGluc3RhbGwgLW0gNjQ0ICR7V09SS0RJUn0vc3NoLXJlbW90ZS1zZXNzaW9uLXRlcm0uc2gg
-DQo+PiArICR7RH0vZXRjL3Byb2ZpbGUuZC8NCj4+ICAgICAgaW5zdGFsbCAtbSA2MDAgJHtXT1JL
-RElSfS9zc2gtcGFtLXJlbW90ZS5jb25mICR7RH0vZXRjL3NzaC9zc2hkX2NvbmZpZy5kLw0KPj4g
-ICAgICBpbnN0YWxsIC1tIDYwMCAke1dPUktESVJ9L3NzaC1oYXJkZW5pbmcuY29uZiANCj4+ICR7
-RH0vZXRjL3NzaC9zc2hkX2NvbmZpZy5kLyAgfQ0KPj4gLS0NCj4+IDIuMzkuNQ0KPj4NCj4gDQo+
-IEphbg0KPiANCg0KLS0NClNpZW1lbnMgQUcsIEZvdW5kYXRpb25hbCBUZWNobm9sb2dpZXMNCkxp
-bnV4IEV4cGVydCBDZW50ZXINCg==
+Hi, Dominique,
 
+On 12/10/26 03:07, Dominique Martinet via cip-dev wrote:
+> 5.10 stable commit f1ea5e4370ee ("net: ravb: Fix missing rtnl lock in
+> suspend/resume path") added the rtnl lock in both suspend and resume
+> path around wol enabled code and ravb_open/close
+> 
+> OTOH cip merge 47dfbea3b237 ("Merge tag 'v5.10.276' into
+> linux-5.10.y-cip") only added the suspend path locks,
+> this adds the resume path lock.
+> 
+> Signed-off-by: Dominique Martinet <dominique.martinet@atmark-techno.com>
+> ---
+> Hi Pavel,
+> 
+> Pavel Machek via cip-dev wrote on Wed, Dec 09, 2026 at 08:42:12PM +0100:
+>> Note that this is start of self-maintainance. There were rejects in
+>> ravb_suspend/ravb_resume. I believe I solved them right, but someone
+>> should double-check.
+> 
+> I believe we should also add rtnl_lock in ravb_resume() as was done in
+> 5.10.276 commit f1ea5e4370ee ("net: ravb: Fix missing rtnl lock in
+> suspend/resume path")
+> 
+> Since the tag is already out I sent a patch, I'm not sure what's
+> appropriate here?
+> (How do you coordinate reviews for cip branches, there's no -rc?)
+> 
+> (I don't use this driver so this is absolutely not tested, but I did
+> check it builds with COMPILE_TEST=y)
+> 
+>   drivers/net/ethernet/renesas/ravb_main.c | 10 ++++++++--
+>   1 file changed, 8 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
+> index 681e4c4a5463..5ba7f294d257 100644
+> --- a/drivers/net/ethernet/renesas/ravb_main.c
+> +++ b/drivers/net/ethernet/renesas/ravb_main.c
+> @@ -3201,18 +3201,24 @@ static int __maybe_unused ravb_resume(struct device *dev)
+
+Suspend path need to be adjusted as well. However, I see the LTS patch reached 
+5.10 CIP as commit f1ea5e4370ee ("net: ravb: Fix missing rtnl lock in 
+suspend/resume path") with the adjustments to ravb_resume() as well. All should 
+be good now.
+
+Thank you,
+Claudiu
