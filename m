@@ -1,47 +1,46 @@
-Received: from AM0PR02CU008.outbound.protection.outlook.com (AM0PR02CU008.outbound.protection.outlook.com [52.101.72.71])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.6659.1796971973300838589
+Received: from AM0PR02CU008.outbound.protection.outlook.com (AM0PR02CU008.outbound.protection.outlook.com [52.101.72.50])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.6687.1796972277914467899
  for <cip-dev@lists.cip-project.org>;
- Thu, 10 Dec 2026 22:52:53 -0800
+ Thu, 10 Dec 2026 22:57:58 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@siemens.com header.s=selector2 header.b=Ksl7hH2w;
- spf=pass (domain: siemens.com, ip: 52.101.72.71, mailfrom: jan.kiszka@siemens.com)
+ dkim=pass header.i=@siemens.com header.s=selector2 header.b=w6PTw8zt;
+ spf=pass (domain: siemens.com, ip: 52.101.72.50, mailfrom: jan.kiszka@siemens.com)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mHKRU6pweCN2m6MuG+89YyCDrTxyiKQtGV/rBTi5Zlsjn0RMmrButCQlbx6dts3gX+JIkyXE1VPaUoRu2Jw+dSriNvQy9TXB9m9LTIT9QjGcIbgffXI28Eyxg40gaXl2X5JkcvcWClSu3dmfPPsZZ2D7dvxzQL5J3eXarccvJKZs9W2Lk9KUTUpt2kmbJfRSkAEDKm8B6jGOFebE83J18CSCbneTv/CXniSCjsbOeWXm9dA4IpzrDqP6njTo1YbvhtI8PxdoTxLiNXxYJuz4x4633vrr4sn/SfH+QizQOCQtmYDzzIBBsSyLPE3BwZMLIoBSwjJh+NQn7nuxviyJ9w==
+ b=K9f7bXHJkxbdZLUEzDkuyOWK1tT/R/z5NXa3VDiVX2+832bBIvSxIG5BBoMMwg230PMwspdJ/rreCqxitnrE0qf5JkYsDbFSdYIKp6RGJ5RNaNoWnp0C7bvob2g/wnCT2NRkGjT/0RgjuR56lStL7yOdpj3Vf0J+QHdzWimLax9sF0M8pnt0+Wd3ExniudSrYXfYFsU8Rjb6J+T4K0snKfLCNB09OOS7Z8XGx6eWwvz2fGurCANNVAgMlC0lOxagbbRn8IsZoIKKu3TTZVrjDCiv9tyWw9Z7ovfXJi2Vqkz47osmmmJifD+rPWzcMwjRk11u1uF7xvNSVqNvnw3qcw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yMZyaX0/9HldVpT9T6k2YOoSqWebv+RiQr1GDbCR3oo=;
- b=cHxVR3xezDY+B6IhSngr/m396tkyng/mNUJvx23in4Mse/0hZfQNhbl/v04w0v24SDDZ4Cw/XBRmzasM+QkBK4LKlVhdkWRauyqKp5TmPHByAYGYIP9rV3EBHw25CwEfRNyvyVubLvL2bYzo0fzQ+LuTlhKa1KzP6klRi+ZSKGPZJbqSRijvitZXd18melziGE9LcjMbFt+fWAmh1ISptMRK3hQUjwcjW/VRh4kpkxplmP+E/a1q7qWmBmB3I+/MfyIzslfX3cxJMjtnJC6DpyNYr4ZSqUge2hI10vKopFC0SliQHlHN4GM18ao2HTfkymsHj0+qd3GlTZ26KnSpAA==
+ bh=odvLXY+Ap/jTpS3/wXtMsI78GdkGUWKFCT2sGVhpYfw=;
+ b=DHCLhl36khJz7/ty55lgzwZPoxghlWGFQxmDpSDLF3KhMlVcepNjFlkVunB6Vi45vMfE8I7UDM31y+/BtfQzA6fCxXYn9HOf2GgLpJ1rOSOcWcvhiT+wekBxWHOYeqiYyoWhbFZtZQYSAZBl65plne/+MlmxtN6LcLwCzVUaWExunxLvltspWkTWf94yKiPqmtOnMVUeapOCMleuLPmwBRnN5ejYBSLQevp5z6OVMQFQr1D6UNSQS54YhYfmOIuyJg8cgGJQLXzSFfgI/4KgO0SysR914fi62Y/pGR5E0s0YRRHZjbfZif2gOVH/pBn3eZjjstcvaKgaWlIs0Krbvg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
  dkim=pass header.d=siemens.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=yMZyaX0/9HldVpT9T6k2YOoSqWebv+RiQr1GDbCR3oo=;
- b=Ksl7hH2wAhLEFk7LpxSFpaV83UR7DdqBYyGGBwvot8ijN0wi+wdKkr7l/6yCibKFzBI9Zd8vmj8GtDxXeC6otWUoyq285XHbegnaRGdeGf2mbWyUlEUSxvQhBOX9jXgQPOBfpPTCYFlVvi6py+tUG1ITog8LN6ArnYG4LC4wL34kcDXgFerv0vEHUc3GGj9tJHQLtwcydTYpC5KnwUalAnjrp/6Z8gBrVsDeoPPdIvDArQUfJTdLslSxWllxVkf00AfSLgCznYypkQnuXXuWc2axvCIjR6N956LXvC3+W0iDggq8G1kLt5IF5ljIIQL937xz9aEsOjWQOReJv2uvyg==
+ bh=odvLXY+Ap/jTpS3/wXtMsI78GdkGUWKFCT2sGVhpYfw=;
+ b=w6PTw8zt8xIR9+K6/dYn0crDJunDDtLhZFoAx4mggonTZ3vKaJgDy/1lCx4tl9nD+JnH0P69Y1RS8WtaRY7UvFEn2txqwkAoiDVGoU2B6GVhqiTQlFH0UiQapYrM3y3chzIksmGlmW5uKkIjfNS2n6msMuwRL2ribJuBkGOK7ApVKeyFkGELI8cesO1ZUYRPvkyKalHHT2QTXjXAFrgQKCRfweBoGa46hyBtUd8r3KhAdTtXIh5xAxCPE0uBPA5Lw1/MpmmX+JlYxVXqgyOPrNUp8iVV0xPkH/H1u7jQXIQLUiVcNjIQT+ee/gGIZjxV8dooWL06dCyrHj3sEjMTEA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=siemens.com;
 Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:785::10) by VE1PR10MB3821.EURPRD10.PROD.OUTLOOK.COM with HTTP
- via P2P; Fri, 11 Dec 2026 06:52:46 +0000
+ (2603:10a6:20b:785::10) by PA2PR10MB8785.EURPRD10.PROD.OUTLOOK.COM with HTTP
+ via P2P; Fri, 11 Dec 2026 06:57:54 +0000
 Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::fbce:789a:27cf:d1e]) by AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::fbce:789a:27cf:d1e%5]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 06:52:46 +0000
-Message-ID: <df14d901-04b2-4486-a019-c4d1eb399dab@siemens.com>
-Date: Fri, 11 Dec 2026 07:52:45 +0100
+ 06:57:54 +0000
+Message-ID: <9b73ac34-5ca4-46f7-b39a-a0a310315c20@siemens.com>
+Date: Fri, 11 Dec 2026 07:57:52 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [cip-dev][isar-cip-core][PATCH v2 01/10] ci: deploy zstd
- compressed wic images
+Subject: Re: [cip-dev][isar-cip-core][PATCH v2 03/10] ci: make the lavacli
+ image tag configurable
 To: Quirin Gylstorff <quirin.gylstorff@siemens.com>,
  cip-dev@lists.cip-project.org
-CC: chris.paterson2@renesas.com, nobuhiro.iwamatsu.x90@mail.toshiba
+Cc: chris.paterson2@renesas.com, nobuhiro.iwamatsu.x90@mail.toshiba
 References: <20261201141553.379881-1-quirin.gylstorff@siemens.com>
- <20261201141553.379881-2-quirin.gylstorff@siemens.com>
- <fece0fac-f391-4007-8e11-0605072559ab@siemens.com>
- <f8c33072-3e09-45c3-ac82-e4ad30bb7dd7@siemens.com>
- <2e585d52-df13-455a-af06-7bdec9a27a1d@siemens.com>
+ <20261201141553.379881-4-quirin.gylstorff@siemens.com>
+ <036cc1e4-8885-4526-aa9d-b497b3675e49@siemens.com>
+ <c72b8883-fde6-4f9e-9909-17c98870adea@siemens.com>
 From: Jan Kiszka <jan.kiszka@siemens.com>
 Content-Language: en-US
 Autocrypt: addr=jan.kiszka@siemens.com; keydata=
@@ -87,139 +86,105 @@ Autocrypt: addr=jan.kiszka@siemens.com; keydata=
  qH4kDzsqKX8zzTzfAWFxrkXA/kFpR3JsMzNmvextkN2kOLCCHkym0zz5Y3vxaYtbXG2wTrqJ
  8WpkWIE8STUhQa9AkezgucXN7r6uSrzW8IQXxBInZwFIyBgM0f/fzyNqzThFT15QMrYUqhhW
  ZffO4PeNJOUYfXdH13A6rbU0y6xE7Okuoa01EqNi9yqyLA8gPgg/DhOpGtK8KokCsdYsTbk=
-In-Reply-To: <2e585d52-df13-455a-af06-7bdec9a27a1d@siemens.com>
+In-Reply-To: <c72b8883-fde6-4f9e-9909-17c98870adea@siemens.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: FR5P281CA0027.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:f1::7) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0132.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:b9::10) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  (2603:10a6:20b:785::10)
 Return-Path: jan.kiszka@siemens.com
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|VE1PR10MB3821:EE_
+X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|PA2PR10MB8785:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 647e90aa-d6c9-4b20-976a-b0cbb90b6aa2
-request-id: c1afdeba-f541-45bc-a7aa-08df57535d2a
-X-MS-Office365-Filtering-Correlation-Id: c1afdeba-f541-45bc-a7aa-08df57535d2a
+client-request-id: 8f007fda-3f54-477d-b6c3-209088d5be26
+request-id: fd0e404d-184a-40ff-6542-08df5754144e
+X-MS-Office365-Filtering-Correlation-Id: fd0e404d-184a-40ff-6542-08df5754144e
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|56012099006|11063799006|4143699003|6133799003|261009223027099003|3023799007|55112099003|18002099003|22082099003|261021121427099003|261022105027099003|261022075727099003|261102123227099003|261028144727099003|10067099003|261022115727099003|261021123027099003|261026121527099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: jO8UWpzM75a45FaPKk6oQMWcqsjSmVbsFj0Sn/+gJ38GeKABL2yZdC7BCqzzybIgtVFXlzYBSgq5jzKgIiX5sgj47gbXTn5+UpJn9IJTZomxda0tUMC7hMrrv19FTW/wwmxqviPcCVNTTIKBydvt1fEDEze7ZfbXJzZ8EuIU/hvJg+Aor/ZNi/IU/z+hvgA2FjRXiExUElrw36Ku9OzIvdGNPKiEBWPsL/Ai2d8fQ/uzmV2VtxKGy5ShtqOezZBLjy5ejFK6xo0I2up0G8Z76444lIZ4/IYaqpZKkcM7vbITHpP3lD5Khgih9Bh6NA83O3UZRq6d2IEVu7u0yw1p8ecFiDi+JhZv5JV+bhcwI2SrhXuFvvHDueJW+v0PCseiB/Jq45qyNNIGmgvXL1lOJS6t7nl61A8EIRJ8r+plHMH02xorJTtwOoqGIymsthml86upJPLZAmqUtzzdZ9REYc/CQnIgRNwJzw/OqK5ebxzuWnqYQj4VtPwE4/k3FlYgKkYVj3Z0mE5psyw3lbD9panEW5iyoVchBzgO/vJd4cax88YINDA1JNJRJd5lbQD9YKD633sFPLpJvSIc44uIaI0Y9Abu1q5TDnqI57+Y+w5Xy4/mj4nwS6IW39VyGECC
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(56012099006)(11063799006)(4143699003)(6133799003)(261009223027099003)(3023799007)(55112099003)(18002099003)(22082099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102123227099003)(261028144727099003)(10067099003)(261022115727099003)(261021123027099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|56012099006|4143699003|11063799006|6133799003|55112099003|18002099003|22082099003|261022115727099003|10067099003|261028144727099003|261022075727099003|261021121427099003|261022105027099003|261026140227099003|261026121527099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info: +HE0YGR5zYOLQi5t+h7N2m3NQ+LewXHjfZzCCVg+nsoeK6frLs1WuDLxh6VgI1SAVPWMeQ+UOQgpAfEI+25LwW4y6wSDIXF48PcaFj0XTpfrXkcvLcZDFkwVnG/iXWGPME5GIGWtYrjDgc6GoEJtn8rYOLElUMQFTgRVFZ604GItONmIDXCivMzENFJrW5tY378UU6zVTB3aSAi7Ut1laL4HAfNAdgfr6/7d9C9Rw0fK9VOzB5d7VRXzwlkozp6e7TRX+UdroDbSZdeZcULDDcZJaVAcDyHwuBtI0aDC5B80/TbEi5kQfw42QIJ3N7z90t2r0EsgDJy69uRkzYAEFSvzanAM59b6oIxVlmX6D+eTOowoHqlqi7LuVoTzRNp+z31wo/I6/miKQ1bKcZ/eo/xAhNgP7T8mnj6TD5PB6G3klbA0epRRpvzCUFVjofdGRM1dc3/d86uMujm3TQJFT1QmL1Y72V35s4DaX3Xh3kx/K7boJkmTzMGWKi1z34VPJOAEOQHOjRjSMFQQ9SmjuKnJ6EBWMq+QnIhI+uCfytJkBwnAidmsm4jX1xMn33LtRW4qwNLubhEm85RJuWp1VrvieyNo0Ft5tdlB/aYNzq0amxVjqdEB9AJMNX9CmxGC1Mtr/ovPIdpmD08NOZfYGkdrmOl8IxdK5SOfE3lluAA=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(56012099006)(4143699003)(11063799006)(6133799003)(55112099003)(18002099003)(22082099003)(261022115727099003)(10067099003)(261028144727099003)(261022075727099003)(261021121427099003)(261022105027099003)(261026140227099003)(261026121527099003)(261102123227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ODeayjDJq/hjY31ZD9Z7+imNjNzhPtUchAEfPG+NF9osZsxQ9Ed4aKPXXdhT?=
- =?us-ascii?Q?aeQlz4S3mj1vHTN/EZ2pcm8pTCbD4Up7q3oPM251MOsFCvGHEQoOlbgeG2l3?=
- =?us-ascii?Q?RWZAkCqTZKMYQ6itGd+eT1iPA488tz+7EW7YyyLvDMg3UbhGinTFKM3i57hA?=
- =?us-ascii?Q?F/MKJ/dg6zF1UKUqvcVqKj/5zyhRh/Ur/dmdi5psVBt9Dd4PnvKtWjMfbEjl?=
- =?us-ascii?Q?hIADot+igqLf/HY2ri9csIPs0hHJcep8MUTPUXXfH0fPKize3wA6PNIqK0zL?=
- =?us-ascii?Q?R+RZUQxnCl9/ae84ZMDS7NUlGA+v6d1tsU/Xnu86LBtLVAiBVRa63sb5gQc9?=
- =?us-ascii?Q?jIjMrAQq9I1iWDNEU+gM54bBTRpQ9lC1vayrC/Zj4frHveGYBjPb7y3GOlWw?=
- =?us-ascii?Q?7Uf/qp/MdQ3kr5L89f1VXMKXCZ1E8Z/sgJZ1E9hyqaSBLM5zSClHKtD2GKEP?=
- =?us-ascii?Q?quURKUJ8Ac/h5wGaxJZOzQX1fn7JPxT+lwLqNkYTWwOy3ASZCJlMMjCzW+lC?=
- =?us-ascii?Q?j1aWLdCk3rxBtrWe44vaskiShfPx5yKa6GklmBBacqwLjFbXCOAvc6c1Ksm6?=
- =?us-ascii?Q?LOfo+oAWIwrudrsrWVYMnWbWENHjldZs//rDpyREmjpACh1JeZA3YX2n38Tr?=
- =?us-ascii?Q?32vOvkWDya6mKxcWBlwH1msxgYj90UDlVB512wrLUWo96nwJGZYTBWVYthol?=
- =?us-ascii?Q?wnsKBt3UidxktJX7QCF7f17HTiK+bj4hcBHNawIDmVBtosHN++sGYA8hk6+9?=
- =?us-ascii?Q?OWJwSiOfHCs7Edm6Pb1DzgiqLLREY2Er+PWxqgLm0F8zG3xMwhn/Gg8wyxQr?=
- =?us-ascii?Q?0C/ZtRIBs9WyoQh9XvkPPfUG6cAhuac6scLrBOZit8INgqatPz7ILgaF+y5N?=
- =?us-ascii?Q?5++BPJtaouwKUcmdf7wCudZGw4IUkqGkLs0cMBXQBO+68Ub8tLiyB6V8zRT2?=
- =?us-ascii?Q?yeG/rOCGYmPviI8XpfM/hzvjypvd8MCcbThOkZ47PWxZQmsqgjtjuJPIVEyF?=
- =?us-ascii?Q?YlJSjWjufbwGZM6UamXChzgWUViV4RYLNeE71te/GZ7qc1U2K3v+d0fz2fYk?=
- =?us-ascii?Q?HKp+1ZKGsPS5dBjpo6DHZXDJH3FEQiPVLMO1/u/wrRGPFBw5pmW/nGyoNJl1?=
- =?us-ascii?Q?RoZwzymM3Gy65aE4hB2F5Y6jGGFyo5q+loMV3xOZLV7Jeg/WaRPKrfeDDLtE?=
- =?us-ascii?Q?5AcTjHlPA+JgDIJhqeBz/ARf1NTT4UDH/mBcgzq2JG4qfTasgW7f5UsiwOts?=
- =?us-ascii?Q?2sZ92BvwhM2DkBdqyRA+aQWL/AFT/ornOhylrgwbvrl5OTLCGI4WUbHNuN6x?=
- =?us-ascii?Q?KMROiafBKUI4MlW8qR2p2JFxw0Qv7nnneLe95fZ5/FcqKTRM+kImAzIUOsAU?=
- =?us-ascii?Q?HkmOb+KXbyjMv7DYnXFIR4Doy7QimmYfDBcNzIG7+PnghYxq+so9HNQ0hkdo?=
- =?us-ascii?Q?y+QaPdpu/AvCx5SEf81cCIJyj/UJymN5mEcqtboE3LQ1pOti2+lPgklwfk92?=
- =?us-ascii?Q?IyQ+Nsqj+NRCWeIu1L+NLt/p2rHIHIfeEtDdPEh64Kroy5h8hxZvKWDdLXLv?=
- =?us-ascii?Q?kx2XoVqe/HIED36yjPvwXxWjF+ivSvihP1Mze+2FW10QW8RaaJ0NOwNo8FJx?=
- =?us-ascii?Q?/VABHJmSX56N3qr7t7qyTHPF8jFPzPEKBAotQrDv/4rR1oAKY/pd4gI3kfy6?=
- =?us-ascii?Q?p8dhSb4HLCpzeUWiQ5LZhj6xbHWHapw7I7XbxLxdGccRgKBt0i86P2ijwPcv?=
- =?us-ascii?Q?ixtj82ZxtQ=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Q1dobUI4blhuN0VrNktqa3dzeFUvNmNNUFRzRlEzSWRlN0d4NVpHNk9SYUNG?=
+ =?utf-8?B?SGVhYVJaejRRNXdRVlY4aWE1VnY4MjNmOUdOWDJZVHJIbS95cUlhY3dJV09Q?=
+ =?utf-8?B?bG1qRlFiL2VNYVE4ZThoL1FZRzF3UE1HSEllQUZ0STZUWlJvbnRQTkVPTGhD?=
+ =?utf-8?B?TnZuNDhSVXh3NWxkQmJkaHd6cUs3UUZPT1pZZXl1ZWswNjROdGlYdklDS1oz?=
+ =?utf-8?B?bndFZjhZa3Z1YmxrTmI2Y3lKMUhveFN0WTJHRDF2V3pHVkpmU1g5USs5Y1Z3?=
+ =?utf-8?B?QmFRclZCUlBWMnVZWWFVUFAvWlRhZ1J5MlVKT3c5Ym04VkRTWnFKTGVXaXNv?=
+ =?utf-8?B?ZUtncy9EbUF1UG5xdkdIVE1LOE5wbnhJdEVpT0Y1UDRidXo2RWlVRUlQQnVG?=
+ =?utf-8?B?S3QyNE8vdVRpUm9mYjV6Q1lUNUZnbkNCcnZYUERBQTdQZDJDakNMUW1rL1VD?=
+ =?utf-8?B?OWMxNTdrOXoza0Y2NTVOZDVmMnVCOGw0ZWIzZ0x5VTVNUUxIeVcvQTlhSG9p?=
+ =?utf-8?B?eGV3ckdDVmMrVFJVaHYzdFZwMVQyZ0RZR2hkZ3VtOVlvb2VSUDArRUtFVXl2?=
+ =?utf-8?B?ZDVXdW9WN2hyc1dlV2VtNFFRbTVPTkN6S2hhdEd1UHJNN1hFcm0wVnRzY0Fu?=
+ =?utf-8?B?ZUJOMkdOWkI3VjlXVU5vS1ZKMCtQNFhMRm9QUXo2NFBhOS82YWlUV0EraXl5?=
+ =?utf-8?B?L1hhRHN1SU9LcjdMOGd6b1FIWmdkZjlkK3RSTDUzekhBMHY4WmcvbEJTTVJY?=
+ =?utf-8?B?NERMQWVuY29sdFgxZGs0Y2cvWG95SGZIWk01czhKVVg0Qzd2aHJXM2JYVVBJ?=
+ =?utf-8?B?YVl6UXgrNVFXcXZUekFGblQzdzNUdDJrRHpBMzhkVkRQUW4zK1lqVzVaS0M0?=
+ =?utf-8?B?YWVCdjIvVVNHNVZ1dVV4MFFJMnNkTGZ4NGFrL2svUVFnSWlJQnJjK3g3b29O?=
+ =?utf-8?B?cFhaeE5pblZidURDeldtSkIyNzVzYWdsanFzRzRsTFNvVnR2NWp1VVZUcllF?=
+ =?utf-8?B?aW0zMWNtaTNlTDA5Tnh4eExLZkpMbFlnaGxEV0tIYUFqL2pPN0JrbllmZHU0?=
+ =?utf-8?B?S1M5eUM3RFdvQlhmVG5NR3VNbDBjSDhnNkZSd0lvZ1J5NzlMTWZwYVk5MnJW?=
+ =?utf-8?B?OVBVL255SlNkTkJxbGF6M1RyTFN1QXg2dUhucERsOTJpTXl6NG5VVTlnU2dY?=
+ =?utf-8?B?MU9HZHRNSmRyc2xXTlRNTk9Zczh1ZTZnSVM0VVVZTnlYYUs5WmVDUG8vWE1s?=
+ =?utf-8?B?T0NxbWF4dkxHbFFSN3UvSTl4bnNiSTZNYXpUb1NyVHhwdGZFQ0tIdC9uOGZt?=
+ =?utf-8?B?Qms3WncwUkhoelEwaVhEdTRZVS9GU3M1OSs1cW1HZEE3R0lBY25SaTREcFdz?=
+ =?utf-8?B?WXdVblAySGdVaDFZZUtnd1NtcnhJYkM0TVBrbC9LVm51azlNZitCNFBhdm5W?=
+ =?utf-8?B?dGlQN2Jqbm0zYXgrcWdpZmRTRFVEeEpkK2g1WU0rSElnSGEzeWx6amVjTGtO?=
+ =?utf-8?B?Y1VhdG5jOWtrS252aW9xZmtENFpXbDhudXYxUjJRTWZaQm9iY2kxZzEvYUVl?=
+ =?utf-8?B?OENkdkF3UWR5R3JoaWNTNDB4bVBoNUJJc3pmdFNIdGhsVHJVb2lKeDhTRDJH?=
+ =?utf-8?B?ZkU1V0dRQm9HK2xyUmFFQ0ZsajdDelU5V0NyMWhNMklzT2VRZTRLak1JTHNZ?=
+ =?utf-8?B?V3o2TEFMT2gzaGRiVHdlZkF6SnhFa0RiSmg4VWZSbVFKNEtkbmI3bW8zbTVl?=
+ =?utf-8?B?eTJDTm5SNVJlbUthYlN4cHQ3SlhrRGZmMHQyREVGODlrOGl1R3RoY2Q3UFVX?=
+ =?utf-8?B?OVkxZjlTeW0wQWRObmFJcTlDaDBVbXp4OFJ3UllKQ2IyWVJxRWwrWjBZNk9a?=
+ =?utf-8?B?M2QxRFVOcW1GRGxRWDF6ZEZab3pmdE9JZDhYVjZRTjRlRW5xZTlSSlVwNkZW?=
+ =?utf-8?B?aUFuWll5MmpJYitkR2Q0ejVjVEdaN2YyQkdFRzB1ZWFSYkM4NEFLbVM3ZXVB?=
+ =?utf-8?B?UjYyeWMzdm5kbURQL2xtQ0ZJVitEcXhmL0V2d1RwTmxJR3cwMmZwRGQzcThs?=
+ =?utf-8?B?VGV1QXYwVlE0ZEVkcVIvM3IzRnh2aGxKdHFvNFptVzhVN0VrNndCMjJpRUhq?=
+ =?utf-8?B?cFNiVDRLSnJQYXRZajZ0Mi80RURrZUs0dEltNHRvNDlVR0crY0ZoVzBMc1Zm?=
+ =?utf-8?B?Lzg0TWEwZGxlZ0xVUzBFUDk4dGJOZ3BoaDhvZ0NrNXBxQ2JMSDV6TzdrSEQ4?=
+ =?utf-8?B?WkNCUE8vd1NpOHBwVWhpSVRJZERpTlg3Y1ppSXVlWW8wMFZ0THBoMFZ3VnFM?=
+ =?utf-8?B?OVBMd282WDJPbmhZZUhMenZJQ2JtRGxFK2JUdGhoUzhXRFJodDlBUT09?=
 X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c1afdeba-f541-45bc-a7aa-08df57535d2a
+X-MS-Exchange-CrossTenant-Network-Message-Id: fd0e404d-184a-40ff-6542-08df5754144e
 X-MS-Exchange-CrossTenant-AuthSource: AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 06:52:46.7819
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 06:57:54.0232
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: CP3Oi6bkUbMV72e7OOlAVh0QJMzoYFl3+fBdjKXlIZoSWpF/YPbjWnXOTiflDSsK1A2Tu6ZS45RDy6DQy9R+LA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VE1PR10MB3821
+X-MS-Exchange-CrossTenant-UserPrincipalName: vWe3qaE6tFv4/oaSYd0djnbUtfjr+/FY+6O897qFqlhExCXPhIrAbO2NpL2fOmhn3H7oImlMpDQUL4TkmVt85g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA2PR10MB8785
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Fri, 11 Dec 2026 06:53:03 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25349
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Fri, 11 Dec 2026 06:58:03 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25350
 
-On 10.12.26 19:41, Quirin Gylstorff wrote:
->=20
->=20
-> On 12/10/26 5:10 PM, Quirin Gylstorff via cip-dev wrote:
+On 10.12.26 17:13, Quirin Gylstorff wrote:
+> 
+> 
+> On 12/10/26 4:25 PM, Jan Kiszka wrote:
+>> On 01.12.26 15:15, Quirin Gylstorff wrote:
+>>> Build and use the lavacli image under the tag LAVACLI_TAG (default
+>>> "latest"). A branch that changes the image can then publish and test it
+>>> under its own tag without replacing the image that the other branches
+>>> use.
 >>
->>
->> On 12/10/26 4:22 PM, Jan Kiszka wrote:
->>> On 01.12.26 15:15, Quirin Gylstorff wrote:
->>>> deploy-cip-core.sh compressed the wic images with xz -9 after the
->>>> build,
->>>> and every LAVA test run decompressed the image again, which is slow.
->>>>
->>>> In CI builds that deploy a wic image, Isar now also produces a .wic.zs=
-t
->>>> through the new kas/opt/deploy-zstd.yml, and the deploy step uploads i=
-t
->>>> without compressing again. Local builds are unchanged. Decompression i=
-s
->>>> about 4.5 times faster (qemu-arm: 2.2 to 2.8 s with xz, 0.5 s with
->>>> zstd), and the images are slightly larger (qemu-amd64 +0.7 %, qemu-arm
->>>> +0.5 %, qemu-arm64 +7 %). Switch the wic-partitions archive and the
->>>> LAVA
->>>> templates to zstd as well. The M-COM flasher (MTDA) detects the zstd
->>>> compression from the file extension, as it did for xz.
->>>>
->>>> The reproducible build check downloads the deployed files, so it has t=
-o
->>>> change in the same commit. It compares the .wic.zst files directly and
->>>> decompresses them only if they differ. A difference in the compression
->>>> alone is not reported as not reproducible, but noted in
->>>> diffoscope_output.txt. A corrupt archive is reported there as well, an=
-d
->>>> the partitions are still compared.
->>>>
->>>> The deployed artifacts change from *.wic.xz and *.tar.xz to *.wic.zst
->>>> and *.tar.zst.
->>>>
->>>> Signed-off-by: Quirin Gylstorff <quirin.gylstorff@siemens.com>
->>>> ---
->>>> =C2=A0 .gitlab-ci.yml=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 3 ++
->>>> =C2=A0 .reproducible-check-ci.yml=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | =
-14 +++---
->>>> =C2=A0 kas/opt/deploy-zstd.yml=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 | 19 ++++++++
->>>
->>> Please no extra option. Just switch to zst and be done. It looks like n=
-o
->>> one needs xz anymore.
->>
->> The question is then what about local builds should the build wic or
->> wic.zstd or both.
->=20
-> The option was a possible solution for your comment in https://
-> lists.cip-project.org/g/cip-dev/topic/122363639?msg=3D25030#msg25030.
->=20
-> The alternative is add wic.zstd to each IMAGE_FSTYPES setting for wic.
->=20
+>> We just solved a similar scenario in OP-TEE by building the image as
+>> :testing, then triggering a (sub-)pipeline to use it for the first time,
+>> and finally auto-tag it as :latest if that passed.
+> 
+> Should we add such a automatic update. I would not always prefer it as
+> in case i want to test something and don't want to pollute the latest.
+> 
 
-Just limit compression via zstd to CI and leave the rest alone. I don't
-want countless options in the menu that add no real value to our users,
-just deliver confusion.
+A configurable image path (not just a tag) is useful here so that you
+can build and push independently of mainline. But for the scheduled
+renovation runs, I want them to just work. And here, a staging run can
+indeed add value when the image we build becomes more complex.
 
 Jan
 
---=20
+-- 
 Siemens AG, Foundational Technologies
 Linux Expert Center
