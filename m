@@ -1,92 +1,83 @@
 Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.58997.1797185299583830012
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.59085.1797185602966476456
  for <cip-dev@lists.cip-project.org>;
- Sun, 13 Dec 2026 10:08:20 -0800
+ Sun, 13 Dec 2026 10:13:23 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@nabladev.com header.s=dkim header.b=CeTm/MSR;
+ dkim=pass header.i=@nabladev.com header.s=dkim header.b=a/rwJv6X;
  spf=pass (domain: nabladev.com, ip: 178.251.229.89, mailfrom: pavel@nabladev.com)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BDCDD102500;
-	Sun, 13 Dec 2026 19:08:11 +0100 (CET)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EA80610285C;
+	Sun, 13 Dec 2026 19:13:14 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1797185293;
+	s=dkim; t=1797185597;
 	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=uZuonHU7j5Q/lnClS696kLgSO5dkEJVn+N2y2syvW/I=;
-	b=CeTm/MSRKf2fjZUO67GmZ7v9CbOzTp5yLVXnj751WjvaKwv4kb6L5LZW3xpoC0N0vm/kvx
-	UVg5q4fJiegTpA+hyfTGNO+DzbbmPHl1mHJGB9GNvZlve3HbZShc8ZF2vt/vDCjp+yr1yP
-	TcxFaWAZ8h4ocEVH0muiijJzbXAnhG+ROK/0xEFCIKSaRuiVFDuptjzuTv6filXAyfdjT+
-	i8MyYFBCRWvuIONPNFhL1FDrM0hoxR+0tRT84cCdOSC1ulsnG2F+LLzh8nEweb2IsQF857
-	nDFhHkK3rqBhZIT6Swc3ZKvGnQKDZqgOfzP/SJV9nj+7ehBquI6hMMDVNn0DmA==
-Date: Sun, 13 Dec 2026 19:08:10 +0100
+	 in-reply-to:references; bh=+bDfucpoxlNjeAoYc91CRqe7GB9pBFBNAioOW83NSvU=;
+	b=a/rwJv6XztTBts1Nv+AGGBUZxwkG61eRcBksqxgF9RtBh9nI6MZewuGXUccBpd3iWU1c0P
+	Hrh6rylwsg7cJyaCNzo4l8Wd2kOm60iD9hd2zCpg+5Ve77vS7Ux9wRHSJDLgqAfoFonuzA
+	krZetj2D8CuncGJrHI8lxk0oZJye0RDfmLIXLd2J61Dsm02Z+6xf1GQgGiSYUlog0Fcp5g
+	a2Fqd7+TQ4xa4dwvQVwW05Jr4uM6OUGmKliRQx1kfcnJGCWKpmfkQaktkyksfsEp8lwwQr
+	yOfwdlQ7q0foYYGNI2Uu28YmuNJO3pT9hFsT8JiwDR9CpYHbnfqxOkVlNwxBwA==
+Date: Sun, 13 Dec 2026 19:13:13 +0100
 From: Pavel Machek <pavel@nabladev.com>
-To: Dickson Wu <dickson.wu@certik.com>
-Cc: Pavel Machek <pavel@nabladev.com>, Greg KH <greg@kroah.com>,
-	cip-dev@lists.cip-project.org,
+To: dickson.wu@certik.com
+Cc: cip-dev@lists.cip-project.org, Pavel Machek <pavel@nabladev.com>,
 	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
-	Ulrich Hecht <uli@fpond.eu>,
-	Yongchao Wu <yongchao.wu@autochips.com>, linux-usb@vger.kernel.org
-Subject: Re: [PATCH 5.10.y-cip] usb: cdns3: gadget: fix state inconsistency
- on gadget init failure
-Message-ID: <ax7fCuWgN8hkuFOq@duo.ucw.cz>
-References: <20261127-cip-cdns3-510c-v1-1-56e5faa149b9@certik.com>
- <2026112729-zips-gargle-7886@gregkh>
- <awn_K39uYLTg9DWv@duo.ucw.cz>
- <CAFaZ9eqp+wcnP=phoPmyBoeZQP5mfMw9ZDODwSJqkNb6_hxSZw@mail.gmail.com>
- <aw65yAwnicbSFB0m@duo.ucw.cz>
- <CAFaZ9eqSOCEXpNS+tJM6o980kCa_Ob7jVLCiYB00MT5RkZTn9Q@mail.gmail.com>
+	Ulrich Hecht <uli@fpond.eu>, Zizhen Liu <pointerliu@126.com>,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH 5.10.y-cip] net: skbuff: propagate shared-frag marker in
+ skb_zerocopy()
+Message-ID: <ax7gObYH063kZ-Oe@duo.ucw.cz>
+References: <20261127-cip-nfq-510-v1-1-100519287635@certik.com>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="YrmOjH2WlIWb4KBB"
+	protocol="application/pgp-signature"; boundary="NIcldUFBVJ/BrgR0"
 Content-Disposition: inline
-In-Reply-To: <CAFaZ9eqSOCEXpNS+tJM6o980kCa_Ob7jVLCiYB00MT5RkZTn9Q@mail.gmail.com>
+In-Reply-To: <20261127-cip-nfq-510-v1-1-100519287635@certik.com>
 X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Sun, 13 Dec 2026 18:08:23 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25362
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Sun, 13 Dec 2026 18:13:33 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25363
 
 
---YrmOjH2WlIWb4KBB
+--NIcldUFBVJ/BrgR0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi!
 
-> > a) only backport fixes for bad bugs. "user can gain root"
-> > counts. "random data corruption" counts. "root can crash machine" or
-> > "bad dts can result in memory leak"... lets ignore these.
-> >
-> > b) write one or two lines in the footer why the bug is bad. "malicious
-> > machine on local LAN can crash system" would be good explanation.
+> skb_zerocopy() moves frag descriptors from @from into @to and takes a
+> reference on each frag, but it does not copy skb_shinfo(from)->flags into
+> skb_shinfo(to)->flags.  A destination skb holding the same page-cache
+> backed frags as the source therefore reports skb_has_shared_frag() as
+> false.
 >=20
-> Makes sense, I'll do both from now on. Going by that bar, here is
-> where the four 5.10.y-cip patches I sent stand:
+> That breaks the invariant relied on by later in-place writers.  ESP input
+> checks skb_has_shared_frag() before deciding whether an uncloned
+> nonlinear skb can skip skb_cow_data(); with the marker lost, an skb that
+> skb_zerocopy() built for nfnetlink_queue or for an openvswitch upcall is
+> decrypted in place, letting an unprivileged user write into the page
+> cache of a root-owned read-only file.
 >=20
-> - net: skbuff: propagate shared-frag marker in skb_zerocopy(): an
->   unprivileged user can write into the page cache of a root-owned
->   read-only file through nfnetlink_queue or an openvswitch upcall
->   with ESP. Worth applying.
-> - usb: gadget: f_fs: copy only received bytes on short ep0 read: a
->   malicious USB host can make the gadget hand uninitialised kernel
->   slab memory to the FunctionFS daemon. An info leak, so your call.
-> - usb: cdns3: gadget: fix state inconsistency on gadget init failure:
->   needs root to switch roles after a failed gadget start. Please drop
->   it.
-> - KVM: SVM: Inject #UD for INVLPGA if EFER.SVME=3D0: guest correctness
->   only. Please drop it too.
+> Propagate SKBFL_SHARED_FRAG when frag descriptors are copied, as done for
+> the other frag-transfer helpers.
 
-Thank you, will do.
+This looks okay to me.
+
+Reviewed-by: Pavel Machek <pavel@nabladev.com>
+
+I can apply it if it passes testing and there are no other comments.
 
 Best regards,
-								Pavel
+                                                                Pavel
 
---YrmOjH2WlIWb4KBB
+--NIcldUFBVJ/BrgR0
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCax7fCgAKCRAw5/Bqldv6
-8l9qAJ9Z/E16MhoKflb7V6SoOPIrq3RaRwCeJnJiePLYKAIam3Fn1nYXohd5Kjc=
-=Z4CH
+iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCax7gOQAKCRAw5/Bqldv6
+8gD8AJ4wUzu7tDb94l9v3XaqX2vbF2TgvwCgpHTGct+quLyfgGj2pugnjHI/0MA=
+=1SYT
 -----END PGP SIGNATURE-----
 
---YrmOjH2WlIWb4KBB--
+--NIcldUFBVJ/BrgR0--
