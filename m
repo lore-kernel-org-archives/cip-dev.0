@@ -1,78 +1,74 @@
-Received: from mta-65-227.siemens.flowmailer.net (mta-65-227.siemens.flowmailer.net [185.136.65.227])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.52602.1797159786985108948
+Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.59011.1797185039085811691
  for <cip-dev@lists.cip-project.org>;
- Sun, 13 Dec 2026 03:03:08 -0800
+ Sun, 13 Dec 2026 10:03:59 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=badrikesh.prusty@siemens.com header.s=fm2 header.b=NmYfWWiS;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.227, mailfrom: fm-1328765-202612131103037d306eadf3000207e2-bps6ml@rts-flowmailer.siemens.com)
-Received: by mta-65-227.siemens.flowmailer.net with ESMTPSA id 202612131103037d306eadf3000207e2
-        for <cip-dev@lists.cip-project.org>;
-        Sun, 13 Dec 2026 12:03:04 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
- d=siemens.com; i=badrikesh.prusty@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=ugJxBT2Zn1f3+8VYINLBbJXqxGsbwaekmzc3HbWzWY0=;
- b=NmYfWWiSTsrtoD5LNltq4QXLKzlnKQTeI68XXrUy0DrGCk1mRrSsb5qPB3IVTVvOdgcNiI
- ZTm4/Hw5ZXkFWKe2h5nN7OVejKQvlEDa6SPxi1I+ORnIKi951Wh7/s+qpjqDbaljjI/ix7GN
- T6qjfw96za0r/5Q3QLmbXXbVwa3979MMHRZI3x0txUlW61qUISr9RJPdkhBk+N3SiegaCntX
- CIBAYWPmZleHXT6tDVKVk3FAP/4mvgI544OyhfcizG1Y8XdiA9HaZFACsz8GXrT6qO80m+Yl
- 3SuDH4ZRQiNE40lSSoUpo6n2emilRFylhBcUH/95IXm650VaCOBgT9UA==;
-From: Badrikesh Prusty <badrikesh.prusty@siemens.com>
-To: cip-dev@lists.cip-project.org
-Cc: jan.kiszka@siemens.com,
-	quirin.gylstorff@siemens.com,
-	Badrikesh Prusty <badrikesh.prusty@siemens.com>
-Subject: [PATCH] initramfs-factory-reset: use 1M block size for wipe and show progress
-Date: Sun, 13 Dec 2026 06:02:45 -0500
-Message-ID: <20261213110245.504433-1-badrikesh.prusty@siemens.com>
+ dkim=pass header.i=@nabladev.com header.s=dkim header.b=IGslZbEq;
+ spf=pass (domain: nabladev.com, ip: 178.251.229.89, mailfrom: pavel@nabladev.com)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4A4A21024FC;
+	Sun, 13 Dec 2026 19:03:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1797185032;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=H9AiJfee1tRdL8tuwor5/udX+e59SolOjpk1H00rKAQ=;
+	b=IGslZbEqj8doI8OnX00QnfEFXJunLn8HMn/C9BkAdYa1FanFAnfImDOv8LaZ3eS4icx+MP
+	5XZQgABZhcCfbqRMUPKT6s5fGChFIphLg55stMs2WsV4dSBDMD0b3G3b+OTdqdz7Y7SHz+
+	bA89Nh9vSINwjiuSli1KFuRU+JnAKd7M+twMk2nXtmjplseuNkk5Do/cui9Kf2P/qjonCC
+	YQsYsj6jupc10kSTqyguSri8vcXTIcxiNHoxAZ7eVeoxfZQfQrhQd5hgdRkqUj5d0+i2s3
+	PrjUuKxvaoDmgtlMKNT2XEb8OgB6bCDmSTZ+hfo/Iv0QKICvY6WWHANyz7Hztw==
+Date: Sun, 13 Dec 2026 19:03:48 +0100
+From: Pavel Machek <pavel@nabladev.com>
+To: Dominique Martinet <dominique.martinet@atmark-techno.com>
+Cc: pavel@nabladev.com, jan.kiszka@siemens.com,
+	cip-dev@lists.cip-project.org, Chris.Paterson2@renesas.com,
+	nobuhiro.iwamatsu.x90@mail.toshiba,
+	claudiu.beznea.uj@bp.renesas.com
+Subject: Re: [PATCH] net: ravb: re-add rtnl lock in resume path after merge
+Message-ID: <ax7eBA0Q1qN5lUbX@duo.ucw.cz>
+References: <axmvFN9g9bF3Dpxk@duo.ucw.cz>
+ <20261210010727.1929136-1-dominique.martinet@atmark-techno.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-1328765:519-21489:flowmailer
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="3knJogqLu3GETgiz"
+Content-Disposition: inline
+In-Reply-To: <20261210010727.1929136-1-dominique.martinet@atmark-techno.com>
+X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Sun, 13 Dec 2026 11:03:19 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25360
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Sun, 13 Dec 2026 18:04:03 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25361
 
-Commit 810ffbe5 ("initramfs-factory-reset: Wipe partition before
-creating a new fs") introduced partition wiping prior to creating a new
-filesystem during factory reset. However, it used a block size of 512
-bytes (bs=512) directly matching the blockdev --getsz sector count and
-provided no progress output during the operation.
 
-Writing in 512-byte blocks with conv=fsync causes massive write
-amplification on flash memory and millions of syscalls. On targets like
-the AM62x EVM with 16 GB eMMC, zeroing takes ~15 minutes with zero
-console feedback, making the board appear frozen. On larger media (such
-as SSDs with hundreds of gigabytes), a 512-byte wipe can take hours.
+--3knJogqLu3GETgiz
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Switch to bs=1M for dd by converting the sector count to 1 MiB units
-(device_size / 2048) and add status=progress for real-time console
-feedback. This preserves 100% physical data sanitization while reducing
-wipe duration by ~80% (tested down from 15 min to 3 min on AM62x EVM)
-and ensures users have visibility on long wipes on large storage.
+Hi!
 
-Signed-off-by: Badrikesh Prusty <badrikesh.prusty@siemens.com>
----
- .../files/factory-reset-script.tmpl                          | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> 5.10 stable commit f1ea5e4370ee ("net: ravb: Fix missing rtnl lock in
+> suspend/resume path") added the rtnl lock in both suspend and resume
+> path around wol enabled code and ravb_open/close
+>=20
+> OTOH cip merge 47dfbea3b237 ("Merge tag 'v5.10.276' into
+> linux-5.10.y-cip") only added the suspend path locks,
+> this adds the resume path lock.
+>=20
+> Signed-off-by: Dominique Martinet
+> <dominique.martinet@atmark-techno.com>
 
-diff --git a/recipes-initramfs/initramfs-factory-reset-hook/files/factory-reset-script.tmpl b/recipes-initramfs/initramfs-factory-reset-hook/files/factory-reset-script.tmpl
-index e9c76d9..93c3593 100644
---- a/recipes-initramfs/initramfs-factory-reset-hook/files/factory-reset-script.tmpl
-+++ b/recipes-initramfs/initramfs-factory-reset-hook/files/factory-reset-script.tmpl
-@@ -73,8 +73,9 @@ if /usr/sbin/get-factory-reset.sh --delete | grep -q "factory-reset"; then
-         if [ "${wipedisk}" = "true" ]; then
-             log_begin_msg "Clear device $target_device"
-             device_size=$(blockdev --getsz "${target_device}")
--            if ! dd if=/dev/zero of="${target_device}" bs=512 \
--                    count="${device_size}" conv=fsync; then
-+            count_1m=$(( device_size / 2048 ))
-+            if ! dd if=/dev/zero of="${target_device}" bs=1M \
-+                    count="${count_1m}" status=progress conv=fsync; then
-                 log_warning_msg "Could not clear partition $target_device"
-             fi
-             log_end_msg "Finished clearing device $target_device"
--- 
-2.39.5
+Thank you, applied.
 
+Best regards,
+								Pavel
+
+--3knJogqLu3GETgiz
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCax7eBAAKCRAw5/Bqldv6
+8gyUAJ9WELeELAJMxAh9a1WY7FeNEZB1ngCgxJ0SBepqiuAUwPTL7tA6/gEwqrw=
+=wCpw
+-----END PGP SIGNATURE-----
+
+--3knJogqLu3GETgiz--
