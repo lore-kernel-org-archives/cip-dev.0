@@ -1,65 +1,72 @@
 Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.59085.1797185602966476456
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.59123.1797185727094442692
  for <cip-dev@lists.cip-project.org>;
- Sun, 13 Dec 2026 10:13:23 -0800
+ Sun, 13 Dec 2026 10:15:27 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@nabladev.com header.s=dkim header.b=a/rwJv6X;
+ dkim=pass header.i=@nabladev.com header.s=dkim header.b=fXvjU8V6;
  spf=pass (domain: nabladev.com, ip: 178.251.229.89, mailfrom: pavel@nabladev.com)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EA80610285C;
-	Sun, 13 Dec 2026 19:13:14 +0100 (CET)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 60DF0102500;
+	Sun, 13 Dec 2026 19:15:19 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1797185597;
+	s=dkim; t=1797185721;
 	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=+bDfucpoxlNjeAoYc91CRqe7GB9pBFBNAioOW83NSvU=;
-	b=a/rwJv6XztTBts1Nv+AGGBUZxwkG61eRcBksqxgF9RtBh9nI6MZewuGXUccBpd3iWU1c0P
-	Hrh6rylwsg7cJyaCNzo4l8Wd2kOm60iD9hd2zCpg+5Ve77vS7Ux9wRHSJDLgqAfoFonuzA
-	krZetj2D8CuncGJrHI8lxk0oZJye0RDfmLIXLd2J61Dsm02Z+6xf1GQgGiSYUlog0Fcp5g
-	a2Fqd7+TQ4xa4dwvQVwW05Jr4uM6OUGmKliRQx1kfcnJGCWKpmfkQaktkyksfsEp8lwwQr
-	yOfwdlQ7q0foYYGNI2Uu28YmuNJO3pT9hFsT8JiwDR9CpYHbnfqxOkVlNwxBwA==
-Date: Sun, 13 Dec 2026 19:13:13 +0100
+	 in-reply-to:references; bh=NsTS6M5stFw/7Wi04eNH4ErLngNeBs//UH1w0Amc+NY=;
+	b=fXvjU8V6OEo/deereES62yMU5MKrhNqZwFSLC7LwsyOjKDw/IJnq1m/LxkgDKczwb03M+E
+	lj3sTMdKnhIf6mF0fmLZ5RaNLduQatB5PDG5Y8WXEy9XuxPAyY7hw/ZsKCZzMrN9QIBsYl
+	MSp5xW9+eIub9Zaalt3yfV0h02hJG/B36BxkZnrSe00sVCFBOPkW72gPLqqpQB3UlZq8qp
+	rOklPdGCks8KrcdqEzZjmiqEocu0hL8S44Cjdnq+rz/tMhMzX94NE+jO2fR+eKQPwVYm2m
+	aXeNP6YKM/h1D0E/schvSCxlEIzgOy7FxNpJftsui7aa6ppJ/UWQA4MCXJeWpg==
+Date: Sun, 13 Dec 2026 19:15:17 +0100
 From: Pavel Machek <pavel@nabladev.com>
 To: dickson.wu@certik.com
 Cc: cip-dev@lists.cip-project.org, Pavel Machek <pavel@nabladev.com>,
 	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
-	Ulrich Hecht <uli@fpond.eu>, Zizhen Liu <pointerliu@126.com>,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH 5.10.y-cip] net: skbuff: propagate shared-frag marker in
- skb_zerocopy()
-Message-ID: <ax7gObYH063kZ-Oe@duo.ucw.cz>
-References: <20261127-cip-nfq-510-v1-1-100519287635@certik.com>
+	Ulrich Hecht <uli@fpond.eu>,
+	Michael Bommarito <michael.bommarito@gmail.com>,
+	linux-usb@vger.kernel.org
+Subject: Re: [PATCH 5.10.y-cip] usb: gadget: f_fs: copy only received bytes
+ on short ep0 read
+Message-ID: <ax7gtahLbrRbbNJY@duo.ucw.cz>
+References: <20261127-cip-ffs-510b-v1-1-740c3a4fb9b3@certik.com>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="NIcldUFBVJ/BrgR0"
+	protocol="application/pgp-signature"; boundary="cwz0iCMn8vfDDQsd"
 Content-Disposition: inline
-In-Reply-To: <20261127-cip-nfq-510-v1-1-100519287635@certik.com>
+In-Reply-To: <20261127-cip-ffs-510b-v1-1-740c3a4fb9b3@certik.com>
 X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Sun, 13 Dec 2026 18:13:33 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25363
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Sun, 13 Dec 2026 18:15:33 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25364
 
 
---NIcldUFBVJ/BrgR0
+--cwz0iCMn8vfDDQsd
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi!
 
-> skb_zerocopy() moves frag descriptors from @from into @to and takes a
-> reference on each frag, but it does not copy skb_shinfo(from)->flags into
-> skb_shinfo(to)->flags.  A destination skb holding the same page-cache
-> backed frags as the source therefore reports skb_has_shared_frag() as
-> false.
+> From: Michael Bommarito <michael.bommarito@gmail.com>
 >=20
-> That breaks the invariant relied on by later in-place writers.  ESP input
-> checks skb_has_shared_frag() before deciding whether an uncloned
-> nonlinear skb can skip skb_cow_data(); with the marker lost, an skb that
-> skb_zerocopy() built for nfnetlink_queue or for an openvswitch upcall is
-> decrypted in place, letting an unprivileged user write into the page
-> cache of a root-owned read-only file.
+> commit 4e036c10e7f4df5d951c69cc3697bc8e209c6d02 upstream.
 >=20
-> Propagate SKBFL_SHARED_FRAG when frag descriptors are copied, as done for
-> the other frag-transfer helpers.
+> ffs_ep0_read() allocates its control-OUT data buffer with
+> kmalloc() (not kzalloc) at the Length value from the Setup
+> packet, then copies that full len to userspace regardless of
+> how many bytes were actually received:
+>=20
+>     data =3D kmalloc(len, GFP_KERNEL);
+>     ...
+>     ret =3D __ffs_ep0_queue_wait(ffs, data, len);
+>     if ((ret > 0) && (copy_to_user(buf, data, len)))
+>             ret =3D -EFAULT;
+>=20
+> __ffs_ep0_queue_wait() returns req->actual, which on a short
+> control OUT transfer is strictly less than len.  The
+> copy_to_user() call still copies len bytes, so on a short OUT
+> the last (len - ret) bytes of the kmalloc() buffer --
+> uninitialised slab residue -- are delivered to the FunctionFS
+> daemon.
 
 This looks okay to me.
 
@@ -70,14 +77,14 @@ I can apply it if it passes testing and there are no other comments.
 Best regards,
                                                                 Pavel
 
---NIcldUFBVJ/BrgR0
+--cwz0iCMn8vfDDQsd
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCax7gOQAKCRAw5/Bqldv6
-8gD8AJ4wUzu7tDb94l9v3XaqX2vbF2TgvwCgpHTGct+quLyfgGj2pugnjHI/0MA=
-=1SYT
+iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCax7gtQAKCRAw5/Bqldv6
+8hEhAJ4kYHxQtnbxlgy577vKnAlKC4kUYACeNAoG6nfZDc1obsIQ5gyQ4uDFwo0=
+=3EEg
 -----END PGP SIGNATURE-----
 
---NIcldUFBVJ/BrgR0--
+--cwz0iCMn8vfDDQsd--
