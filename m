@@ -1,175 +1,126 @@
 Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.76781.1797260180385978328
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.77204.1797260938958067897
  for <cip-dev@lists.cip-project.org>;
- Mon, 14 Dec 2026 06:56:21 -0800
+ Mon, 14 Dec 2026 07:08:59 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@nabladev.com header.s=dkim header.b=E1tYaQPS;
+ dkim=pass header.i=@nabladev.com header.s=dkim header.b=Xm9cBTiz;
  spf=pass (domain: nabladev.com, ip: 178.251.229.89, mailfrom: pavel@nabladev.com)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DADDA102A16;
-	Mon, 14 Dec 2026 15:56:11 +0100 (CET)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0B9FA102911;
+	Mon, 14 Dec 2026 16:08:50 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1797260174;
+	s=dkim; t=1797260933;
 	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=2sP7gM/hAv9rAjIg4J8hcql74z4f9FQeiaapCwCB9fc=;
-	b=E1tYaQPSanGdgzzR9lWivLsWGGJUNnTpkY0k21qUQOyPU1ZBAWKGztelegWS4JOQc1+kvI
-	jyTAv9A0KEk6XewPsA12FoEPEGOBpcn0aFx6u5aA5v6/HYHnXCC6zHO5rUfHywLdHqy9dw
-	Q4LaJ/O+3LMQVimGaYBSYL7dcfEQvU6/3wiJnwmCydHOuQUaQcZtyHveTkEARiLs5zYazM
-	t580ccog8yHZeaZuXWg0q4gaoiBXQOr2uwHyWm/u80gjI5fr7Hjsf30i/7wf/9dqv6L/4K
-	5jDhIkkSbGypMhrTItrOINv6VY+3Ev+Kb2T5cTInZmcxnR4B6vrjQ0hnFRsGAA==
-Date: Mon, 14 Dec 2026 15:56:09 +0100
+	 in-reply-to:references; bh=wVNgaGnzhCEO5BleVk141bxvp7cL6qGRzsoO50mhyaY=;
+	b=Xm9cBTiztooWZFclpaNm02gJ4cUugbsseAe73xr+3YtIEYZY9kK8Ryo4y+KLq/yIXLQyNB
+	jzOrkYfWK9Y5kh+aArGexUxOVV81MpFOql2i3RQf5x/DQvj4r0o7Phd+z4rQAJ44lvbtaV
+	zid/f+cMl7wJOxFvr6XCxS90L6K8OtLV3tMdxzbIwfylx3IMkIpk37hzAquhLhW/tc9jVh
+	vu7ZQR3ESu6PMyOSPVdJaf9GY3+Oc6+mep+prTqDyvJfP8vxZaU1xCom8ar+djxqKqdtyf
+	HL8/Z1WAT8eng/VXbAnM8Nz9jibW4tHnLlnJS0yX14OSydoWXo/YvzP4cMalyg==
+Date: Mon, 14 Dec 2026 16:08:49 +0100
 From: Pavel Machek <pavel@nabladev.com>
-To: Dominique Martinet <asmadeus@codewreck.org>
-Cc: pavel@nabladev.com, nobuhiro.iwamatsu.x90@mail.toshiba,
-	cip-dev@lists.cip-project.org, dominique.martinet@atmark-techno.com
-Subject: Re: [PATCH 5.10.y-cip] Bluetooth: hci_serdev: Fix use-after-free in
- hci_uart_unregister_device()
-Message-ID: <ayADiXUR1lzkGR9G@duo.ucw.cz>
-References: <20261214004823.2562572-1-asmadeus@codewreck.org>
+To: claudiu beznea <claudiu.beznea@tuxon.dev>
+Cc: Pavel Machek <pavel@nabladev.com>, nobuhiro.iwamatsu.x90@mail.toshiba,
+	cip-dev@lists.cip-project.org
+Subject: Re: [PATCH 5.10.y-cip] i3c: master: Fix recursive locking in
+ i3c_master_do_daa_ext()
+Message-ID: <ayAGgck7fIswswS-@duo.ucw.cz>
+References: <20261212061949.2364154-1-claudiu.beznea@tuxon.dev>
+ <ax7ilFZe3917eRoY@duo.ucw.cz>
+ <74a5e47b-d8dc-4e69-8917-1af579be0018@tuxon.dev>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="WO0uBpyJQFPiwYFx"
+	protocol="application/pgp-signature"; boundary="TuGhWZbTA6KjkQnS"
 Content-Disposition: inline
-In-Reply-To: <20261214004823.2562572-1-asmadeus@codewreck.org>
+In-Reply-To: <74a5e47b-d8dc-4e69-8917-1af579be0018@tuxon.dev>
 X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Mon, 14 Dec 2026 14:56:31 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25386
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Mon, 14 Dec 2026 15:09:01 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25387
 
 
---WO0uBpyJQFPiwYFx
+--TuGhWZbTA6KjkQnS
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi!
 
-> From: ZhaoJinming <zhaojinming@uniontech.com>
-
-"Upstream commit xxx" mark goes here.
-
-> hci_uart_unregister_device() frees the HCI device (hci_free_dev)
-> before cancelling write_work via cancel_work_sync(). If write_work
-> is executing concurrently on another CPU, it can access hu->hdev
-> and write to hdev->stat after the memory has been freed.
+> > > When i3c_master_do_daa_ext() was introduced, commit c46b1e20b2ca ("i3=
+c:
+> > > master: Fix recursive locking during device registration") had not be=
+en
+> > > merged yet.
+> >=20
+> > I still don't see commit c46b1e20b2ca ("i3c: master: Fix recursive
+> > locking during device registration") in 5.10 tree.
 >=20
-> Additionally, HCI_UART_PROTO_READY is not cleared until after
-> cancel_work_sync, so the write_wakeup serdev callback can still
-> schedule write_work via hci_uart_tx_wakeup() even after
-> hci_free_dev has freed the device.
+> I have the following on my tree:
 >=20
-> Fix this by mirroring the same ordering used in the tty/ldisc path
-> (hci_uart_tty_close, hci_ldisc.c:565-593):
-> 1. Save the PROTO_READY state and clear it under the write lock so
->    a concurrent hci_uart_tx_wakeup() cannot re-schedule write_work
-> 2. Cancel write_work (no new work can be scheduled and no work is
->    in flight)
-> 3. Unregister the HCI device
-> 4. Close the protocol (may access hu->hdev and the serdev device)
-> 5. Close the serdev port (safe now that write_work is quiesced and
->    protocol is done)
-> 6. Free the HCI device
->=20
-> Also free any partially transmitted frame (hu->tx_skb) left over by
-> write_work once the transmit path is quiesced, since hci_uart_close()
-> would skip hci_uart_flush() because HCI_UART_PROTO_READY is cleared.
->=20
-> Signed-off-by: ZhaoJinming <zhaojinming@uniontech.com>
-> Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-> (cherry picked from commit 21139b3ac62ab1599d22e5b33cf571f9ea4193cf)
-> [Dominique: Fixes tag added based on the regression report below]
-> Fixes: eeca795cec6d ("Bluetooth: hci_qca: fix use-after-free in ibs debug=
-fs files")=20
-> Link: https://lore.kernel.org/r/G3Xw3NyPAgmXZsDjQH4tU2uS8QdQspfzFZ7_gCKdC=
-bvxt2UOiN87itpBBIrEBVvbcCqNSAy5pguTtfkeVdjuQUXKO8t46Xq3bloTNrM2fqI=3D@a7snv=
-=2Ecom
-> Signed-off-by: Dominique Martinet <dominique.martinet@atmark-techno.com>
-> ---
-> I'm (mostly) following regressions@lists.linux.dev so picking this up
-> while I noticed; if this overlaps with someone's duty here and causes
-> more work than it helps I'll stop but otherwise I'll be happy to
-> continue to forward obvious ones as patches; just let me know.
+> git tag --contains c46b1e20b2ca
+> v5.10.276
+=2E..
 
-Did you modify the upstream patch in any way?
+> Am I missing something?
 
-Quick scan suggest it is identical to upstream. We don't need help
-with those, scripts will pick them up.
+Sorry, my bad, something went wrong here.
+
+> > > That commit fixes recursive locking during device registration by mov=
+ing
+> > > the locking around the i3c_master_register_new_i3c_devs() calls into
+> > > i3c_master_register_new_i3c_devs() itself.
+> >=20
+> > I don't see locking being moved around, I see locking being removed.
+>=20
+> Is this better for you:
+>=20
+> Commit c46b1e20b2ca ("i3c: master: Fix recursive locking during device
+> registration") fixed the recursive locking by dropping the
+> {down,up}_read(&bus->lock) calls from i3c_master_do_daa(),
+> i3c_master_register(), replacing them with {down,up}_write(&bus->lock) ca=
+lls
+> in i3c_master_register_new_i3c_devs() and ensuring the device_register()
+> calls from i3c_master_register_new_i3c_devs() are not done anymore with t=
+he
+> bus->lock held.
+>=20
+> Doing so, the i3c_bus_normaluse_lock()/i3c_bus_normaluse_unlock() from the
+> i3c_master_do_daa_ext() need to be dropped as well to avoid recursive
+> locking.
+> Otherwise a down_read() is followed by a write_read() which leads to
+> > > deadlock.
+
+Thank you, makes sense. Does this have equivalent upstream commit? (If
+no, why?)
 
 Best regards,
 								Pavel
 
-> +++ b/drivers/bluetooth/hci_serdev.c
-> @@ -385,20 +385,54 @@ EXPORT_SYMBOL_GPL(hci_uart_register_device);
->  void hci_uart_unregister_device(struct hci_uart *hu)
->  {
->  	struct hci_dev *hdev =3D hu->hdev;
-> +	bool proto_ready;
-> =20
-> +	/* Wait for init_ready to finish to prevent registration races */
->  	cancel_work_sync(&hu->init_ready);
-> -	if (test_bit(HCI_UART_REGISTERED, &hu->flags))
-> -		hci_unregister_dev(hdev);
-> -	hci_free_dev(hdev);
-> =20
-> +	proto_ready =3D test_bit(HCI_UART_PROTO_READY, &hu->flags);
-> +	if (proto_ready) {
-> +		/* Clear HCI_UART_PROTO_READY under the write lock so a
-> +		 * concurrent hci_uart_tx_wakeup() cannot re-schedule
-> +		 * write_work via the write_wakeup callback once the device
-> +		 * is torn down.
-> +		 */
-> +		percpu_down_write(&hu->proto_lock);
-> +		clear_bit(HCI_UART_PROTO_READY, &hu->flags);
-> +		percpu_up_write(&hu->proto_lock);
-> +	}
-> +
-> +	/* Unconditionally cancel write_work AFTER clearing PROTO_READY.
-> +	 * This ensures that concurrent protocol timers cannot requeue
-> +	 * write_work, permanently preventing double-free races and UAFs,
-> +	 * and guarantees no write_work is in flight before the serdev
-> +	 * device is closed.
-> +	 */
->  	cancel_work_sync(&hu->write_work);
-> =20
-> +	/* Free any partially transmitted frame left over by write_work now
-> +	 * that the transmit path is fully quiesced. hci_uart_close() would
-> +	 * skip hci_uart_flush() because HCI_UART_PROTO_READY is cleared.
-> +	 */
-> +	if (hu->tx_skb) {
-> +		kfree_skb(hu->tx_skb);
-> +		hu->tx_skb =3D NULL;
-> +	}
-> +
-> +	if (test_bit(HCI_UART_REGISTERED, &hu->flags))
-> +		hci_unregister_dev(hdev);
-> +
-> +	/* Close the protocol before freeing hdev (intrinsically purges queues).
-> +	 * Some protocol close handlers (e.g. qca_close) may still access the
-> +	 * serdev device, so keep the serdev port open until this completes.
-> +	 */
->  	hu->proto->close(hu);
-> =20
-> -	if (test_bit(HCI_UART_PROTO_READY, &hu->flags)) {
-> -		clear_bit(HCI_UART_PROTO_READY, &hu->flags);
-> +	if (proto_ready)
->  		serdev_device_close(hu->serdev);
-> -	}
-> +
-> +	hci_free_dev(hdev);
-> +
->  	percpu_free_rwsem(&hu->proto_lock);
->  }
->  EXPORT_SYMBOL_GPL(hci_uart_unregister_device);
+> > > diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
+> > > index 0f6e7cad1100..14691f1008a9 100644
+> > > --- a/drivers/i3c/master.c
+> > > +++ b/drivers/i3c/master.c
+> > > @@ -1614,9 +1614,7 @@ int i3c_master_do_daa_ext(struct i3c_master_con=
+troller *master, bool rstdaa)
+> > >   	if (ret)
+> > >   		return ret;
+> > > -	i3c_bus_normaluse_lock(&master->bus);
+> > >   	i3c_master_register_new_i3c_devs(master);
+> > > -	i3c_bus_normaluse_unlock(&master->bus);
+> > >   	return rstret ?: ret;
+> > >   }
+> >=20
+>=20
 
 --=20
 
---WO0uBpyJQFPiwYFx
+--TuGhWZbTA6KjkQnS
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCayADiQAKCRAw5/Bqldv6
-8r6bAKCvfRQ71dHMLY/gUxupVfLOGjJTuACeM3wuV4KJNSYwzTVGDIfvO1xWWEs=
-=nmYH
+iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCayAGgQAKCRAw5/Bqldv6
+8vaOAKCwN4WvmN0F9+TvL2kXCP/wk/WWigCgkJdSyyiX8SQssjHfymk9lUav59s=
+=FEGh
 -----END PGP SIGNATURE-----
 
---WO0uBpyJQFPiwYFx--
+--TuGhWZbTA6KjkQnS--
