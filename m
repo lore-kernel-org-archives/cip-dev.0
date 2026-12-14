@@ -1,42 +1,43 @@
-Received: from AS8PR04CU009.outbound.protection.outlook.com (AS8PR04CU009.outbound.protection.outlook.com [52.101.70.39])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.75036.1797254994646603083
+Received: from DU2PR03CU002.outbound.protection.outlook.com (DU2PR03CU002.outbound.protection.outlook.com [52.101.65.17])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.75176.1797255340260822048
  for <cip-dev@lists.cip-project.org>;
- Mon, 14 Dec 2026 05:29:55 -0800
+ Mon, 14 Dec 2026 05:35:40 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@siemens.com header.s=selector2 header.b=WWoMMjNT;
- spf=pass (domain: siemens.com, ip: 52.101.70.39, mailfrom: jan.kiszka@siemens.com)
+ dkim=pass header.i=@siemens.com header.s=selector2 header.b=u/jw0lnX;
+ spf=pass (domain: siemens.com, ip: 52.101.65.17, mailfrom: jan.kiszka@siemens.com)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xWT7vxRswRHddRpqLbYRqhHhDD1nZ5gJv6ddh5HgQ8j02ITpKg8vwW8SD8yR84Qvehqr4wCt1Q3CNhYW4Po/+fDDkLSqUM77f6K77aYCKan5O3TM0L308Q/Pcehp02JrCEGmk51mj2OfC+1jdhuCOzOYwJuA23Xeqk7Jx1NqEkNKwAJrzMnN2AO8E09hHlGosxBnJ+Gz1jP72a/UjZFRjd2SpRlzqCK+Iyc40SRFk2mW464NIEvC64BX+P4WZOyVL0f9E6jRT/QQ8Sgnm9kths1p1+g7X4fVl9ksS8AIKJwvAiQB4+VxFGxSPLZzZQD/6J3lP0lHNw1t4UZzkIdSJg==
+ b=qOcweeQoHclqJ4xXOwd00bJMB+KpaUmcZvKU5kWcQwGi1sccfF2j5jX/KDvMo/J4+LrYtmBhWHLWD2cnhLDOfU9PoFpiacgzU5PZNJzKVPQOaDbFnp7DZ150ozADBtiGX9/tCS5jVh6oqrWF7QfxqpGzzATtDDmLj0WtrtleuLh699GoN8W9O8tfIuPtQnDwMmt/rXbDSl+mc4xG0WbV2lhG64DPsjWn30ptjzoZ/MroSmqslfcexlIZsjN9EYVQTkpQcQS+yQ2f6m9tM03X7X7x9InKsO3bUZADlmEbiyViSXpkmiGkcMQ83+cgCCht6u1wqCr7HC+gCg9ZxAwPzw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0VkZySOs1DyJjI6lj5DfLCPawjBFYOJOXeHGPDp2RKA=;
- b=YzJZ+bOJOOzLTbbVurL5ohuvaAh3I1QQFH7xjgtF0nW9VMMVwLB/0iKJppEarwL5s8WWH/yXPDPP4DRSpEe01YDQi+HeQi7aq5fbQtn5KyjfAmGqem3HeUBtSflUz3J44DWnGbxCc8BMGH81e/a1n3UOGbva9w+2vtpjI+r2eXqinaFy4Lm9Ady2rmSDuYOz07Zr9Eh6w9NqjwJUnNo95sHQJd01UXtfRt4BGAFQ1PTi2UjSAg5B1FHGizBNDWYkzrWZOr210hBp15YFRpE98wzYYtWYElIkHt3I69cfqexUgc30CvyOyMIQG+BuIUYaPEDhqxN4xWZQwKh1Ps6QBQ==
+ bh=f2QQK2bYtyPL8POHDs9suz+YP4MfHAH49NTQs9QC8po=;
+ b=UDn2y62g2TEXRaZ8OSgMObtnjCpQaf2rbV9pAYRq60/QgABBh+3FQaEBLlog5K5M+6K3bldNwm2FDvxqE7O44F/RrLGrot8ROby1N5WsnuQaXu8g1RicDhWRsYuqwiRaB9PUgmtOKbJSmk61GNQvM8Z9gedY5+062GHoSnOGRIgmNHGzkxa6+qqfPWAGoh6GZWzaQCBwR6JJSDZvl5itl/C+7Ktpph5+hRN53lB/7I6jlWikWTkbnqJvX9C2e2+gofsQ1ga5W+/8WZ0htFh+em7/O5KA+hHrAo4/TdHRPYEQfZ6AZ1Pju8RXzf7RGjf30Y4y4pkTaDl8PYxmSuBoOQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
  dkim=pass header.d=siemens.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0VkZySOs1DyJjI6lj5DfLCPawjBFYOJOXeHGPDp2RKA=;
- b=WWoMMjNT4kli/D56coaai7uJQ8+ETNDmk6BTdVb+VXuuEIH1pJXEwAETLE27+AUu+lygYMWqm8TtSZYnYt5unxP6l/VANbrdS7KCohNmBJ170rOOLZSTQcmqp3MtQJ+YuOPUxe2dJSQZOw5sXKiSp7xC+oo6n6PEsym73z+slSgeCDKOWn6kx1kvN8DecrdZMZQrFC181AZcFL5dBRMhGnwigWEYW4YV5R6cwyev5tsHLfAU3yqmLdrWlxjYTy1mhXecaMh8mJjRZWHLr8Qvdt1Q4s61R89XkkYfvqeZr9BKaBAcfMu8fxx7E5ZCoEH7Q8ALUVzoLrP3VnTwUj8QlA==
+ bh=f2QQK2bYtyPL8POHDs9suz+YP4MfHAH49NTQs9QC8po=;
+ b=u/jw0lnXIzAwfZFjUX2/G4b0KUXYt+yLBFrXng5qk0kNks6HinrvnEfaBtnQ8BBx2aWjFLmWq9k9+LkPM4wpI8fIc++ZghYaTQJVkreCQnmBo/T6BQMhVntthtxLNy2AjMepTx9ZfaHKa0GYnPzfnorLecWNCXvggfvwLCxoBkmiTv5vdOwYp+C6zHIp6051KyQ5DqFivE55LXdaLxzw7eWBYLJ2CclzPV8rO+KH38phhYmzhOvui8Qa3h7DOiYRoiyG0h455sVrCk7jRKdERR6ltYa9xhoT4DLTUtaNC8fsffEFjvKQcAP6Nuqzz9f34hQKhQf7amirxsgbvCVJ3Q==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=siemens.com;
 Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:785::10) by AS8PR10MB5952.EURPRD10.PROD.OUTLOOK.COM with HTTP
- via P2P; Mon, 14 Dec 2026 13:28:54 +0000
+ (2603:10a6:20b:785::10) by PA1PR10MB9459.EURPRD10.PROD.OUTLOOK.COM with HTTP
+ via P2P; Mon, 14 Dec 2026 13:35:36 +0000
 Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::fbce:789a:27cf:d1e]) by AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::fbce:789a:27cf:d1e%5]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 13:28:52 +0000
-Message-ID: <e2975cee-1c67-4477-9122-5a064b588089@siemens.com>
-Date: Mon, 14 Dec 2026 14:28:51 +0100
+ 13:35:36 +0000
+Message-ID: <e5e29516-7d11-4596-b0b7-28d00a301313@siemens.com>
+Date: Mon, 14 Dec 2026 14:35:35 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [isar-cip-core][PATCH v2 1/2] security-customizations: Move
- ClientAlive settings to ssh-hardening.conf
-To: Gourav Singh <gouravsingh@siemens.com>, cip-dev@lists.cip-project.org
-Cc: shivanand.kunijadar.v45@mail.toshiba
-References: <20261214100504.522254-1-gouravsingh@siemens.com>
+Subject: Re: [isar-cip-core][PATCH] initramfs-factory-reset: use 1M block size
+ for wipe and show progress
+To: Badrikesh Prusty <badrikesh.prusty@siemens.com>,
+ cip-dev@lists.cip-project.org
+Cc: quirin.gylstorff@siemens.com
+References: <20261214100829.624620-1-badrikesh.prusty@siemens.com>
 From: Jan Kiszka <jan.kiszka@siemens.com>
 Content-Language: en-US
 Autocrypt: addr=jan.kiszka@siemens.com; keydata=
@@ -82,111 +83,127 @@ Autocrypt: addr=jan.kiszka@siemens.com; keydata=
  qH4kDzsqKX8zzTzfAWFxrkXA/kFpR3JsMzNmvextkN2kOLCCHkym0zz5Y3vxaYtbXG2wTrqJ
  8WpkWIE8STUhQa9AkezgucXN7r6uSrzW8IQXxBInZwFIyBgM0f/fzyNqzThFT15QMrYUqhhW
  ZffO4PeNJOUYfXdH13A6rbU0y6xE7Okuoa01EqNi9yqyLA8gPgg/DhOpGtK8KokCsdYsTbk=
-In-Reply-To: <20261214100504.522254-1-gouravsingh@siemens.com>
+In-Reply-To: <20261214100829.624620-1-badrikesh.prusty@siemens.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR2P281CA0045.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:92::17) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+X-ClientProxiedBy: FR4P281CA0029.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:c9::14) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  (2603:10a6:20b:785::10)
 Return-Path: jan.kiszka@siemens.com
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|AS8PR10MB5952:EE_
+X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|PA1PR10MB9459:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 2a67ab04-383d-44be-a65a-4e3eedfeb88d
-request-id: 66c1fb20-c769-4719-10b4-08df59e6320d
-X-MS-Office365-Filtering-Correlation-Id: 66c1fb20-c769-4719-10b4-08df59e6320d
+client-request-id: 8cd1620e-2347-4b37-bf8b-eca9d516a4ee
+request-id: b31ac213-2dec-460e-4e81-08df59e72270
+X-MS-Office365-Filtering-Correlation-Id: b31ac213-2dec-460e-4e81-08df59e72270
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|56012099006|11063799006|6133799003|55112099003|22082099003|18002099003|261102123227099003|261009223027099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info: sLCODArQ3s74nKg21FkPJqJw8p6tTFfq1DpDuFLHebe6Fo5eQotMZXGVOzCl2EHSZTQ7NpXZ4Tijffm4qNmNnP0w+B7HeT+NSrhGOEXofupE0P/MIpsgkKCkeTvKUd8O5VtphfzKZPUw3XW2WXT+4aXoYWLUdO/PrVlO/azSGyurXsrpjF38LabNpAzhBN6HUPTXYwxw5npwpO5hYw73He2+upkallVqpu1mDgv8hKxQk76xIlUN4+0Twk3WTQjCEOy2q2zwYFpIfx1hnL0tBmBRxf0votm5hnQAYefrjRjP2tJnFXiKNT/JIa+y5FsN4EqqIv3hE+XSrnMFG+ZrHWoWaLLqu17pJwBEqFBJkvNgFB8qxhoxNiFlxtubNzKfeo1h8vybpYZEPhT/YTYtgFj0YE5ffXifLiqf55fjzrFo+UuO7ww87LAFQ/fm/vHc36nqMAn0ywUT0i45Ul/PF7MvzxSO23C2Uh/PInoZRcla++GckjJbYkclL5Qkw0XxRHbF3zyHMhPffDLxfHCTAMMt3zrPaZxNoiY4/jJetKxB0iD7oGjNJ8z8yYUvjWzgzq5Wu6iFbq/4bxVXmiD1x5AO+OlAXyXoj98dQhYXi6l8TfcGZX/7gBAuoHVuGoEJlfLF56c/vifJjVjNkuWo7T7N7TyWr5ljNJTI38D5jvc=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(56012099006)(11063799006)(6133799003)(55112099003)(22082099003)(18002099003)(261102123227099003)(261009223027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|18002099003|55112099003|22082099003|10067099003|56012099006|261028144727099003|261026121527099003|261102123227099003|261022075727099003|261021121427099003|261021123027099003|261026140227099003|261022105027099003|261009223027099003|6133799003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: WdSUC8CxGCjn2WShiocT952zrbJmRbcQRWr5uf+15CuhzA9ih/kRlJRsA4uIquExe7XzZS+1KPt+ej7Ciz/m/l9rX6LRuedPixfuOKuQmVt2WW97rNWiNfn5Q2i8v4FMoy/YPCmS853plDQKp1y/9l8q5O+VYqYHPvdxXGTdHzdN31QLh7WqgmcYW4N1CRkGQXPgpTJA1m1VD9489ppohsYwnwJG1frlUa8F4BjWyAwHJ3kxv3JwehKyDdzWl49kVP1smylhc+rTx1CaOTYk6HjrdNnklLQypnTaLhOqz6i8NRbhhvVf0MWWS+zS6CnzDM2SyccRXaLD1u/7xgOGOwJ9nc//aMJOeVRnhlVr9q3AqNYOskcVWo0fQTvdrJ7ATsCur1lbLI32reN5F5/S5nDgwxOmFb5GLM974Jt8Z5WN46ezsDeMtJ9dV46piC4rt4GWPvmgtnrP9NmiKIb2HeSdmB+n8pKFbOV1xRrfBqdwfMoypdaVzydlCBlnC7ZuHNExnC14i2CqPlAeWQyIlNLYN4k+p7t653xS/nUDHPCQGqrmXT5GGOVwi1KkgoWHmvM78dRQmg2roGpgx69+2EilERlEunEjmRW5l5yay+oNuuxzN6CGY0czzvqDSRHjdND1kMJ+I1WtUwX4HZUTolwkFSxtxxHygfeuix8/Vc8=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(18002099003)(55112099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261102123227099003)(261022075727099003)(261021121427099003)(261021123027099003)(261026140227099003)(261022105027099003)(261009223027099003)(6133799003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cGg3YWpOM1RTeEdEcm8rUldZdkNaLy8waFNMcXJUQ0htMDZVVzNuYlMvMmcz?=
- =?utf-8?B?ZVVqeGRQT3pldDhBcWhnOXFucG9kOWxVOUdSNjV0cFUvOEdsNDE0N1prY3Fj?=
- =?utf-8?B?T1lYaTZNNktlbkFrNEFRamJFcXplQVplQzBYVG91b2hMTXlydE1YUEhwRks4?=
- =?utf-8?B?cWlOVWNydHlyVUdQMXB2ZENKL3NLWGlxc3o2cmxoL3RWMmdIYkpEVEY2RWZx?=
- =?utf-8?B?VUY0RmlsQjkwN0NsemNva0xiN0s5dUdSQ3BUcUEvd0RFVndHOWpqY0ZSSDdI?=
- =?utf-8?B?RFFZZUJJcHdTYWlTWXZVK1ZFZ0RiUkcxWGNOMmpBZm5sYUFibmVGR2haZFZJ?=
- =?utf-8?B?WUQ5QjZqbGZZdU1TMEI5cDBveEdiSEdKTmJ1R3J1ZE0yTGVTNlpOOFZqQkVN?=
- =?utf-8?B?OXVadVIxR0YwbHJyajBiQjJqa0VqdWRMWU9MUVB3TGRCejQ5a29ORkZGa2Iz?=
- =?utf-8?B?czhMWDkvd3hHcllGc1FzV1lkT0d4SmtTaGlTenp3eXRkSmw0UHkzL0x6ODhN?=
- =?utf-8?B?M3BWb2ZXU2hJS2RuVE5BdXY5Smh3R21UekEyL0xyTVhBTGxqTGI2L29sUTdL?=
- =?utf-8?B?REk5RjNMYmNDRzZQZnJ1bnJ4My82d3RIaFpCdmFlMldETXQzOWNTZ1A3U2lZ?=
- =?utf-8?B?WG5haUwyK0ZUdTVRQW1vTWJjYkFpVEZScEc5K25GZXdzZHN1TElhWWRRckxh?=
- =?utf-8?B?WklGM1QyWVdmY1E3U2pEZitINlhCQTNkeGpOKzFRbWtNK2pyYUIwdVFGbVo4?=
- =?utf-8?B?L3UrdmR4TGZYR00zR2F2bDhyMzRmUW1TNGQ0Z2FiSG9EVEpidWM2WUJpa1ow?=
- =?utf-8?B?aDVDOGhZTXBBRnF6ZXprdjNxRURUK1FZUUZKaEU5Sk9RNHdLaFliZjFhTzRz?=
- =?utf-8?B?YWdmdmhlam5OKy9VbEgzQXE0UGxPUUM3MTNDVzVUQURyVU5ZaytxanBmVE1H?=
- =?utf-8?B?TnFQNUtsV0QxcE9naXI5OE1uRlZUREp0UHlSUG1yUld5VmRCQWFUNWExUWFZ?=
- =?utf-8?B?ZVE4SDJXZWNzalZHRlMzZGJxMGRiemRaM2VxQ0ppS25xVGUyaU5jM1pCZGg0?=
- =?utf-8?B?eGN4dzZlSWpBS1RlQm1zb1hHWjNWd2M2TnhKemx2N2JvanZnN3QydmdqWU1M?=
- =?utf-8?B?YTRlUVVaL1IzaGg3NGw4Zm42SW45cFAzM3JRSzFjNUdPRWxSUjd1V2IyTmhL?=
- =?utf-8?B?cW9NUnE0b00rakQ2R3ppTXIvSm9YRURYY1NCVmhhNHpHRXVuRHBHWkx5SHYw?=
- =?utf-8?B?elZKUGtFTlNtRjMxeEU0NjlFZ01mZXp2bmRYU09IUU9WNTE3aTR0OFBGTklu?=
- =?utf-8?B?c2pscUdkRnV1ZVdVSW1rZnVkdHdka1dTYXFxb0t1bnJQdS81M2RVb0tmRXQr?=
- =?utf-8?B?bGFJR0E5QnNKTFFQT0JDRkhWVWlrV3FDNWdNMVBpMGFvTzJ1VXAyL1VnbURK?=
- =?utf-8?B?YmVuRlRMQnp2dGdJZFRxQ09KcGwzblMyNXpRRVZsRkFoNHFhMXJ4TDFwbndB?=
- =?utf-8?B?QXhld2hJSi9ISWY1Uy9vWXZHUmhJeEdaaTZnbGJRd2hTR1hQU3J0eThJZ1NN?=
- =?utf-8?B?MGlJWW12b1V2Ym5wbWtlc3orNGFuaXRBZFFucHJmWHhpNXFYcG9xZCs2cVZp?=
- =?utf-8?B?RTg5eEZVWGNTOTZTci9Ud21FT3IxYkk1RFVOdWp4UFY2Qnd5UHA5d1V0NUI2?=
- =?utf-8?B?MnZrUVEzK2c5eTM1YjBBeUZDY3JFclhFY2h3NnpSeWprSEFPNkdzZlNEazYw?=
- =?utf-8?B?Uy9nOGo3NVRBNFJOZTJYS1padCtEVDRWUUZpV1FScjV2ZnR3WDdsOCtmQU9D?=
- =?utf-8?B?ZmhFODM0ZU1YalVWaTNSMi9wTmJ3bW51TVFBNkRGODlZL3M2bUVEeTVDZXRv?=
- =?utf-8?B?SmxDQXMzSHp1WEpLTWhaUWFGR29qWUNBZG1OcmVBdVpSSFRWUjVTM3RwZ0Vx?=
- =?utf-8?B?L3M1Q1VDWVlOdWw3clRaL3o3VVlUcXR4a3AvdEVhajc1U2FGYkRCY2ZvU3ZV?=
- =?utf-8?B?TDB4eSswbThGTWpMQjcwa2dCNUxNTm1Kcm1kT0VRL1dYaHMwQncvelJ2Qit5?=
- =?utf-8?B?cllDL3ZCNTNDNnFKdVhxbm1PbDZEZDliNVNiZ0I5bnp2ekRlRkZCajF0Qkhq?=
- =?utf-8?B?UEpHbTQyTnRDczUwd2l2MEtaOS9nbTM3UHJCTnhDOEpVdldxZE02K0dNUjdt?=
- =?utf-8?B?MDhVNDIwa1JnMXhoRWE5by9CczM4eFl4YTdseDlGS29jWlRxNmR2c3htN3ZF?=
- =?utf-8?B?ZW1POHYyU3ZvcjhVeGV1c2VtdHhpUkM4TDdIZ3JTWXJ4QzhuNWU3dmlOeXFW?=
- =?utf-8?B?WmluRVphc2VNSUcvN1VtQ3hIK29WVkt3aVVHSWtGb2hVY1R2VThVQT09?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?aFd3WlhCbDFqQytBeXAzRW9HamwrWEdwYjV2V2UzVkZiWS9EWmNxa2VMdXVw?=
+ =?utf-8?B?dHV3L1FhWGtubWxEWmllMW1wQ2JiWlNhWHJzOEdFeTIra0U1SWRHZ2Noc096?=
+ =?utf-8?B?bE4zbFRvZkpwcThxQjl2bDVmY1BHSnhHdms4R2Q5M0RTZzlqWmJNMGh2d201?=
+ =?utf-8?B?aEd2ZGcrWisySE0wSFpveW5rMWZRN0VyMjYyMWh1ei9wajJlUHdLeHh2MG1T?=
+ =?utf-8?B?eTQ3eWYwSjZXQTdqUzRzUWhIVE8xeXJadHhUWG14SkhyTjdSQU5rb3RGSlVS?=
+ =?utf-8?B?aXNZcFNvY3dwOU5LVEMxMlRLVURDRkE3VkUyUEF3by8rTFRKSExUYXA1Y2VU?=
+ =?utf-8?B?SEdvMXFaZWZmTVZHcTU0bEZCbGN4WWFJU0UwakJpVGI4TGhOY1hESkZNUVJj?=
+ =?utf-8?B?SUgzallQYmhyR0NHVi9ORDZ1dEp3VWNrNFp5Ync4ZnFwM0FKVjFmNmRGRDRy?=
+ =?utf-8?B?ZE5qa3F3UVlGaHcxYWVqYVkrUGJCOEJoVTZzMHBnMmNoSkZNdUltSFN6Wmt6?=
+ =?utf-8?B?VG1xUEwvOFQ2YkE3eS9OU0h1bUtweC9jOW5YNk5xb1YxeUorTFZwMk1SbGdn?=
+ =?utf-8?B?S1R6RExyZWlsNG1vWjJFMW1NaGN3UVB4aXAvL1hPUEM4d1plWmFzNVJxcUl6?=
+ =?utf-8?B?bllwNFBvb1U1eTJmd1ZoWWtxTUUrM05SaElTZkl0VndTbFdYQUtQNHhjNG1K?=
+ =?utf-8?B?dGtXYWtaNTliODFHTWUwS0Q1ZWNMUFBZVU1KeHZxZVl4MENXSFdSMWEydUwz?=
+ =?utf-8?B?K0g0QkFidTdwK2FiOXBmeGFIbW1rb0NBd045dkhNN2w4TEZ1cURaekMwYjd3?=
+ =?utf-8?B?SG42Y05VcURwNXF6Y2Q1VGNXeFl6Qy9sbVhpRTVNQlhHL290b04xbUh3Yy9O?=
+ =?utf-8?B?alI1dm5KakxpK0JzRkRsaFl6S2xoNitxU0lXKzZpUXVCRk8zdmFJT25ReDE4?=
+ =?utf-8?B?VTBzTVpWWGpEYmpZWGFLUHU2MU5OcS9FQVpnd1ZlSk5OREtGNWcya2xzeE9i?=
+ =?utf-8?B?SnJ3Zm1rakpiMzk0U1RraWlPdmFyWitGcDRVSkhGaVhITUFSYzJOVklTc2ZC?=
+ =?utf-8?B?Zmc5NkN5aXJrR0dlUytxdGRUNkVNUFplQVZuRU15aVNFTzlyTVRkYWpBNUk0?=
+ =?utf-8?B?MnBFeG40a3lDMWRoRWNlMUpidlc2TlkzTDZDclJWV3pFaVBjSGoxSTNRVkVN?=
+ =?utf-8?B?MlRLWFgxbUl1OC8reWdiWTVtQTl6QUNtdHNYblQ2MDVyRTdCZkpqc2c0bGds?=
+ =?utf-8?B?UWJneG9WOXpEL1BFa21mSjZDNWlMb1VpeDVMYXFTYVlreC9vKzdGa2RFblhj?=
+ =?utf-8?B?TjBVNUxzVVJ0RUdmZ3phZ0luNFp3OFpHcmNjd3FzUWNFVGt5YklHUkRZaUVj?=
+ =?utf-8?B?VjRYeVM1R0lBZWtMZEVUclZlT2xLc3VkQW9FSVBjQUl2RVF6b1dDQWJERE5z?=
+ =?utf-8?B?cnNXYXBWNFRnZUhKZ3k2T0pmaGNYdUpCYWV3Y3hJK0ZhNjJabkRnVzh6L0VE?=
+ =?utf-8?B?QUJXMEZxVXQwOU9lZEhEK0NOYWpqRVVtMkdUcTEvZ2UwL0xvUEJHSUQ3czEy?=
+ =?utf-8?B?K011WU5WbmRmcnlDNnA3Zkp5SmV3aWQvak9jUEc1eEpFcEkyZWZhK3Y4K2NI?=
+ =?utf-8?B?Sk8wUXJJVStYc3JsbHhPL3Z5T1ZUTzBLeGlXMGF5blFYN2ZBQ0VzTXcrc3ps?=
+ =?utf-8?B?WlpqVStJMFp4T3pCci9MQjhmSHArOWt2Q3pHMUtkMDd5QmpONVF3Z0Izb1JX?=
+ =?utf-8?B?N2g2OFRjMXRuUUFrZ1pibnpEVmI1bi85ZDNuZU1jV2N4enIvYkR6dUQ1WTRs?=
+ =?utf-8?B?bk9JbERpcEtvYWhrMEFhZWpnWkFHd2liMmp2S1NRMXRqY21PYkRIWkl3ay9G?=
+ =?utf-8?B?UldpNkFkbElJdEIyLzFMVjlENVlFQWFTYTNLTU50M3NJOHg5T1dsN2d2aFNQ?=
+ =?utf-8?B?L1U5WUhNYmxpbU50SFpHWXBMYUpNQWlveW9EOUlrMFZYeEFEWWsyeGVBQVFZ?=
+ =?utf-8?B?SW1yZ1ladkNMQldYb21sOWh5aUNYdTB2OWE0SjJsZUpFWHYzMUZ2QWJ1dXRL?=
+ =?utf-8?B?RllLdDdsMnhaTklYUU82VFExU0hNampUNCtXQVRFbE1rU2dyUUZER2lpdHFh?=
+ =?utf-8?B?VnZJQlVNZzRuSmhSdkdYdWRYSGM4cFpuMDNtVjVWLzFWWE5vNEkzRnRpOW9J?=
+ =?utf-8?B?R3BnSXdjVnpqTjNYUUxCNW1MT1hMS1liZ3VnMjZIZzNEemRoTUVoamJKbk14?=
+ =?utf-8?B?UEYwOXF6TjN5RG52Q05ZMktMNndEZmJhYklxUWNPeVQ5SzVDVzZwbzh3Y2tw?=
+ =?utf-8?B?aU0rbU5XM2pWa2hQQXNJdHdhQWNoaThDUWpXNldCREM2V1pKR1FUUT09?=
 X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 66c1fb20-c769-4719-10b4-08df59e6320d
+X-MS-Exchange-CrossTenant-Network-Message-Id: b31ac213-2dec-460e-4e81-08df59e72270
 X-MS-Exchange-CrossTenant-AuthSource: AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 13:28:52.7729
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 13:35:36.0964
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: I8Q3aKNlOFucz9mH6mGAtTpDhdiHmKSzuvmncsdDWHKwu0JYXewdOGd4UnDnZELzPxTBC2uJ0cLFSBs6knn5TQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR10MB5952
+X-MS-Exchange-CrossTenant-UserPrincipalName: +AmlxI9PvxxjfOplQSZJ0pHR7WBg3z/6CxDWvfxPZTVG9n6qmqJvOQM1YYG/4uLYmwdQaBr7bkfNpeA7Eoaa0g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR10MB9459
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Mon, 14 Dec 2026 13:29:56 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25374
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Mon, 14 Dec 2026 13:35:46 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25375
 
-On 14.12.26 11:05, Gourav Singh wrote:
-> ClientAliveInterval and ClientAliveCountMax are used for dead-peer
-> and connection-health monitoring rather than user inactivity timeout.
-> Move these settings to ssh-hardening.conf where other SSH hardening
-> options reside.
+On 14.12.26 11:08, Badrikesh Prusty wrote:
+> Commit 810ffbe5 ("initramfs-factory-reset: Wipe partition before
+> creating a new fs") introduced partition wiping prior to creating a new
+> filesystem during factory reset. However, it used a block size of 512
+> bytes (bs=512) directly matching the blockdev --getsz sector count and
+> provided no progress output during the operation.
 > 
+> Writing in 512-byte blocks with conv=fsync causes massive write
+> amplification on flash memory and millions of syscalls. On targets like
+> the AM62x EVM with 16 GB eMMC, zeroing takes ~15 minutes with zero
+> console feedback, making the board appear frozen. On larger media (such
+> as SSDs with hundreds of gigabytes), a 512-byte wipe can take hours.
+> 
+> Switch to bs=1M for dd by converting the sector count to 1 MiB units
+> (device_size / 2048) and add status=progress for real-time console
+> feedback. This preserves 100% physical data sanitization while reducing
+> wipe duration by ~80% (tested down from 15 min to 3 min on AM62x EVM)
+> and ensures users have visibility on long wipes on large storage.
+> 
+> Signed-off-by: Badrikesh Prusty <badrikesh.prusty@siemens.com>
+> ---
+>  .../files/factory-reset-script.tmpl                          | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+> 
+> diff --git a/recipes-initramfs/initramfs-factory-reset-hook/files/factory-reset-script.tmpl b/recipes-initramfs/initramfs-factory-reset-hook/files/factory-reset-script.tmpl
+> index e9c76d9..93c3593 100644
+> --- a/recipes-initramfs/initramfs-factory-reset-hook/files/factory-reset-script.tmpl
+> +++ b/recipes-initramfs/initramfs-factory-reset-hook/files/factory-reset-script.tmpl
+> @@ -73,8 +73,9 @@ if /usr/sbin/get-factory-reset.sh --delete | grep -q "factory-reset"; then
+>          if [ "${wipedisk}" = "true" ]; then
+>              log_begin_msg "Clear device $target_device"
+>              device_size=$(blockdev --getsz "${target_device}")
+> -            if ! dd if=/dev/zero of="${target_device}" bs=512 \
+> -                    count="${device_size}" conv=fsync; then
+> +            count_1m=$(( device_size / 2048 ))
 
-"Move"? Where is it removed from? Are you missing a hunk?
+What if there are trailing sectors, and the device size if not
+1M-aligned? I guess we need a 512-block run for those afterwards, just
+to be sure.
 
 Jan
 
-> Signed-off-by: Gourav Singh <gouravsingh@siemens.com>
-> ---
->  recipes-core/security-customizations/files/ssh-hardening.conf | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/recipes-core/security-customizations/files/ssh-hardening.conf b/recipes-core/security-customizations/files/ssh-hardening.conf
-> index 3699370..5e41e1b 100644
-> --- a/recipes-core/security-customizations/files/ssh-hardening.conf
-> +++ b/recipes-core/security-customizations/files/ssh-hardening.conf
-> @@ -8,3 +8,7 @@ MaxSessions 2
->  X11Forwarding no
->  AllowAgentForwarding no
->  AllowTcpForwarding no
-> +
-> +# Detect dead/unresponsive SSH clients
-> +ClientAliveInterval 120
-> +ClientAliveCountMax 0
-> --
-> 2.39.5
-> 
+> +            if ! dd if=/dev/zero of="${target_device}" bs=1M \
+> +                    count="${count_1m}" status=progress conv=fsync; then
+>                  log_warning_msg "Could not clear partition $target_device"
+>              fi
+>              log_end_msg "Finished clearing device $target_device"
 
 
 -- 
