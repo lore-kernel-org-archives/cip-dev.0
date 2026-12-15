@@ -1,44 +1,44 @@
-Received: from PA4PR04CU001.outbound.protection.outlook.com (PA4PR04CU001.outbound.protection.outlook.com [40.107.162.42])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.103959.1797351844284912538
+Received: from DU2PR03CU002.outbound.protection.outlook.com (DU2PR03CU002.outbound.protection.outlook.com [52.101.65.61])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.104224.1797352326611975776
  for <cip-dev@lists.cip-project.org>;
- Tue, 15 Dec 2026 08:24:04 -0800
+ Tue, 15 Dec 2026 08:32:07 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@siemens.com header.s=selector2 header.b=Coi7/MqN;
- spf=pass (domain: siemens.com, ip: 40.107.162.42, mailfrom: jan.kiszka@siemens.com)
+ dkim=pass header.i=@siemens.com header.s=selector2 header.b=oh8GYdKT;
+ spf=pass (domain: siemens.com, ip: 52.101.65.61, mailfrom: jan.kiszka@siemens.com)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rOQb1DCumoElRdNjK4RknCSY9PmGOTUCAVEI0OZ/RTP5JXTn5HLCNQVG2EKJueRMLuJbrPQUL6VR6LivhPqYZ8aECwN3nsj+UfTHuGVmJMWzl7LVNgkzU2hds0Sf8x/LCiY+IUlJ/WNkbi3L6O280sqEIFXQM2JfEVqRhEbRbQ8HbStSyd0dJ50L8hv6qpR0E04Yi0jTt8l1n2NPVjYB2kAKSMSE0jQxO0lTFMLsQql7bn0qeoqFfX7PbOOZ/DikhfzIiS28zaJ/zEkWzOqVeG+W+sct2LeuwfYr+3WnBJiW6mZwltxD28GI+XLlHVgd5Q+3q2BKgIs2HOvm80AnJQ==
+ b=g6T2HV6Ibl/23zHEfb3YSHqedjjDGXJ7OiQTrpItbLyqKX1/0TL0VkMzseRVkSljTwtZHLATh4lJjnvFEiRz6BTFecABHX4hwGibq7xveW9RAERTbR+luFwuSRbvPqkeP3bxR7pG9WU/AzD1yWo25me3rgIlFg6aDXjQ0UqrifNeP1sAsldxyFumTGAqnYJAQ9gkCDD0gMoAVH2f2zezL4AU/FyvbJor6wcZ5THthmo5/szIDiAqzJ5AQPEhPRIXF8L7fI8304liY2Swgtcm4q3j+PUkOi+r0PHkzJTK4QMsC31+s83di6EyzqRiy3q9yVY62yguidofxRddrI+dxQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=UV9XhjpNtLrzEWv7ooP7MsJIi5BdYAnTCkPjLF+eN0U=;
- b=ulA5U0CQg+Fx8c0uPHD6cnjDdqLvL9Bw3G22GgdmILy1QFYjlyj6hoFTVZfMlu/Frje1YKJKCXQTqqQmZnEfadmJ6TdfKaVgg8d9tkKl+Hn9yqelDNDlBtYjxrLatJJmszdPWDoMY2TiNaFKNSyDpBLlWfu44McXN6FC2H2qAwLJg2gXkSrFlJPTK3U0Wrh+zOj5aMq5FYr1xcf6UDUspMLEYcdNvXTQluQuYF7Aopg1R2oIsBAIVdMtlrchjKLLHDwBt7nKYMcdlC0dA3MJ88S5RV1gU/Qg8Xg7nw2PV+6eqXF70nI6OPGnU6xSAdhHdTkex5gZnBOyi0KVBZxX2A==
+ bh=DqHQqquj4DvEvoj4Zt2tvzyvb6Fa/C15jbPxg9FQVrE=;
+ b=YdC8YGXYQ1DZ1XgrHfKFlnlNn/5ARgAKgPDbVFAiPh4rF/k9S2RpH69WTWtjf1d1H06mz+TCs+05NSPABytF5koYEcuuBPNeZkxewXxaUiZ7lBG/lVt5QogK4uMK/aa5MfmIoVBd3ehqcKTe5/AewECH0jsNASl18XAOhvDKuSvOBFW2OuQsRfr9pcQlaU2Xw0V0IFceI84MctbtnRA3mu24T3KyAgFwl8nLUFikta/thRa4qsaBuzxqQ2+BqOGXsDXKgyZAwdZwhQdkeGCdgIj4Zw7Y+gyUn9CS4pmof3qc7pXxkA3Lk1CfWmVAp37DGHMkX67tuhZ+FOxCMeBhmQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
  dkim=pass header.d=siemens.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=UV9XhjpNtLrzEWv7ooP7MsJIi5BdYAnTCkPjLF+eN0U=;
- b=Coi7/MqNhHq5DTc3Out/UvbVab7kwGHlyooXtrgW7acUHwpf6lnEeQ3MiSLeNXtVGFNS9xIjC0WN7QNfAUjBydjS7wlsexx/5ZvVHMap/YAy1FlI+Wk0ap+W5NLIiE/HQlTslgDrfIMd+uyucTbM72mgM8rMCDzIS1WEI+nmzD6FZCUV7jQt+rwecKD9bGwDfo6DJ71ajWoKbtmDaEnOjhNJa0F5ISzsxX+hoxSvbu5egSnd+wtGZw18Gv0zDOe9Y1pFomrmpEaM694+6fXpZdDyd4AbiWzx8On4mIQW2zsUiWshKeAIqgj5pSQ9xIyFIllidXS315S7b7qVKw2Kuw==
+ bh=DqHQqquj4DvEvoj4Zt2tvzyvb6Fa/C15jbPxg9FQVrE=;
+ b=oh8GYdKTmJi7uQpUbGvbZ0YYROMx/NnK8MjBgIIsNK1yY22Mty6Wx5opEdfo/TyNPRyu4AiGMY1ZeVwNoRfMqr5uPdBtJHZEbpPi97x6AVs/lLGwc3/58S2u/vtchG/wBgKrXE+XcEJ/DctOmlVhYEqCQr7yWuOLsnIQRaSFZEwpERN7tvtPk0cnLMWNJj0MCQqiF7NlToiWjjtYPvk+NNB4C8EWEdVWTFcNXD/ndlMKa8MI5/d09FbauR4QQvilJbJqaJPgrrovABgypJ4I09+p+zJDbjLkcBIVPV/Mp4b0cUsBqYlPj0ElV/viRQnLHXuNEVFOXj4FS+T+yiOEzw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=siemens.com;
 Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:785::10) by CPHPR10MB383388.EURPRD10.PROD.OUTLOOK.COM with
- HTTP via P2P; Tue, 15 Dec 2026 16:24:00 +0000
+ (2603:10a6:20b:785::10) by GVXPR10MB8703.EURPRD10.PROD.OUTLOOK.COM with HTTP
+ via P2P; Tue, 15 Dec 2026 16:32:01 +0000
 Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::fbce:789a:27cf:d1e]) by AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::fbce:789a:27cf:d1e%5]) with mapi id 15.21.0731.005; Tue, 15 Dec 2026
- 16:24:00 +0000
-Message-ID: <ddc2686c-63da-4847-8235-17beb18e991c@siemens.com>
-Date: Tue, 15 Dec 2026 17:23:59 +0100
+ 16:32:01 +0000
+Message-ID: <1c2f83a9-b3e8-483f-86a6-8dfd76490173@siemens.com>
+Date: Tue, 15 Dec 2026 17:31:57 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [cip-dev][isar-cip-core][PATCH v3 6/9] tests/templates: do not
- fail the test for an expected swupdate failure
+Subject: Re: [cip-dev][isar-cip-core][PATCH v3 7/9] scripts: add a Python LAVA
+ job generator with Jinja2 templates
 To: Quirin Gylstorff <quirin.gylstorff@siemens.com>,
  cip-dev@lists.cip-project.org
 Cc: chris.paterson2@renesas.com, nobuhiro.iwamatsu.x90@mail.toshiba
 References: <20261214141246.1443907-1-quirin.gylstorff@siemens.com>
- <20261214141246.1443907-7-quirin.gylstorff@siemens.com>
+ <20261214141246.1443907-8-quirin.gylstorff@siemens.com>
 From: Jan Kiszka <jan.kiszka@siemens.com>
 Content-Language: en-US
 Autocrypt: addr=jan.kiszka@siemens.com; keydata=
@@ -84,147 +84,110 @@ Autocrypt: addr=jan.kiszka@siemens.com; keydata=
  qH4kDzsqKX8zzTzfAWFxrkXA/kFpR3JsMzNmvextkN2kOLCCHkym0zz5Y3vxaYtbXG2wTrqJ
  8WpkWIE8STUhQa9AkezgucXN7r6uSrzW8IQXxBInZwFIyBgM0f/fzyNqzThFT15QMrYUqhhW
  ZffO4PeNJOUYfXdH13A6rbU0y6xE7Okuoa01EqNi9yqyLA8gPgg/DhOpGtK8KokCsdYsTbk=
-In-Reply-To: <20261214141246.1443907-7-quirin.gylstorff@siemens.com>
+In-Reply-To: <20261214141246.1443907-8-quirin.gylstorff@siemens.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR0P281CA0258.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:b5::10) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+X-ClientProxiedBy: YT4PR01CA0219.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:eb::24) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  (2603:10a6:20b:785::10)
 Return-Path: jan.kiszka@siemens.com
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|CPHPR10MB383388:EE_
+X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|GVXPR10MB8703:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 892ed164-dc0b-4cad-991d-ba677eabac2b
-request-id: ed07e4e2-3bcb-4277-de09-08df5ac7d37c
-X-MS-Office365-Filtering-Correlation-Id: ed07e4e2-3bcb-4277-de09-08df5ac7d37c
+client-request-id: da5fa6f6-46e7-457e-a777-52f41b5dd693
+request-id: 29e9ea77-2cff-44e4-7849-08df5ac8f218
+X-MS-Office365-Filtering-Correlation-Id: 29e9ea77-2cff-44e4-7849-08df5ac8f218
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|18002099003|22082099003|55112099003|10067099003|56012099006|261102123227099003|261022075727099003|261022105027099003|261026121527099003|261022115727099003|261026130827099003|261026135527099003|261022113327099003|261026140227099003|261028144727099003|261021123027099003|261021130227099003|261021121427099003|261021135927099003|261021133027099003|261009223027099003|6133799003|11063799006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info: iVP693gufMdBR3GznR37HrLSunWaLGzvI+gbawsZcmLlzOkcBJ33cGCOV86toEzcdiSg0WZvYHCyChVljMGCt376eRlUsjH4j7ztX9scqnDijsQnhCGUoDqWtbvZDBjhRzjUTr0XDxu0tV1K4Q8+rB19E9XIlIHRpB78zvyel9uWUfw6Xq7kNa5U6wCarwkDm1sCZl/GNgtcBJktih3ZLvL11UO0IcW0VCV8kWMYx326EesqPywD2zZH16whL3IsVLPitj9/tDNf3+IJCr0bkX1tvN7t71sYQjKY7IDEzY3eC9EseFSaIYPydu/4rjATQUxjjpUNhh6VAkg00vqHamWPJEoBntEac5eWFJ1jiEmHccV0aKGbvN2x8Kn0ZA3mKQZKujKeZKFzkkreMP5jyre/FhvPDaCgpoMCOgsLbqoHhEikb+K7G2nvT5E7L4ngjUZYUUsAi4/noAPoiXeZzq9a1/FKwXT6wrxnhaDKoFHKtlhfJu+qe1dLsN3aZRWHRC0LBywU5runFldaKHVTP0vFbumHTFzZF4lt14dGhNk1IAwDjEzNpbeo0/K4fyA7DfVl7gK+l7UvnZGZT6m+q7vtgwNcTs5mdMg2WgzIOmRWWOwav6XgPi4vs+fL9Q/pbBVu4ozPt9u+KY5QqeIT3Yi6bC7HOSxFjtToediUAHk=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(18002099003)(22082099003)(55112099003)(10067099003)(56012099006)(261102123227099003)(261022075727099003)(261022105027099003)(261026121527099003)(261022115727099003)(261026130827099003)(261026135527099003)(261022113327099003)(261026140227099003)(261028144727099003)(261021123027099003)(261021130227099003)(261021121427099003)(261021135927099003)(261021133027099003)(261009223027099003)(6133799003)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|55112099003|10067099003|261022105027099003|261021135927099003|261021121427099003|261026140227099003|261028144727099003|261026121527099003|261102123227099003|6133799003|11063799006|56012099006|5023799004|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info: fdd6zzVbt9pvON2HN2pddQ8Zz7qAcmfilpmhDsLsBf+EfaAJnQjMm1BSrOh+fnjwZUK0wzU3ZQEiuqVjVvnMV3Lf+eT2JNU0Xuu4+PpqG9g3LNkYM982iWWXjB29FJ8h4PIumXOhoaD1pzTPZWbwoQpJj51FVhH2KT7QfvEQEhM2A+vFTJoj8ibU5+34p6D6ejFyT5hj7brAJO5kKB+PwsyUyXuK10QfcbtcEsppBAfCk4EnkTbKviEq3DH8HEzVDNpRTUn0V2USs+rYHYi56DsVGFGGZDnzzaiKA5+k4Hz4kcpMrJtXBejBfnLVVOeD+oPNSLjC/BfHlKROR+PZK6JwPHvOWpPtvzveKVleY6AwLPmfDW3hRkWeJkRINv4Oit638+itHMCLCBdnbYANWP9DWpCwZkl0uuH06JQn/LN+61tlLBaw4GVr9o5vzMA7WHmWfSfKEpAswW3sWpYNrzKCyp4s44czHdl7Sb2GTpU6R/IWUwPx1qcXg01dlR+tSCvOxwTzy5JKF2iworcQzFGoyYSE1E5k/EXceggC1vyfmsTFFvz98m0Aon+35MXAU6RB4RYj5qiaqG/7Lo/Pd4AJkHnRF1g/p/xct5hvLL5z7Zuu4opWM0QhfCKt0KCDhx2GQ4Eb5wDvvtJLBON1JGFXm+ovpPSm4YzUcwCYP34=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(55112099003)(10067099003)(261022105027099003)(261021135927099003)(261021121427099003)(261026140227099003)(261028144727099003)(261026121527099003)(261102123227099003)(6133799003)(11063799006)(56012099006)(5023799004)(4143699003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?QzRwSTcwN3JLUXdTM3d0OEJNT0h2RzdOcEZwU1c3dzhRWnpmTXVMUDFVSTlL?=
- =?utf-8?B?eDRnRmJOUXlUcnBMbFowSWkzRGFCVVF2RDdoclFWNGNiZkpDRlhEb1AwcjZG?=
- =?utf-8?B?V1doZTdpYnRFZGIvQ2pZakdncVBENVMzOGowS3JkR1JEY25MRUd3WTg1Ry94?=
- =?utf-8?B?VGd6d1Z5dVlSN3lETlZMRm93R3FUUVBod05tSFRxVjJNbUczK2lJUmFhSCtu?=
- =?utf-8?B?aUVVZXNvUDA5WjBPS3d5WGREL2NPWVV2cXNOT0UrV08ybWNnNWl6clhxTGFV?=
- =?utf-8?B?WjZoVVJvNzRiczExMWRLMHY3Y2VjWmtLWFYwa1RHK0J0WXJINm9RMXdEWUlR?=
- =?utf-8?B?ejdiVFA0eWViOC9Bb2JFSEZpTUxKREFTbTN6NUVxOWx1WXdvY1NXQmJLU3Bq?=
- =?utf-8?B?aE9BTTh6M0JMVHBxb3BIdFdUbkVGR2p3aWRhc1Bkb2RzcWtaV3FWc0xrYlJY?=
- =?utf-8?B?S1FJUU9vazNXNmk5VjBXRGpuNm9Zb1hqNEVRUUJuN3Z1b3oyWXFoMTFWbzZN?=
- =?utf-8?B?cTFUanE1MWxyWDB0b1VEZGZtVGxaTTFaSGRJNGdwK0pDc2tieUd2UVZOZDNW?=
- =?utf-8?B?a25uUjEyNzV4dHNXVXBVTWRwUUxqbkswWDE2T1JUWnVPbVY5WnJDeHZFTlBP?=
- =?utf-8?B?MExpd0dWV1dHeVBBT0xLYW01NWdVY21IR3pVcjdTQlBUelhyNXVVd2p1M2sx?=
- =?utf-8?B?dC83d1A0TGhCOUU2Z0NuT2FCcko5NkdMbDFhSzlxS1ZXZWpMMkVHcm8zYTZI?=
- =?utf-8?B?N21mNUtxUndIeWh0MzZqdGNvQy9rdzBDMFhBMG1Vbmp4T1VpRmlYU0dDZHR1?=
- =?utf-8?B?R1ZQQi9neVBuV05XVTdqaTU3Q0Z1MzU5WHQvdEliQ3hXU0dHekwvRmxTaTdQ?=
- =?utf-8?B?WG0zWUJqemtWOTA3OEdSYzY3cnFyZGV6WmRGdDN5ZVBuRTFKZmI0UXJpSXJO?=
- =?utf-8?B?b0JYQ0NpajFGV2hKaHRiUk0wYjdWZUk1SEU1TXRNbzl1RWNQRTFGaDlaNEcr?=
- =?utf-8?B?OExmeFBNME1aZ1l1SmJwcnhmSExFa2E3OVdOUEpQSHJhcGRxcGowOE0yM0VM?=
- =?utf-8?B?MlBEWGFRa3pSRHloY09FSlpTbmxjQXE4a0RSQ052NnRDbjZxeVBkMGZUbDhN?=
- =?utf-8?B?SW8wZW1qcVJibHV0WXI1emV3cFIwN05jRWErczZtVytrVU5FUHovdTlaeXo4?=
- =?utf-8?B?bWppWVVlazNyQythSVpGdlVLbTVJUTh3Qyt3QkVMaVNUUEtOeFNqZ3YwMUhD?=
- =?utf-8?B?WmlWU1pNRDJqeUtqU1o1RnlDb1RRbGsyeTFiSUN5cGx2TEQ1ejBEVnF2VExL?=
- =?utf-8?B?UHRTNWV5S1dreTg5ajdwQUdES0l2cGFHa3ZBQlBpOUxINHRIenJ3Mi9aREJw?=
- =?utf-8?B?NEhBTXMxNEtDdWFSK0JoZVdQTlVVeXFDLzF2K1Y5Y200cGFnOU42RjVzS29B?=
- =?utf-8?B?UEpJUjkxcElOck8ybWx3MEdOZXpCV3QzbG0xYk1XbDZVb0U4ZnhaWGxiWnZz?=
- =?utf-8?B?VzFpZjFjRm82Z3dIMWZldGZHREx3ZU9ZUVZiU25lV3ovdzRqRFJGNGh3aExT?=
- =?utf-8?B?WUhBbmtac3orTjlkaHQzQlNEeDhkQ0RzaFRJRkN6b1RROGFoYVBNMFhHSE1t?=
- =?utf-8?B?aVdmMDgxT09Cc0I0OVlsaXlKV3I4Y2d5YU0wWTlVL1UwNDE4VjI0NmNPTExT?=
- =?utf-8?B?a2lHemtkODFPSjVQUnJaTnQ0RmI3c3BnWjdQL3RKUkZOUXFDVDhFMTJDU3V3?=
- =?utf-8?B?U0QxV09QcERKQkVHN0FnMm5PQWtXTGdOK1drNVBMM0NyaUp1SnoyWVozT25r?=
- =?utf-8?B?YktKMUNrQUdGUmsrV05BWjRjZndibXFiRDBKa3VBZmFoM3NoT0lWR2JjRlU3?=
- =?utf-8?B?M1prdFJQaDcvVnpiSUozcW0zLzV6VXFTQ1RtZUxwbWVteHZGYjFBYStyMjR6?=
- =?utf-8?B?c242Zmc2d1crd2dRRFdnWFFLTDlrZk5NUHJGQWQwaGw3QTFnS1RKWGNjOXh5?=
- =?utf-8?B?d01rME9aUVRCellSQ0NGYmpFdFFFRE1kbE9ZVFBhWGE2ZE5nOE8wZThZWjZI?=
- =?utf-8?B?M0hqTzdralZaYTJIYXhKUUpkcTdqbmFEcVZVQWRpelYxUUJZVTI1WmZ2NHdT?=
- =?utf-8?B?d0ZzN245OFNMSVJmWVkyeEovWW80NHFteHlGV1pEbDIrU2FQTlhXLzBpZDdV?=
- =?utf-8?B?aXdIT2ZZalIxa3lBS0RURTlaanhnS1dIQnVVZ0krODBlL0VkeUFzalV3eUw2?=
- =?utf-8?B?QkxaeFNLb1MreWl3RnZWL1NiQWhVM0JkTFY0cUliQ29GNE95Q0Q0N0xVVHhY?=
- =?utf-8?B?eTAyYVY3MzJNQjYzNERKa0tqMjlmek9HZG0wR1hMVjJzV1QwMnN3UT09?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?MHZZVEZaUjRJTVRFdkQ3WkJOZU16UkVRQXBXd2xLd3FBcGFzTFhERTVqTm9U?=
+ =?utf-8?B?SkZTRVNYMnpCcVYzeXJCVUxGTHJLemJtdVRsNTlUa0JpRys0WjZRMmxBbDRu?=
+ =?utf-8?B?QzJia25pSW53YW5jaDlYcHoxcWhLTFpWT0dRWWhlRXZxZzh5UlJla1Jmb3FX?=
+ =?utf-8?B?ZVBUK2Zmby91QkovQWlqcHhaUTRib25CRDdBVkF5aFRmaXdhU1U3VXNJajdC?=
+ =?utf-8?B?UGFRd1BvMDM3VzQ5M09Vbjl5ZmQzQlI2VmVLc2VUSkRwVERZanowYitWZTgv?=
+ =?utf-8?B?dHUzcDFicUZBR1FibXN2NTVqSEdaNEpQb2hhQXBMVDZFUmpiZzhPcFp4M2Yr?=
+ =?utf-8?B?Z29oL3JpU3l0bjFEcjZMSm16RUgvbnZvZFVMdkV2M1N0bk5YcWxHcy9WZWVO?=
+ =?utf-8?B?VDFVSmU4MUppUXZlUDNFUWp0b0tnK2hGVUJtNWgzR3JXK3NvYUJTR1FIYk5a?=
+ =?utf-8?B?M0hIOEpudkEzMkI3dEpscXpJb1NsQUMrSElDUXZIc3ZtS1V2WGNlSzBQWjgy?=
+ =?utf-8?B?eG96b3pBU2lqMWlsbkpkRWVSWnd0VmJ5MGZ6M0ZhQVhub0RQbGNRSm8xODI3?=
+ =?utf-8?B?bGlDcVR6YmJ6V3lyYW42UU1pSElsRXBuUVJRSFQ2L3JEUCtsS3lUZmFWRVFy?=
+ =?utf-8?B?cTlhTnc4ZVpXckNJZkpKOTFnTnBDTDZZRjc0RzhidzUydlFKYTFwYVJlakU2?=
+ =?utf-8?B?clFKaDNQN0dNNEI4VUc3TmRPREZmcGdWVkhMakx1T1VMSFlUUkdrYmtPbTFI?=
+ =?utf-8?B?QXVpUStXVGRDQnJLWEFqaVBabmdGSUNwaWRXdUlNOTRDV0JLMXI1TjhNYjdZ?=
+ =?utf-8?B?UThrNWV5bGRlY0V1a1kyVC8rSVYvS2FrQ1ZZQXhJVTVqKzdqb2xZU0lvaGIx?=
+ =?utf-8?B?RFdPWWdSSGltd0EyKzkwcU0xclVBMzl6ZWc0SE81M1VGdGd1MGxHcktsZ0dF?=
+ =?utf-8?B?YjBldzRKZ2o2VXBMY1RZTGNhVlZXODVscXV3WFRXUlpBbTZ5QXF2dWExa2NO?=
+ =?utf-8?B?dnhNMm1xTldKQ3pWZlpWSFJleGNQZTdPSWxWR093eUh3SkdvSkF0MDIvenZz?=
+ =?utf-8?B?YTVTeDh6Z0N5REtYKzRkNnV5citWWXRDYUFNbFVZVVJzSFArTGI4VmR3bHQ4?=
+ =?utf-8?B?VTNEQ0t6aWduWXNvWFJvZGI1NEppNVljdjIyVHJEcC9KanNlQlVoSXIvZElh?=
+ =?utf-8?B?R2tnTXNRT3ZTSnhpR2lmemlBWnFaaUh5UlNDV2dYbWJvQUpqQnRNUzBFOFlR?=
+ =?utf-8?B?OUhCVmFJdjRzZ1dRS3JwMkIvNWk1aitOc1BXQ2swUWNFazNVdUV5T0tOOFFE?=
+ =?utf-8?B?REp6ODVXaStNazdmSDIxaXRUbVRoSnc0Uk1aWFpjL3Bpdi9IS1lvS2hVTytr?=
+ =?utf-8?B?andVZWtqWnVaZUNDdGNpVk54eU5LV0lYNzZ3dmgzZUtqVzFPNGhjN0tkdVdh?=
+ =?utf-8?B?OGkwek95VytTTFpDRXB1Rzd6akJITkw0SkdIYmJtSk9ocXV6c1oyOVhrYXVO?=
+ =?utf-8?B?dEs0K0h1WDdkS3dwQlkxaFI2V2lNb1kxVlhzV25LOXBTNUlDV2lEb2YyVHBr?=
+ =?utf-8?B?M0NwMHA5QWNBeEZ2dG9vd21pU1RIWXNncndxYUo3b2tUYUZjd2FKSHEwKzBo?=
+ =?utf-8?B?T1lMZW9NbVA4WjlaQzY4NkhSMzBxRnJ3SVVkMjBHVDUzdGNsNWdFQUhleTUy?=
+ =?utf-8?B?eDNmMHlTMWV5dUV1dzlUVC9kRy9LNFM0Z0VIMlZ5OGU1Z0pBS01SQmxkdlpo?=
+ =?utf-8?B?b3doK2svMWxSRjV3QkMrYnUzcy9DT3pBc2xSY2ZNUVYvMnk5c3NkSHEwR09z?=
+ =?utf-8?B?WDlUZkZRaysydGNLVC93NFk4OXdUdzFQMy9Sek5vaU9KcGh4alY3alhTYlBu?=
+ =?utf-8?B?SURrayswYmMzNXU2blhTbitkVTE2UG91bDVGYmJCcCt0dUdXL01CVDJ4eHdu?=
+ =?utf-8?B?MzFiQmhSdUR0QUFiTmY1bkhncHh2QUtMZzVGcTJYNHNzZmFRa21iWEpPb3Bo?=
+ =?utf-8?B?U0w5ckVEQ2pzdkd6cE1tQXdrU3RDMXhVSHJsd1BPRURrc3pDb1h1S2ZXbExv?=
+ =?utf-8?B?R1dJaURpdXJOVE5zT2pUVm9GN1VDd1VqTWdBZFNNWG5PSDNjcVZvb3ROQWRm?=
+ =?utf-8?B?UjloODliaVJVRDZUeGNkYTF1cXlFYWlMUkdSYmFzM29ES0IxeXBlZ2QyQ3l5?=
+ =?utf-8?B?WisvaDljeEd2RXhEc0lxSnQ5OWFORjJ6MWVISk02c245aHc5dUJxYXM2QkJX?=
+ =?utf-8?B?QWVoMHdxOHZ5bVhITXBPa20yZ0YrcXhLVHJtcG8rY2MrUFFjWHd0OVAreUF2?=
+ =?utf-8?B?U0dLd09sTjN0ZW02RkZwdnhORGdMRk9Kb20rek0wTThucDJ0UUlCZz09?=
 X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ed07e4e2-3bcb-4277-de09-08df5ac7d37c
+X-MS-Exchange-CrossTenant-Network-Message-Id: 29e9ea77-2cff-44e4-7849-08df5ac8f218
 X-MS-Exchange-CrossTenant-AuthSource: AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 16:24:00.3883
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 16:32:01.2309
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: BPPyw5vpATxUbucxuL8H3tp1xjP0gBuCB2Ha5d95Jf8G3U6gIp3qwD5lxmgldWpFS5EJZTEmONy5kSQFiPeD0g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CPHPR10MB383388
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7sCtjf0i0CxxHSfnurAja6M0CK+UTPSoZmfMhx07L+Rtz86RX0jlQuP6b8EURuaouuHA+BXCee4HEI+jX6Zgkg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR10MB8703
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Tue, 15 Dec 2026 16:24:06 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25413
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Tue, 15 Dec 2026 16:32:16 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25414
 
 On 14.12.26 15:12, Quirin Gylstorff wrote:
-> The negative software update tests expect swupdate to fail. The LAVA
-> test shell runs the steps with 'set -e', so the non-zero exit of
-> swupdate aborted the script before the result was checked. LAVA then
-> marked the unfinished test run as failed although the job did what was
-> expected.
+> submit_lava.sh builds the LAVA jobs by copying YAML templates and
+> rewriting them with sed, grep -A <n> and envsubst. A change to a
+> template can silently break the line-count based slicing, and the
+> result is only checked by the LAVA server.
 > 
-> Ignore the exit code of swupdate and report the verification as a
-> lava-test-case with a pass or fail result.
+> Add scripts/lava_jobs.py. It renders one Jinja2 template per kind of
+> job (tests/templates/jobs), which includes the blocks of the LAVA
+> actions (tests/templates/blocks) and the shell commands of the negative
+> tests (tests/templates/steps). tests/templates/jobs.yml lists the
+> tests, the QEMU targets and the flash devices, and the values that
+> differ per test and per target. The generator rejects unsafe command
+> line arguments and values that would change the meaning of the YAML,
+> and parses the result before it writes it. For a test that does not
+> run on the target, it writes nothing and exits with code 3.
 > 
-> Also in the corrupt swu case linux.efi does not exist as delta updates
-> are used.
+> The mismatch keys test boots with the OVMF keys of trixie, or of
+> bookworm on trixie, as the old script did, so it works for every
+> release that CIP Core supports. initramfs-crash only runs on
+> qemu-amd64, as in CI, because the partition it corrupts is only known
+> there. The file name of the kernel-panic job now contains the target.
 > 
+> The generator is not used yet. A new CI job runs its unit tests and
+> flake8.
 
-BTW, why didn't we notice this issue so far?
+...but it gains a self-test job in the pipeline, no? This is not
+described above. What does it do? Why should it run as part of the main
+pipeline? Some words would be good.
 
 Jan
-
-> Signed-off-by: Quirin Gylstorff <quirin.gylstorff@siemens.com>
-> ---
->  tests/templates/swupdate_corrupt_swu_artifact_steps.yml | 6 +++---
->  tests/templates/swupdate_corrupt_swu_steps.yml          | 4 ++--
->  tests/templates/swupdate_same_uuid_steps.yml            | 4 ++--
->  3 files changed, 7 insertions(+), 7 deletions(-)
-> 
-> diff --git a/tests/templates/swupdate_corrupt_swu_artifact_steps.yml b/tests/templates/swupdate_corrupt_swu_artifact_steps.yml
-> index 043867e5..9a3893d7 100644
-> --- a/tests/templates/swupdate_corrupt_swu_artifact_steps.yml
-> +++ b/tests/templates/swupdate_corrupt_swu_artifact_steps.yml
-> @@ -6,7 +6,7 @@
->              - cpio -ivd --directory=/root/swu < /root/cip-core-image-security-cip-core-#distribution#-#architecture#.swu
->              - dd if=/dev/zero of=/root/swu/cip-core-image-security-cip-core-#distribution#-#architecture#.delta_update bs=1 count=256
->              - cd /root/swu
-> -            - for file in sw-description sw-description.sig cip-core-image-security-cip-core-#distribution#-#architecture#.delta_update linux.efi; do echo "${file}"; done | cpio -ovL --reproducible -H crc > cip-core-image-security-cip-core-#distribution#-#architecture#.swu
-> -            - swupdate -l 5 -i cip-core-image-security-cip-core-#distribution#-#architecture#.swu > /root/swupdate.txt
-> +            - for file in sw-description sw-description.sig cip-core-image-security-cip-core-#distribution#-#architecture#.delta_update; do echo "${file}"; done | cpio -ovL --reproducible -H crc > cip-core-image-security-cip-core-#distribution#-#architecture#.swu
-> +            - swupdate -l 5 -i cip-core-image-security-cip-core-#distribution#-#architecture#.swu > /root/swupdate.txt 2>&1 || true
->              - cat /root/swupdate.txt
-> -            - if grep -q "Image invalid or corrupted" /root/swupdate.txt; then echo "kernel file corrupt test verification successful!!"; else lava-test-raise "Fail job"; fi
-> +            - if grep -q "Image invalid or corrupted" /root/swupdate.txt; then lava-test-case corrupt-swu-artifact-rejected --result pass; else lava-test-case corrupt-swu-artifact-rejected --result fail; fi
-> diff --git a/tests/templates/swupdate_corrupt_swu_steps.yml b/tests/templates/swupdate_corrupt_swu_steps.yml
-> index 3cdb7930..66321b0b 100644
-> --- a/tests/templates/swupdate_corrupt_swu_steps.yml
-> +++ b/tests/templates/swupdate_corrupt_swu_steps.yml
-> @@ -4,6 +4,6 @@
->              - curl -v --trace-time http://$LAVA_DISPATCHER_IP/tmp/$LAVA_JOB_ID/downloads/common/cip-core-image-security-cip-core-#distribution#-#architecture#.swu --output /root/cip-core-image-security-cip-core-#distribution#-#architecture#.swu
->              - mkdir -p swu
->              - dd if=/dev/zero of=/root/cip-core-image-security-cip-core-#distribution#-#architecture#.swu bs=1M count=5
-> -            - swupdate -l 5 -i /root/cip-core-image-security-cip-core-#distribution#-#architecture#.swu > /root/swupdate.txt
-> +            - swupdate -l 5 -i /root/cip-core-image-security-cip-core-#distribution#-#architecture#.swu > /root/swupdate.txt 2>&1 || true
->              - cat /root/swupdate.txt
-> -            - if grep -q "CPIO Header corrupted, cannot be parsed" /root/swupdate.txt; then echo ".swu file corrupt test verification successful!!!"; else lava-test-raise "Fail job"; fi
-> +            - if grep -q "CPIO Header corrupted, cannot be parsed" /root/swupdate.txt; then lava-test-case corrupt-swu-rejected --result pass; else lava-test-case corrupt-swu-rejected --result fail; fi
-> diff --git a/tests/templates/swupdate_same_uuid_steps.yml b/tests/templates/swupdate_same_uuid_steps.yml
-> index 83290552..248c8606 100644
-> --- a/tests/templates/swupdate_same_uuid_steps.yml
-> +++ b/tests/templates/swupdate_same_uuid_steps.yml
-> @@ -7,6 +7,6 @@
->              - current_uuid=$( cat /etc/os-release | grep IMAGE_UUID= | cut -d'"' -f 2)
->              - swu_uuid=$(cat /root/swu/sw-description | grep IMAGE_UUID | cut -d'=' -f3 | cut -c 1-36)
->              - sed -i s/$current_uuid/$swu_uuid/g /etc/os-release
-> -            - swupdate -l 5 -i /root/cip-core-image-security-cip-core-#distribution#-#architecture#.swu > /root/swupdate.txt
-> +            - swupdate -l 5 -i /root/cip-core-image-security-cip-core-#distribution#-#architecture#.swu > /root/swupdate.txt 2>&1 || true
->              - cat /root/swupdate.txt
-> -            - if grep -q "'configfilecheck()' failed" /root/swupdate.txt; then echo "test verification successful!!!"; else lava-test-raise "Fail job"; fi
-> +            - if grep -q "'configfilecheck()' failed" /root/swupdate.txt; then lava-test-case same-uuid-update-rejected --result pass; else lava-test-case same-uuid-update-rejected --result fail; fi
-
 
 -- 
 Siemens AG, Foundational Technologies
