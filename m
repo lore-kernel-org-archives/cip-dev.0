@@ -1,44 +1,44 @@
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (DB3PR0202CU003.outbound.protection.outlook.com [52.101.84.29])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.101625.1797346552747978815
+Received: from MRWPR03CU001.outbound.protection.outlook.com (MRWPR03CU001.outbound.protection.outlook.com [40.107.130.27])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.102837.1797349322605038506
  for <cip-dev@lists.cip-project.org>;
- Tue, 15 Dec 2026 06:55:53 -0800
+ Tue, 15 Dec 2026 07:42:03 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@siemens.com header.s=selector2 header.b=FTRg4YxW;
- spf=pass (domain: siemens.com, ip: 52.101.84.29, mailfrom: jan.kiszka@siemens.com)
+ dkim=pass header.i=@siemens.com header.s=selector2 header.b=qqCLPSNV;
+ spf=pass (domain: siemens.com, ip: 40.107.130.27, mailfrom: jan.kiszka@siemens.com)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NxgEQKHphjeXw1B07oKRpkfuU3zO97naJVzVd5B62UfMcXIFJPqatdj7hJ15D+fU5sr7avJCeB1HY4UfY0FYjoQIbKetqlZM+aZTYfedOZAkYRAVckw5QuInBP6igY4YxEJKfwPMYkP+U6vOP2FWF9wyIbwSHGK1s1P10y0WXY/JZqqYhpmPT5PcPkO4Dl2M0KDFv1yJePupWZzyoFfquU90jpclGP4xJVy6wrlBdnNGSO/eCeaz7dcEIRReZEx5FTSfB5DIE4a8wXypIQvMPFeok60TKsvQtuspPt+z5UW7zA44qfbz0Mb2knCHZ7xvkiT9S0lWuBZvsAVUQk4ujw==
+ b=v/NXSNeJeFfspEyWroM1BLxLd4i6ioDkXDAIKUpntU/AZrsEShbwHhOVDS8y/QcdpEn1sWch3bXiKWPdz28HhCoW78NsEkmcGuJ7trOItIsxXdOiXaZOdnhM7CCAYkASXkOdWHIzHr6O+kGuYTQ+ydZpTgpbBjhmLHLNgBVG/4XVeZzdEG+NEvPxfBSYWtKSgEOjFZ2a4Io7kcqn2JugnY5G9P8x1CkhOi9jPOcQ8zfXloaCoTvFg7AddxHbOzlFQXl+651X2yYq3j5eBKoFEkygCX+RZpmb5CTN67d6puY1hrfYnHtR7iWoLPEohLaSUZGoVYWbpKxrjQa7mNCo4A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jXYOU5jqm3yHJrjgntjPo3zTrwGFiPy0ddChH6B3HU8=;
- b=mEZ64ehgqwq59EsLnkR0LU5NqfxGq9zcQNhlC8FrGWfJOvoAupmM61/ruofS01U71rlLal1AsRcyhkR82yTs3ttSmE22JEB7m+aLrIokeXaCCTW/n0JQmbvsWVWvXjh9Nfw+R0GsPXoTx7n9xoI2p6V4nJh562lX5rGY6+/1plfwXowQ/gh0CFUxEzjVa+K+W/z/QcPCq2ATm3rDthu2kNZZpTMnhNWF2jhsbu+76zQTb6vP2xe13kfafjsZWO0qyZDWOtT7VAqwEAgtnluMBpW8H2e8jGn9WuirEAn5eKbqanylW8aq34jItTGo0ZrMRE1MRXGYJ7eO68gFtCszaA==
+ bh=WaXbMJPOCxS88JlYFiCIpqEBUKRcerBBYDA9WR9FU4o=;
+ b=bCMlvaCNGXIanhBHqXhTFPoowJnunq9RS/JWOmBAxuGz+xi1qOChIKmkpMo3mqemiUiUakdnwF+Kn81qufKrk3T69ADEHjXmJ5A9l0rE7P3oR0ENmCrbV5l7qw5shgSfwgvFt46IF9A/NRL5TuKcka8aNOgaJU0JfU79oDS7j6mC7wA4Hlk1IUif2u8kGdswVGPuXynopBCS+8CFHldSE2jot2gHwGiqz8QnIn/3DeTl8HglC9lwVcfihmxLjDdb0+pO7o5C5S9Cao7YWZvx0u8NuWT4fKeaqRXDXGM6NAO4qv5yECLz5loZRoCMW77Kl+4KEG/iC7rMp83ga7HtRw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
  dkim=pass header.d=siemens.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jXYOU5jqm3yHJrjgntjPo3zTrwGFiPy0ddChH6B3HU8=;
- b=FTRg4YxWns+vqHPepAoA/lpGr/DkuWbyGfmWuZur/4NtxOBWOjZsthA/4yXLVT7BNoYYmgZPNCbU904wO4gvUCjhbBy8by7SbVnZlxC6frN2n0l0AT1sZsdyY6KJUA8s72vELMz0ZxHj+a4kODBwH7OrGlFOWZnH4cT3UVXmyU+ihuO/KvTQ+7f4toRtdWzkdRAQD/GnrTpddabI0purHKM0nb3lCMYkxDcVZC3EYVbIMGdvJ+EAxItmFLgeUZsN8gSKuKRovfdssFz7lFKrVCrz3i6q2xTh8icKGP1I8kywTpuSrrduuJCCPWHzobt1i2Is8iWjLgm89ERFD9oqCg==
+ bh=WaXbMJPOCxS88JlYFiCIpqEBUKRcerBBYDA9WR9FU4o=;
+ b=qqCLPSNVGC1JH7EiM9ysnZ31EyxqY8qBVG8nrQe2sYsC3QptPJ8RhPFN+bprgFj3tOT7MGV5lrqhcQ8ute6DBWtsUqPbzu6aaaJeDsGjlNCtciweO/fxtU7kjVrkYQw/kBTVXROHv0XIwEvvN4PPWizoofUcoXSvfVsyXJhDwg7B8+w0AL8J1xkT4uzEE5stjt4fpKLuqPd4x+YzkLTtmXJLKEjd5lCIOlNnROt9YJu4fkwU/0ej4WhPT/H8pNKVL1bob94Osxkg+PizIVuaMyhaWqZAPaedqAZSk8hRiNtgT4Q4alLkZtRKpWyEY64l4CnbzkJb5Js10lb4/MT5AA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=siemens.com;
 Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:785::10) by DU0PR10MB9299.EURPRD10.PROD.OUTLOOK.COM with HTTP
- via P2P; Tue, 15 Dec 2026 14:55:49 +0000
+ (2603:10a6:20b:785::10) by AS2PR10MB6543.EURPRD10.PROD.OUTLOOK.COM with HTTP
+ via P2P; Tue, 15 Dec 2026 15:41:58 +0000
 Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::fbce:789a:27cf:d1e]) by AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::fbce:789a:27cf:d1e%5]) with mapi id 15.21.0731.005; Tue, 15 Dec 2026
- 14:55:49 +0000
-Message-ID: <1e4bf790-dd2f-4fee-a090-f31eef6166f2@siemens.com>
-Date: Tue, 15 Dec 2026 15:55:47 +0100
+ 15:41:58 +0000
+Message-ID: <466fd2ee-4bd9-4d1e-8b47-abe29aed4ef9@siemens.com>
+Date: Tue, 15 Dec 2026 16:41:53 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [cip-dev][isar-cip-core][PATCH v3 3/9] ci: make the lavacli image
- configurable
+Subject: Re: [cip-dev][isar-cip-core][PATCH v3 4/9] ci: allow building the
+ lavacli container from a web pipeline
 To: Quirin Gylstorff <quirin.gylstorff@siemens.com>,
  cip-dev@lists.cip-project.org
 Cc: chris.paterson2@renesas.com, nobuhiro.iwamatsu.x90@mail.toshiba
 References: <20261214141246.1443907-1-quirin.gylstorff@siemens.com>
- <20261214141246.1443907-4-quirin.gylstorff@siemens.com>
+ <20261214141246.1443907-5-quirin.gylstorff@siemens.com>
 From: Jan Kiszka <jan.kiszka@siemens.com>
 Content-Language: en-US
 Autocrypt: addr=jan.kiszka@siemens.com; keydata=
@@ -84,134 +84,242 @@ Autocrypt: addr=jan.kiszka@siemens.com; keydata=
  qH4kDzsqKX8zzTzfAWFxrkXA/kFpR3JsMzNmvextkN2kOLCCHkym0zz5Y3vxaYtbXG2wTrqJ
  8WpkWIE8STUhQa9AkezgucXN7r6uSrzW8IQXxBInZwFIyBgM0f/fzyNqzThFT15QMrYUqhhW
  ZffO4PeNJOUYfXdH13A6rbU0y6xE7Okuoa01EqNi9yqyLA8gPgg/DhOpGtK8KokCsdYsTbk=
-In-Reply-To: <20261214141246.1443907-4-quirin.gylstorff@siemens.com>
+In-Reply-To: <20261214141246.1443907-5-quirin.gylstorff@siemens.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0261.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:e8::17) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+X-ClientProxiedBy: BN9PR03CA0241.namprd03.prod.outlook.com
+ (2603:10b6:408:ff::6) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  (2603:10a6:20b:785::10)
 Return-Path: jan.kiszka@siemens.com
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|DU0PR10MB9299:EE_
+X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|AS2PR10MB6543:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 69f5b00f-8cf1-40fe-ac2c-8bada495958f
-request-id: 8aaeba07-d96e-4f9b-0be8-08df5abb8191
-X-MS-Office365-Filtering-Correlation-Id: 8aaeba07-d96e-4f9b-0be8-08df5abb8191
+client-request-id: ccb694b9-b152-4b73-ac08-20dc0ef44d94
+request-id: 0a1f74cd-f1c4-498b-fb61-08df5ac1f43d
+X-MS-Office365-Filtering-Correlation-Id: 0a1f74cd-f1c4-498b-fb61-08df5ac1f43d
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|18002099003|22082099003|55112099003|261022105027099003|261021123027099003|10067099003|261102123227099003|261028144727099003|261026121527099003|261022075727099003|261021121427099003|261022115727099003|261026140227099003|261009223027099003|6133799003|11063799006|56012099006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info: FOPEISz8NV2YSZQxEvsFDxcFxIvUUpQlGnZFjVDc+PSM8dOiLnrHq0Rq/S5oZobs7RXTiaA4v7omRxNw3dOHTqIrpv42r0diS0uuma4UEB9U8dPgQSfAkd0o8uFryNFk5YqhTASvLbvfHFtn/IGWYuR0SSdeaIMiX0gnEiDZfo2vrY43cjrYG2UaOaGZ4l9smB/ZL9q9C9Q4MBtamTFBNuHPMwRhyXPxyGq8kPucHYyoPy0mUqeO5aUwJSm5La4pQPl573eL/lQPKpTtzyDqRzeFqoYW9nc4S9/3t70HjKel2gsElI3ynG87XJLEU8VPRKrTXKH58mB3J1KtKBKxKSWTGKbWy9JbiAzzrI2nAefvE2PWnUwDCdFPZnXusRqURjIkrhRbBj06K21Lg8D5yPFkrfwHv/viooSyOgYeuewW2JrM3NsxCf3UkS60B1TMwoDrk59F9uIkFVj+GTo6y5QEkOht3KvvraEc1ze3NKSLYYKXlZhBvbHEzKI+dpdio+Br9A4LSJIp/DUvO4mmSvsysCc+7APpRt0p3EhbZP9B6/eBYSkrWyoH0ZNAhGlPBIJl2pfsv7rnmKXILma07IRiLpqxODyK+le8C+zp1SgZ1mermEFPMQU+o8CC9nLx9EAdmQJ/mTJeQUfo4I7Kbp8m0T9OSehIHoxNM9YRv2Q=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(18002099003)(22082099003)(55112099003)(261022105027099003)(261021123027099003)(10067099003)(261102123227099003)(261028144727099003)(261026121527099003)(261022075727099003)(261021121427099003)(261022115727099003)(261026140227099003)(261009223027099003)(6133799003)(11063799006)(56012099006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|56012099006|4143699003|5023799004|11063799006|6133799003|55112099003|22082099003|18002099003|261021121427099003|261102130727099003|261028144727099003|261102123227099003|261022105027099003|261026121527099003|261022115727099003|261026140227099003|261009223027099003|261022075727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: XFulANtYCBXy3vpl2Ug+lNnxTYaH5cvhHub4U9E86YzHB/f74K1rtwkWXIL7DYoM3XLpObwehCfIvwcMAbqVHGJYpO8O99AK0bIHCcNdJfStzvHizYKpdazCsiX6KinRrht3eQsbSwMDAb2ZkR9UpaLtUucYd9DFExQdJ0RnS5RHUq0Cy5fQ1wh4SYiSOLv2a2emDnxxnJp8ivkJDdNGrfrRTeV8AJjUHPXAPte7pPPAgN/9GTDdVa28L1OjaghMDftctOfN9ZnNHevUvN3jqeghbjjgSlaWQjD/CLLg/QEfz5Z3f5iDWIvOT3nMZ7Y4YZQXXPeMyrByTHwL2hewuMTzdVOMeQ+QxLoWKLKBbK/7YA0NDfM83jv6UrmQLCyYOQKV8Mm2fqdbsBfuDb6cyWnRZjTTR9VbEJS9sGQG0ginO/L9MSSA4kLdLOfZg/CHDR6YRWGkTKkwedBBehDGNAg9gNJcL6j2GnWESaPDzxQ5N8QyC+DmlSsfujeBG3/PUdRQ1TzfMJloGWNu4onSMJGHXFvaTRovTJAeE1UmCwxHVslc4+J1nLS6UjZzJoCqRY6y+kwCAAsjNOzhZsNE6tCbRhkbWbXQFCZfR0v4mPg9Gw73Z/jtB9P64Y4F2QO0/JH9N2E4ZZ9sFi4eNL0+6wazkgOgnzUPh5XTCYyl13M=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(56012099006)(4143699003)(5023799004)(11063799006)(6133799003)(55112099003)(22082099003)(18002099003)(261021121427099003)(261102130727099003)(261028144727099003)(261102123227099003)(261022105027099003)(261026121527099003)(261022115727099003)(261026140227099003)(261009223027099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?L2RvSzFEeVlaZ2ZGaGN6bVpEbzhwUmY2NHlvNEE2eCtBQ2FVU0puM3Q1SVBy?=
- =?utf-8?B?cit4T3JLZnRKWXBRaURWeWZVaWdmcG9va3BCeFUyQzZYWjA4VEJHNE5IaTJG?=
- =?utf-8?B?d0p0bzBCNkxldkxSV2owR0k2R0JBdlE3ZlFmcHBpSzZWeDNtYUdSVXYzdVZl?=
- =?utf-8?B?SStZL2EvSmFwbXlTRUN6VnNXMTVMeDFnQWFqREc5UzJuZnRFemdiVHhhUTJV?=
- =?utf-8?B?NVN6QkRzVWxmV2U3eEVseTdWK3ArbXBrV1FsSklGbjMrVHlZS1prYkwxY2hq?=
- =?utf-8?B?VllDSVJQZmViK3lxMVdVdHRQS1hUNVVaQzVmVUNQbXR0QzgrQXpNcDkzWTZS?=
- =?utf-8?B?KzE3aHYrZGVySytTY3o2ejJHbGlSZXRUU1BwQXpBUlhmRTl2VGwwbEJybXVN?=
- =?utf-8?B?RytBeWlWUkNScGU0NkJLbWJ2SzBiQnczM3U1S3lYaWlkWVlrb3VMelZkU3Jr?=
- =?utf-8?B?cmpEVXpOZksranNZZWNXK0p0Z2dOeWo2djE3U3ZnMjUxMkREb2txcDBTNjJO?=
- =?utf-8?B?RWF6TWc5RUxBTFBnY0p2NHpxQU14QmMvc210dmRBYTF5NmNlVEkzVUdOeHVK?=
- =?utf-8?B?bjVEekJOYnBMUVZYYUFYZjJ5NDNyOUNsWTVzNmNqNk5IUFlDS3pObjhnNEZr?=
- =?utf-8?B?L3BwS1p4d0ZoR2xmYUc4bjdZK3d4MGJsdzJ2M2orSDFGb0lSTHhENURoTzJU?=
- =?utf-8?B?eVRoT1dTRWxVd2ptbzRxUnpiOXdxOHVCbzZIb0Z5ak9hMStUZFJJeUxuZG1s?=
- =?utf-8?B?WjhmblRldGdVajB3US9ObVNnY2Nvb0p6eDZZV3REaUNya0w1Y1A5V3lrWTZo?=
- =?utf-8?B?Z0cyWFdjeC9CRnhJTFNpRldoQXRBQ05GYkxsZWhtbXFaZy92bVN6RkNpM3Ji?=
- =?utf-8?B?eEQzMWc5ZHdTL05iSTE0Qlg2Q3EwS2VzeUt1bzk0ZjFSbVQwL1FkbmdDaGND?=
- =?utf-8?B?eW9IdTRqZVpmand3NlYzYXd6eHZDUFVqUEUwSVFRNWtKVzh0NkRrLzdZSXhJ?=
- =?utf-8?B?em56MXkvRFI2OTNXT2F0TnlJNUJJUDZRZWROQ2g4VU9XRmFUYmRMVnFtME56?=
- =?utf-8?B?Tm1UMnBEaGNiaW5oMU9DOVJBV2Nhc01xRzcvdFk2Njh1RlJXN1ExL2t2NnJU?=
- =?utf-8?B?TmZ4VW10Um1nMGxaRE5nSWUxeVhHN05yc3BnenNDTUlhTXNBc2J1RzA0bzEv?=
- =?utf-8?B?c2xoaW40TmV2a3hnWkM1bnlIekhBQjlpaC96NXRCeTRNenFHK3ppdkVLUVZV?=
- =?utf-8?B?Z2UwQmlobWdGdlFTZEVZRTc2UTZLOWlvV1IvVXlNdE1QWnBDbkVJNG91YzBN?=
- =?utf-8?B?cXR4cmYvcnFrMURvQ1J1bG9ia3dETEpLWnhlam1HTmdMbmozOFJSK1E2U29q?=
- =?utf-8?B?RjlUOC9uM2wveHM4YS9vYWQ2ZlZvODJuV2hNOWdrVGU4RjRkakJNVjdtSjRB?=
- =?utf-8?B?SmtsNWZpWDZqekszV0FLMEpyQ201L0Q3bW9rZGM5b2RqUHFjc1V6VmZwWCsr?=
- =?utf-8?B?OUV2dW1WU0Yvc1kvVzY2RW5qbkJ0WHNmVWNNem93UnY5R0tiSUNsRm1BeWJr?=
- =?utf-8?B?M0dlRDJMa045SjM1RGtPR3NHOXNUR1VMV2RVYXQvSmE4UzVyMWkzcng1R1Nt?=
- =?utf-8?B?MCtORmZpVlZKeUR1ZzNYa2s0MjhsUHB3ZFRySUdocWdlSnFzOWI1N0g5akcr?=
- =?utf-8?B?emFLeEE1RTlGMTJOWXpRUGJhcVEyK3U2NnBnMjJZT2dvSldjRlVudC8xeVVX?=
- =?utf-8?B?WHQ4Rmt0a2NwTVNKTFQxYkF3cG1rWWRKeHI4Z0lFbUE2VVNBeDU3eEZUSVJG?=
- =?utf-8?B?cXBubnNBdlVwZE5IWDhCVnlXUW9LUkdBWGgwT3ZXcVpJb0E0UFo1Tk5DZkJ3?=
- =?utf-8?B?ZytmWmtKZnkvdmRZNXYyVnllQnZIM0w4SEFvY1Nta0IwU0pndXhSdmxjdmdx?=
- =?utf-8?B?cjlIOHh0cVBtYlkxYTBSSVRWQlg5c09lbnQ0dnlSWGxyOUR1M2xsRHJrbERl?=
- =?utf-8?B?WlBFYXJxNHJINEpXWWoxcU5JcXJOMFNEeitEeGhkakl2UHZyV01wRjR6emRY?=
- =?utf-8?B?TWZkNWlyb1ZpcG1VK1pVa2NPemp3SlYwY3g0Rk16T0Q1Z2dMQ21xYm9IT2ZJ?=
- =?utf-8?B?NXduSEtUc1dsdGQ4R0R4clkxbFpUN1U2cW44OWYxMXNob3VES21ZdHhIN2Zm?=
- =?utf-8?B?WmpGSHNqcG9semFBMVlLZkdYcXN5eVIzeFlkdXhWNHFZUUhHekdsWm5UMytq?=
- =?utf-8?B?YzJ2Vk1PYnh3V0xuRng0ODRSSVJtV3gxbWR2VXgvRDFzamFGbnNXYzRHOW1R?=
- =?utf-8?B?Q1F0S1lwaEtkMmpIbFIzSUw5VFBMZWpmQzZTbEk2VnJkWXVEL2VYdz09?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?YkdseUJpNTFObHhXNHR4T0pBRmRhdUR5VC9DRVhiRStjVEFKcVAxNHlnVG9o?=
+ =?utf-8?B?bUdrUlhwK3ZmNlNIMEtsSFZaa0dlaEsrK0RzR3hrVlR1dHliR1hxbDdsSG02?=
+ =?utf-8?B?WUpFMEtRdzA5ZTQzYktTWlNRNk5RL0hHZitZTFh5U0tqcURKWVMyMmZvNzl1?=
+ =?utf-8?B?Z21iSUd0ZG5GK0pYZVRSRmEwSUtNUGZ3ZmFvVjAwMXRIK0lrN1h5UDNjRDRJ?=
+ =?utf-8?B?MzJZYnpPQU54U0RrTXZKM3NJZmp3NWhOU29tN1F0NnZJUEJMZmNwcVNBZlJ1?=
+ =?utf-8?B?V1prRWhYU09HbGtBcHlHUUQyRUJzNkxsRWh6UGxwbTF0N2I3NmVpQmtIUi9J?=
+ =?utf-8?B?U3VhL2dPRlJKNE40eTJLVUN6MlpCWTgwMXVaNldHWXFtbHgwS0hQT0dDK1U3?=
+ =?utf-8?B?OUkxeU4wRm1vOU1oSmozbTNLSm95NzIxWG8wcFNsRDNBQXZtbWc2U24zcEVq?=
+ =?utf-8?B?WWtYQ3dKc2RlQ3FyWkRLalNDYkJFS2p6VnNNMnFiRUpHUHhTZzlIMmtHUmRT?=
+ =?utf-8?B?NHgwWmVYUzJ3blBiOTE1dWIwdDRDL09EZjh4S2svUGtjeFRoT3g4OElTY3l5?=
+ =?utf-8?B?eDFuOFVTdkZ0NmkvSFR4QmUyOCswNTFjcGVYeEl3YWNUZXZFVzBDZlduYTdS?=
+ =?utf-8?B?MTBFVEJqNEN5UjJLT2FELzJMbEVXd3ZIR2oydXRrQUY5dXNONGFrejJEKzJ3?=
+ =?utf-8?B?bzRNQmttL0RYSDJWaHNWeXVWaGJUcE9pQnhHRWNTUXZGdDE1WVVqb1hqZy9B?=
+ =?utf-8?B?OEkzVENEbjBCSVZxYnpvTzVYbjRZZjA0WGtCUTJ3SmZNWjBpcTFKK0pCUmw2?=
+ =?utf-8?B?a0ZyMnVVa0xSVnpSVEJ1OFZrVThweFlwZkRLZnRmMHBraDdtekNnUmxoQkRJ?=
+ =?utf-8?B?eTBDTFNFa3V4TU5rSXFXdmpoSmhScU40Zm8zb3cwZWFyZitVb1pWSVBWTVZN?=
+ =?utf-8?B?VHMxTExBMDU1cXlWSnduN201U3laK1VLMDdMaDE5V2I1ZFh4Z3l0M2N6S0xx?=
+ =?utf-8?B?T1VsbzVnR2lTT2N5SEg2WWZJNDlQTTVHNkVRaDdzdWhHb3VGS25JYUVRODZw?=
+ =?utf-8?B?USsyQXZseW1ESElzNnpWYkZsVTllcUQrK3dCM0ZsQ1RBREN3UGN2T2Y2WlFo?=
+ =?utf-8?B?UzBCL2FDZHJ6TmUvQTdpYmZHdkg5RkxyQ21QWThSQUhoVzVKVVJzRG56bWVS?=
+ =?utf-8?B?cTVBR1hDdnQ5Vnd5Yk11RXlUV3BSZUtzeVk0Q1o4Q0ZmVXA4MUl0YVpmT1p0?=
+ =?utf-8?B?MUFVYmhGTTlWSFlGcjQxS1Rwa0N0b2ZxYm9CSE0reXJYNDZldzNzK3BvQXNm?=
+ =?utf-8?B?Y1JTeHd3VFhsYitiNk5FUis5MVVmK2c3MGZodHJiTGFFdVRqd3RGclAzKzQ5?=
+ =?utf-8?B?Q05hK25pQU55MnhSeW9pblM0VnlGRmxVVjBMdEdrVXVLVGh5YXdJUHFOY2Ry?=
+ =?utf-8?B?M1JkbDJHaFcvVWtCVzVYRTRZbEJ3a2pHaXFjS1VKckcxb2JDaDEySGltQzdw?=
+ =?utf-8?B?R1o3R1pqSTV0YnI2NzNUcTVSa3JKMlQ2SU9VaFhCeWJpa0hWZ1ZFSXFBZlNh?=
+ =?utf-8?B?QklucCtoY3k3QWJTU2toODEwZFVnN2wrbnpLMkR4REZrczlLWEVhUUIxUVpt?=
+ =?utf-8?B?b1IzeTdMN1RsYmZYT2I5ek9uTGN0RElpRWZ4RTFYdVlmUkhWaGdlaG1uSmZF?=
+ =?utf-8?B?YVlNUVZWK0IrZVdZdjJvV0pSelpHYVRpZVBBTGlMSzhnRW5LNlZCeFFxVG1p?=
+ =?utf-8?B?Q01DS3pxczM4OWNZK1BnaVlUZzNLTEY2K1pXWHNWUnFEem4xRUZNZTZNeDR3?=
+ =?utf-8?B?RmRDV0dzSGlLYjVjZWw1dnlpcnZNVlN6N2MrVjNjckc2WnN0T01EN1FpdDEv?=
+ =?utf-8?B?SXJQV2s1Y3AxaGRFbDRyYWgxR0ZydndlblAyejc3TFVzeHVVZFloWnVPTlRJ?=
+ =?utf-8?B?RDhWMk80YWRHMlBocjNXT09zU3ZNR3l2YU9VQk1wRElYMVY3MnRialp1R2dO?=
+ =?utf-8?B?ckpJM1lJOWV1SzhSZEZXRThGU2dncExBcFR4VnZZT0xiRmxrZDQvaHQ5ME40?=
+ =?utf-8?B?Ry9MLzFWOXNHdm9QNlp0K3FaSlMzczlDUUhxeElMTmQ0MktVRC9jUGloQVdE?=
+ =?utf-8?B?dDM3Zm9ydmJNNUpHVFpUaGFrM093eFNadGp5ZlBrNkg0UTVxK3JmcE90Q1hX?=
+ =?utf-8?B?dlp0WGliQ1gxMUZzaEV5bk50U3c1Zno2QkNNYkhlUGpOSy9JS2lUWjBNckZT?=
+ =?utf-8?B?OURsNURkODM4ODduV0FQL3IwMWdOVFVXd3NaL0pKNnBxdHZuWjl6VUNjN1lu?=
+ =?utf-8?B?Q1BIdFlHMFU1YjZMYk9BZTZWNUxaZDdzRWVHaHRlelloczh4L2xEQT09?=
 X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8aaeba07-d96e-4f9b-0be8-08df5abb8191
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0a1f74cd-f1c4-498b-fb61-08df5ac1f43d
 X-MS-Exchange-CrossTenant-AuthSource: AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 14:55:48.9890
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 15:41:58.3434
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: iHw8zR/AHei9ScyIsKP0+pV4q9mittumBA6tOAc6kwZhCsGfJOhQz/Cdv+UqehnZWpxwNL3n7X7h1kc4uVpnWw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR10MB9299
+X-MS-Exchange-CrossTenant-UserPrincipalName: QPCfCjcXszMLhojOSz9D1PS7olSx5IUEjqh4qJsHzPm8ktBM6FfKvfNvKatgE+OMtnL3BznV+h1+YaqlRA5tTg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS2PR10MB6543
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Tue, 15 Dec 2026 14:56:00 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25410
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Tue, 15 Dec 2026 15:42:12 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25411
 
 On 14.12.26 15:12, Quirin Gylstorff wrote:
-> Build and use the lavacli image under LAVACLI_IMAGE:LAVACLI_TAG. They
-> default to $CI_REGISTRY_IMAGE/lavacli and "latest". A branch that
-> changes the image can then publish and test it under its own path or
-> tag without replacing the image that the other branches use.
-
-Maybe worth to note somewhere that gitlab allows to spawn pipeline with
-ad-hoc CI variable values. That would be the way for a contributor to
-use those vars (without code patching).
-
-Jan
-
+> The lavacli container was only built by a schedule with
+> LAVACLI_CONTAINER set. Also build it when a pipeline with
+> LAVACLI_CONTAINER set is run from the web UI, so that a changed image
+> can be built before it is used.
+> 
+> A web pipeline only builds the container. The hidden job
+> .skip_for_lavacli_container holds the rule that skips the other jobs,
+> and every job with its own rules starts with it. Scheduled pipelines
+> are not affected: they build the container and still run the builds and
+> tests, so the scheduled runs need no extra variables.
+> 
+> The shared "latest" image is only built from the default branch, and a
+> build with an empty LAVACLI_TAG is refused. If "latest" is requested on
+> another branch, the job lavacli-container-refused fails with a hint to
+> set LAVACLI_TAG instead of running an empty pipeline.
 > 
 > Signed-off-by: Quirin Gylstorff <quirin.gylstorff@siemens.com>
 > ---
->  .gitlab-ci.yml | 11 ++++++++---
->  1 file changed, 8 insertions(+), 3 deletions(-)
+>  .gitlab-ci.yml             | 36 ++++++++++++++++++++++++++++++++++++
+>  .reproducible-check-ci.yml |  2 ++
+>  2 files changed, 38 insertions(+)
 > 
 > diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml
-> index bf21e744..b560fc85 100644
+> index b560fc85..6e977d11 100644
 > --- a/.gitlab-ci.yml
 > +++ b/.gitlab-ci.yml
-> @@ -27,6 +27,11 @@ variables:
->    separate_home_partition: disable
->    factory_reset: disable
->    no_kernel: disable
-> +  # Repository and tag of the lavacli container image used by the LAVA test
-> +  # jobs. Override them to build, push and test an image independently of
-> +  # mainline.
-> +  LAVACLI_IMAGE: $CI_REGISTRY_IMAGE/lavacli
-> +  LAVACLI_TAG: latest
+> @@ -49,9 +49,19 @@ default:
+>      - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+>      - export DISTRO_APT_PREMIRRORS=$DISTRO_APT_PREMIRRORS
 >  
->  stages:
->    - build
-> @@ -469,7 +474,7 @@ build:qemu-arm-base-forky:
->  
->  .test-cip-core:
->    stage: test
-> -  image: $CI_REGISTRY_IMAGE/lavacli
-> +  image: $LAVACLI_IMAGE:$LAVACLI_TAG
+> +# A pipeline started from the web UI with LAVACLI_CONTAINER set only builds
+> +# the lavacli container, see lavacli-container. Every other job starts its
+> +# rules with this one. Scheduled pipelines are not affected: they build the
+> +# container and run the builds and tests with it.
+
+AI verbosity... Please avoid or at least make much shorter.
+
+Good code is self-explaining and will not leave forgotten comments stale
+behind.
+
+> +.skip_for_lavacli_container:
+> +  rules:
+> +    - if: '$CI_PIPELINE_SOURCE == "web" && $LAVACLI_CONTAINER'
+> +      when: never
+> +
+
+Maybe worth to consider if we can use templates for more rules ("if
+$CI_COMMIT_TAG..." - or whether a single template is enough for all cases.
+
+>  .build_base:
+>    stage: build
 >    rules:
+> +    - !reference [.skip_for_lavacli_container, rules]
 >      - if: $CI_COMMIT_TAG
 >        when: never
-> @@ -957,7 +962,7 @@ lavacli-container:
->    before_script:
->      - echo $CI_REGISTRY_PASSWORD | buildah login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
->    script:
-> -    - buildah build -f scripts/Dockerfile.lavacli -t $CI_REGISTRY_IMAGE/lavacli .
-> -    - buildah push $CI_REGISTRY_IMAGE/lavacli
-> +    - buildah build -f scripts/Dockerfile.lavacli -t $LAVACLI_IMAGE:$LAVACLI_TAG .
-> +    - buildah push $LAVACLI_IMAGE:$LAVACLI_TAG
+>      - if: $CI_PIPELINE_SOURCE == "schedule"
+> @@ -375,6 +385,7 @@ build:qemu-amd64-secure-boot-buster:
+>    extends:
+>      - .build_base
 >    rules:
+> +    - !reference [.skip_for_lavacli_container, rules]
+>      - if: $CI_COMMIT_TAG
+>        when: never
+>      - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_RUN_UNSTABLE'
+> @@ -426,6 +437,7 @@ build:qemu-arm-base-sid:
+>    extends:
+>      - .build_base
+>    rules:
+> +    - !reference [.skip_for_lavacli_container, rules]
+>      - if: $CI_COMMIT_TAG
+>        when: never
+>      - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_RUN_UNSTABLE'
+> @@ -476,6 +488,7 @@ build:qemu-arm-base-forky:
+>    stage: test
+>    image: $LAVACLI_IMAGE:$LAVACLI_TAG
+>    rules:
+> +    - !reference [.skip_for_lavacli_container, rules]
+>      - if: $CI_COMMIT_TAG
+>        when: never
+>      - if: $CI_PIPELINE_SOURCE == "schedule"
+> @@ -801,6 +814,7 @@ test:qemu-arm-swupdate-apply-same-image-swu:
+>    extends:
+>      - .test-cip-core
+>    rules:
+> +    - !reference [.skip_for_lavacli_container, rules]
+>      - if: $CI_COMMIT_TAG
+>        when: never
+>      - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_RUN_UNSTABLE'
+> @@ -842,6 +856,7 @@ test:qemu-arm-IEC-sid:
+>    extends:
+>      - .test-cip-core
+>    rules:
+> +    - !reference [.skip_for_lavacli_container, rules]
+>      - if: $CI_COMMIT_TAG
+>        when: never
+>      - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_RUN_UNSTABLE'
+> @@ -941,6 +956,7 @@ cve-checks:
+>    script:
+>      - scripts/run-cve-checks.sh
+>    rules:
+> +    - !reference [.skip_for_lavacli_container, rules]
+>      - if: '$CI_PIPELINE_SOURCE == "schedule"'
+>        when: never
+>      - when: manual
+> @@ -965,4 +981,24 @@ lavacli-container:
+>      - buildah build -f scripts/Dockerfile.lavacli -t $LAVACLI_IMAGE:$LAVACLI_TAG .
+>      - buildah push $LAVACLI_IMAGE:$LAVACLI_TAG
+>    rules:
+> +    - if: '$LAVACLI_TAG == null || $LAVACLI_TAG == ""'
+> +      when: never
+> +    # The shared "latest" image is only built from the default branch
+> +    - if: '$LAVACLI_TAG == "latest" && $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH'
+> +      when: never
 >      - if: '$CI_PIPELINE_SOURCE == "schedule" && $LAVACLI_CONTAINER'
+> +    # Manual build: Run pipeline in the web UI with LAVACLI_CONTAINER set
+> +    - if: '$CI_PIPELINE_SOURCE == "web" && $LAVACLI_CONTAINER'
+> +
+> +# lavacli-container refuses to overwrite "latest" from another branch than the
+> +# default branch. Say so instead of running an empty pipeline.
 
+The majority of the message is printed below anyway. The last sentence
+is the only information that is not obvious:
+
+"Warn loudly when the requested container is not built."
+
+> +lavacli-container-refused:
+> +  stage: build
+> +  image: debian:trixie
+> +  tags:
+> +    - small
+> +  script:
+> +    - echo "lavacli:latest is only built on $CI_DEFAULT_BRANCH, set LAVACLI_TAG to build on $CI_COMMIT_REF_NAME"
+> +    - exit 1
+> +  rules:
+> +    - if: '$LAVACLI_CONTAINER && $LAVACLI_TAG == "latest" && $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH'
+> diff --git a/.reproducible-check-ci.yml b/.reproducible-check-ci.yml
+> index 10452ccb..d14dc2ec 100644
+> --- a/.reproducible-check-ci.yml
+> +++ b/.reproducible-check-ci.yml
+> @@ -23,6 +23,7 @@
+>    tags:
+>      - large-rootless
+>    rules:
+> +    - !reference [.skip_for_lavacli_container, rules]
+>      - if: $CI_PIPELINE_SOURCE == "schedule" && $REPRODUCIBLE_BUILDS
+>    script:
+>      - deploy_rb_artifacts() {
+> @@ -56,6 +57,7 @@
+>      - large
+>    stage: test
+>    rules:
+> +    - !reference [.skip_for_lavacli_container, rules]
+>      - if: $CI_PIPELINE_SOURCE == "schedule" && $REPRODUCIBLE_BUILDS
+>    variables:
+>      GIT_STRATEGY: none
+
+Why do we need those addition for the reproducibilty pipeline? Doesn't
+that already limit itself to schedules with REPRODUCIBLE_BUILDS set to
+true? Looks redundant.
+
+Jan
 
 -- 
 Siemens AG, Foundational Technologies
