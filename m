@@ -1,189 +1,112 @@
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.4371.1797398825489374741
+Received: from www1548.sakura.ne.jp (www1548.sakura.ne.jp [219.94.163.188])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.5265.1797403528895581478
  for <cip-dev@lists.cip-project.org>;
- Tue, 15 Dec 2026 21:27:05 -0800
+ Tue, 15 Dec 2026 22:45:29 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=twuz7Zs0;
- spf=pass (domain: gmail.com, ip: 74.125.82.181, mailfrom: pojiro.jp@gmail.com)
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38a43c0b706so2461659eec.0
-        for <cip-dev@lists.cip-project.org>; Tue, 15 Dec 2026 21:27:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797398825; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VxSnp2eQnPJeaM+uUFKuftPPpEAdsX5sxjW/n5/0QBGCQWhcRP6hyc8BZ5ruWw+aXU
-         2tso1VlkFugG3R2Fm3o5Uosj9v5LKMpk33iZVgo+25gM8utibK3zKof8ci5+RB+qQzFk
-         yMFwACzcKPacstU7awiTQZCwZ8zwEVkNmumgnVF+U+0fa3EQ601KG2O6b+Dfb1g/Ry0y
-         VKWVdY46+iVe+5OFHQTRrvqZvFaHtrbx9VZnU3mTY/NKAkJlsxgzGoUrp3OGmoS46rN+
-         IkBpZLr1u6Qb53hIwdTKEbZaDiVX0Ss7JJHM3I2PqGJqwUsR3FQqSII+nRnR6sj7agFB
-         ZIsw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ImihcmbLiJCW+2nIjmnTvL1dO4lz6UiA+314t7UvLik=;
-        fh=cTuzTwHcpqkPdqbGf7RUdHmLbqXmjX0NkLuYGRm9YkI=;
-        b=QLnLlD1JGk7g0jkwsKgC35WMqqC2PmppezqvzSD2Bhrhc6xGVWzj/F+evsxYfKEnnf
-         l3nitd1qRerZ9Q8DwPgdatxqZcaSWari6jJmmDjPRLQmVKh4j1kjIDqSfsHQwfg4QmZQ
-         JhjVdd4mhOSd2BLNMSt1LaNpK9ftvGz8F2zjf4FXq+u0KrPPNFTEe5A8aX/amUwuzpkF
-         O/Yg4OVIdrcoiRHA8GTXC43SkW7k2/odFMlYxMdwyvakO4jBHItBXFYEiT+XmBnEbFrj
-         taj9w5QRCs5wSjwm3EHWHUDjI0MtCTf3cNK2btzNt46bvecnmtA1Bi9fBs3Iq7Gyyjfx
-         /d2w==;
-        darn=lists.cip-project.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797398825; x=1798003625; darn=lists.cip-project.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ImihcmbLiJCW+2nIjmnTvL1dO4lz6UiA+314t7UvLik=;
-        b=twuz7Zs0eVu85sK4zGDVUEXN7mFoFpD1P6GwgEzS4w4yt7WHkUocQh0vV5T9xf55qo
-         II8pNdqqF+eoaDlgudnAyID216bnJYwozwp24PDW8qWq9sFWgC+cMLelWT+zMXA78FtV
-         AEqrWsrA1le2VeIdXAdQboRwcvrUqP+34u248pwcTpoWDZWuTfcDgCdGfJcju3xEEEaM
-         t8VBibKerNug1r1dI8iHy6FGSPvfxRmOxh+dzUmQK6Vrdz436IOArrcy+wSCG8gD1+PX
-         CGzILL6DqGdLXMgJJJaONNPG9jEPuXgS3V8ZZP0zfAgm53ybwK4RthM2RToqBnymaNvE
-         Hhjg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797398825; x=1798003625;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ImihcmbLiJCW+2nIjmnTvL1dO4lz6UiA+314t7UvLik=;
-        b=q2Y/wiTAGREDTsKebOavN6pp0WtC0CidaW4rPIlO57AUnG84i0+MSiX8U3k9X+aeSm
-         MUyZ4k8+HAwLHlotcmtDJWEFVGNa4MherI0B8D5TY6RU3rc5wBbt6gWDnDQTRJCBSIvn
-         2Bv2HKyVhPQBBRYOJojOGGCNLsVXSXsSL9n5cZLvw2OBQ+3KytGQW2p6hp0pzQEUW1Rn
-         21iDCoRWs0rAVgcPY/hICfAcg68Euk3Lh4WnHX2i9Ug9quKsM5pXJMiti56xGJqdqnQy
-         A8sYd302AHiEcVkvp40e/EX9oPb6dtnWvb95LX43RTuZUSHs/U7+jN2mYtpP2S3uTYMZ
-         JOlg==
-X-Forwarded-Encrypted: i=1; AL+hErEnVBEVcFAO8DjoO1qSTVM2SlIEBu0B2A2KGW+e7PDoE5vBXob/vnsvLK5aFs60eGBUpurgU5Ae@lists.cip-project.org
-X-Gm-Message-State: AB4q+uFFoLmQxbhoEaSD9ZZMowMKjJQKQT7rPTLYVud11vlQ/ZFp4WIc
-	t7gKaYxIig2dPxMWrJY6HsPCrzvdS1jbzlmMIVcQC1DATxVrgOlDq7ZZQ1DOD/f+PJ/nyZBkDJd
-	5DFgM02a4SnPH2zD7pc7Qt0qiJ9cmjA==
-X-Gm-Gg: AZFdTZfDmUM7H7whWicGm0nO/M27NGHsw+tJVeCxNl34SJMyqjGk7JemB+YPztbwj+Z
-	lVgM0uhKB2YXfrrg7oa1QiXHtLNPVsYOnepgzb8RW6KCUODFc+M8QCO3Rba1yQ0aqaq4Jk6t5xq
-	WpR06mm4sLC8lmEtM2SlV5E2SaALIXHqeaTP/r9RKmT7Sx5RJCWSph48Qlql8GKpkoMaUm3UCMx
-	eNzwLo9XLejzgluDC5vA0am63gMr9kYinCJ+n1NbM3XMx0uYEYPe7Ih/Mf0JYSrF5QId1gkVDh7
-	QYbqOeJbINn2GLxcZnPGYr8PUSSsn74BN5hZxWUtlLZd1hR9TL5NO4DHE9wEjRAUpmVEOtHvWPI
-	9/j6FBO8OL563zGV1m7cHdiKqeiuPRpN/YnTpWlGzeYJmyLHu04Vx1sWF3AX1w93SBqC72oR+90
-	zBF6aOQ+QmBVfHQcZD1q0uO6WEqaiL20hq9dMCB3/y
-X-Received: by 2002:a05:7300:fe04:b0:386:3e56:d039 with SMTP id
- 5a478bee46e88-38a57603bb9mr1489976eec.9.1797398824686; Tue, 15 Dec 2026
- 21:27:04 -0800 (PST)
+ dkim=pass header.i=@tombo-works.com header.s=rs20240205 header.b=zK9wiBmE;
+ spf=pass (domain: tombo-works.com, ip: 219.94.163.188, mailfrom: kinukawa@tombo-works.com)
+Received: from tombo-works.com (CEPci-07p92-6.ppp18.odn.ad.jp [211.131.35.6])
+	(authenticated bits=0)
+	by www1548.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 6BG6jDrG004266
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
+	Wed, 16 Dec 2026 15:45:26 +0900 (JST)
+	(envelope-from kinukawa@tombo-works.com)
+DKIM-Signature: a=rsa-sha256; bh=qFc0xliB/kDzNHHR2daWWbaILKqBMF7Gk8ANOFbu6vA=;
+        c=relaxed/relaxed; d=tombo-works.com;
+        h=From:Message-ID:To:Subject:Date;
+        s=rs20240205; t=1797403526; v=1;
+        b=zK9wiBmEDWjCa5W07q8wKMmJgOqinRhG9HgnMJ6w2UrLO3SinHeaQc+OMu4kIljI
+         kWRk5IarxbSvB0wAPzhwP3HcVffxevl6oKXujeRKM3rOsPeZZuZqoV8PdeG8aTn8
+         5+B35IHKcCCQR+KAVX9AX7Jb2Epc5au9gAQ319TfAFbS5PZR1h5t6UMpiy+m5OMl
+         tOyUMRp/4ftlrTHgyrGPfvsji3NzASp+kn9VHjd2CowZGKceYIk0AlXmn37bFyVb
+         utFNND1nvt0hRWbvfGEYV3CfLJ+wqZcdf2rLAdawyvLcTytxclX/8C9jgDaCPYb1
+         yTfQ86VakQpsKcGaRNwJrw==
+From: Ryota Kinukawa <kinukawa@tombo-works.com>
+To: cip-dev@lists.cip-project.org
+Cc: Pavel Machek <pavel@nabladev.com>,
+        Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
+        Jan Kiszka <jan.kiszka@siemens.com>,
+        Florian Bezdeka <florian.bezdeka@siemens.com>
+Subject: [PATCH 6.12.y-cip] ARM: 9483/1: select HAVE_POSIX_CPU_TIMERS_TASK_WORK
+Date: Wed, 16 Dec 2026 15:45:04 +0900
+Message-ID: <20261216064504.413236-1-kinukawa@tombo-works.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
-References: <CAALxPJ1APC3voPhFn1L0N-VWu_0gVd4CnZKRz=O2EqVDXgp79g@mail.gmail.com>
- <fe0eaa5b-0acd-4c2f-989e-2925aa39d91d@siemens.com> <ayFmZKplzUI9Cvxh@duo.ucw.cz>
- <8321b638-b490-48da-9e86-a46e4eed9caa@siemens.com>
-In-Reply-To: <8321b638-b490-48da-9e86-a46e4eed9caa@siemens.com>
-From: Ryota Kinukawa <pojiro.jp@gmail.com>
-Date: Wed, 16 Dec 2026 14:26:46 +0900
-X-Gm-Features: Aa3M54rmaCJY2riVXTGhRO_tPOIBdma1-JDZE-1z51ghnNdY_PqmA2KgoDJoF5g
-Message-ID: <CAALxPJ2n0RVhP7kj3hoT8LPCHb63ybRdmD-RjfyKENwCO+gSwg@mail.gmail.com>
-Subject: Re: linux-6.12.y-cip: Missing ARM: 9483/1 (CVE-2026-90305)
-To: Jan Kiszka <jan.kiszka@siemens.com>
-Cc: Pavel Machek <pavel@nabladev.com>, cip-dev@lists.cip-project.org, 
-	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Florian Bezdeka <florian.bezdeka@siemens.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Wed, 16 Dec 2026 05:27:19 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25418
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Wed, 16 Dec 2026 06:45:40 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25419
+Content-Type: text/plain; charset="utf-8"
 
-Thanks for the replies.
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-For ARM: 9483/1 (CVE-2026-90305 / 8a58a41100ea):
-Sure, I will prepare, test, and submit a separate [PATCH 6.12.y-cip]
-backport patch for it.
+commit 8a58a41100ea377e978d99600ec24a9bd0273662 upstream.
 
-For the ktimers series:
-With AI-assisted analysis (patch application verified locally), I
-checked the applicability against v6.12.120-cip37 (89e4cf8b99ed):
+Commit c6e61c06d606 ("ARM: 9463/1: Allow to enable RT") enabled PREEMPT_RT
+on ARM but did not select HAVE_POSIX_CPU_TIMERS_TASK_WORK. This leaves
+CONFIG_POSIX_CPU_TIMERS_TASK_WORK disabled, so CPU timers expire in hard
+IRQ context.
 
-- Upstream commits (3 patches):
-  1. 7a7f5065bc1d ("hrtimer: Use __raise_softirq_irqoff() to raise the soft=
-irq")
-  2. a02976cfce4f ("timers: Use __raise_softirq_irqoff() to raise the softi=
-rq.")
-  3. 49a17639508c ("softirq: Use a dedicated thread for timer wakeups
-on PREEMPT_RT.")
-- Applying all 3 upstream commits in order succeeds cleanly with
-  git apply / patch --fuzz=3D0 (minor line offsets only; not build- or
-  runtime-tested yet).
-- Applying 49a17639508c alone without the first two fails with 3 hunks
-  (2 in kernel/time/hrtimer.c, 1 in kernel/time/timer.c), as Sebastian
-  noted earlier.
-- In a quick check of mainline history and lore, I did not find any
-  subsequent "Fixes: 49a17639508c" commits.
-- Note that 6.12-rt (e.g. patches-6.12.121-rt26) still carries the older
-  v2 patch gated on CONFIG_PREEMPT_RT (timersd), whereas mainline
-  49a17639508c is v3 gated on CONFIG_IRQ_FORCED_THREADING /
-  force_irqthreads() (ktimerd).
+On PREEMPT_RT this makes run_posix_cpu_timers() take the sleeping
+sighand->siglock:
 
-Since this analysis was AI-assisted and I do not understand the
-core softirq/timer internals to properly own and defend a backport
-during review, I'd like to leave the decision and submission
-of the ktimers backport to the maintainers if you decide to pick it up.
+  BUG: sleeping function called from invalid context at spinlock_rt.c:48
+    rt_spin_lock from lock_task_sighand
+    lock_task_sighand from run_posix_cpu_timers
+    run_posix_cpu_timers from update_process_times
 
-Best regards,
-Ryota Kinukawa
+ARM handles TIF_NOTIFY_RESUME on all return-to-user paths, including v7-M.
+ARM32 KVM host support was removed by commit 541ad0150ca4 ("arm: Remove
+32bit KVM host support"), so the select need not be conditional on KVM.
 
+Select it to defer POSIX CPU timer expiry to task context.
 
-2026=E5=B9=B412=E6=9C=8816=E6=97=A5(=E6=B0=B4) 1:57 Jan Kiszka <jan.kiszka@=
-siemens.com>:
->
-> On 15.12.26 17:10, Pavel Machek wrote:
-> > Hi!
-> >
-> >>> Thanks for backporting ARM32 PREEMPT_RT support to linux-6.12.y-cip.
-> >>>
-> >>> In v6.12.120-cip37 (89e4cf8b99ed), commit dd0482df34d4 ("ARM: 9463/1:
-> >>> Allow to enable RT", upstream c6e61c06d606) is included, but its
-> >>> CVE-2026-90305 fix is still missing:
-> >>>
-> >>>   8a58a41100ea ("ARM: 9483/1: select HAVE_POSIX_CPU_TIMERS_TASK_WORK"=
-)
-> >>>
-> >>> Could this commit be backported to linux-6.12.y-cip?
-> >>>
-> >>
-> >> Thanks for pointing out! Looks like we all missed this.
-> >>
-> >> Nobuhiro, Pavel, do you want the patch on the list, or will you just
-> >> pull it for the next 6.12 update?
-> >
-> > I guess I'd prefer Ryoto to submit a patch. Hopefully that will mean a
-> > bit more testing, and a better Sign-off trail.
-> >
-> >>> Separately, while looking at moving from patch-6.12.x-rt to plain
-> >>> linux-6.12.y-cip with PREEMPT_RT: is there any plan to revisit
-> >>> backporting the ktimers thread series (49a17639508c and prerequisites=
-)
-> >>> to 6.12 / linux-6.12.y-cip [1]? That would also be very helpful for
-> >>> PREEMPT_RT users on 6.12.
-> >>>
-> >>> [1] https://lore.kernel.org/all/20251202132212.uxWTkFJd@linutronix.de=
-/
-> >>> <https://lore.kernel.org/all/20251202132212.uxWTkFJd@linutronix.de/>
-> >>
-> >> Thanks for proposing. Did you already look into which patches exactly
-> >> are needed and how well they apply?
-> >>
-> >> I haven't heard voices yet that asked for it, but then I just realized
-> >> that at least some own users I had in mind are on the Debian -rt kerne=
-l,
-> >> and that one has the patch.
-> >
-> > Unlike the oneliner above, the series is not trival. Good explanation
-> > would be needed. (Is there unbounded latency in the current 6.12-cip
-> > with PREEMPT_RT?)
->
-> It's fixing a prio-inversion issue that could even deadlock (we've been
-> there...).
->
-> Sebastian said back then that the dependencies are only optimization,
-> but we might be better off to have them all, also to stay in sync with
-> 6.12-rt here.
->
-> Jan
->
-> --
-> Siemens AG, Foundational Technologies
-> Linux Expert Center
+Reproduced with setrlimit(RLIMIT_CPU, ...) and a busy loop. The same path
+is used by setitimer(ITIMER_PROF or ITIMER_VIRTUAL) and POSIX CPU timers
+created with timer_create().
+
+Assisted-by: Claude:claude-fable-5
+
+Fixes: c6e61c06d606 ("ARM: 9463/1: Allow to enable RT")
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Reviewed-by: Arnd Bergmann <arnd@arndb.de>
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
+Signed-off-by: Ryota Kinukawa <kinukawa@tombo-works.com>
+---
+Backported to v6.12.120-cip37 (89e4cf8b99ed), where upstream c6e61c06d606
+was backported as dd0482df34d4 ("ARM: 9463/1: Allow to enable RT").
+
+Tested on ARM32 hardware (Xilinx Zynq-7000 / Yokogawa F3RP70) running
+v6.12.120-cip37 with CONFIG_PREEMPT_RT=y and CONFIG_DEBUG_ATOMIC_SLEEP=y:
+- Verified CONFIG_HAVE_POSIX_CPU_TIMERS_TASK_WORK=y and
+  CONFIG_POSIX_CPU_TIMERS_TASK_WORK=y in /proc/config.gz.
+- Verified setrlimit(RLIMIT_CPU), setitimer(ITIMER_PROF), and
+  timer_create(CLOCK_PROCESS_CPUTIME_ID) under busy loops complete as
+  expected with no "sleeping function called from invalid context" BUG
+  in dmesg.
+
+Backport preparation and test execution were assisted by Google
+Antigravity (Gemini 4 Neon).
+
+Previous discussion:
+https://lists.cip-project.org/g/cip-dev/topic/linux_6_12_y_cip_missing/122773202
+
+ arch/arm/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm/Kconfig b/arch/arm/Kconfig
+index bbf84b0ac..f1a6990ba 100644
+--- a/arch/arm/Kconfig
++++ b/arch/arm/Kconfig
+@@ -128,6 +128,7 @@ config ARM
+ 	select HAVE_PERF_EVENTS
+ 	select HAVE_PERF_REGS
+ 	select HAVE_PERF_USER_STACK_DUMP
++	select HAVE_POSIX_CPU_TIMERS_TASK_WORK
+ 	select MMU_GATHER_RCU_TABLE_FREE if SMP && ARM_LPAE
+ 	select HAVE_REGS_AND_STACK_ACCESS_API
+ 	select HAVE_RSEQ
+-- 
+2.43.0
+
