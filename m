@@ -1,78 +1,93 @@
 Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.6381.1797455166539317854
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8226.1797460586617075866
  for <cip-dev@lists.cip-project.org>;
- Wed, 16 Dec 2026 13:06:06 -0800
+ Wed, 16 Dec 2026 14:36:27 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@nabladev.com header.s=dkim header.b=jMLgxCig;
+ dkim=pass header.i=@nabladev.com header.s=dkim header.b=KfYV0GLZ;
  spf=pass (domain: nabladev.com, ip: 178.251.229.89, mailfrom: pavel@nabladev.com)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C5CD7102DA6;
-	Wed, 16 Dec 2026 22:05:59 +0100 (CET)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 82F65103963;
+	Wed, 16 Dec 2026 23:36:20 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1797455160;
+	s=dkim; t=1797460582;
 	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=haZpCy94WAnNmhFx0g1E8o5+F5eoCwouYSt16fD+cVs=;
-	b=jMLgxCigRSNBdQCwS/+GgulgJ92v6htDazd56cAly9fBR/DBEJ1vaJws6NBRElUht1LqhY
-	7iK4VeVG3jbJw7hmWXdfPSonHG+I144b6RQziTvoDUjnq2cpBqvVJ6M3sq/GNrLph8+9dl
-	in72DYsHS/7Q7GF3smTOcpsKsnOPYp2eexnJPcioiUzU13zBoxGMlzBGcNZCg4JxbdnaGn
-	X9pLqGt7J4ASyO0WPrZLR9pIVXKnt2OQVFA6J41FNHxSwiZZf+49zKWjkvBg+alRhc12PW
-	7kKDY2kcOZQGWGIqQFOr9DFdPGJGmOfwvKqbzZfCWuGZDxgWXIxKddHvKqoeUg==
-Date: Wed, 16 Dec 2026 22:05:58 +0100
+	 in-reply-to:references; bh=9qG7r8IH0NEhROK88wNpptP1+ZIjLjduv48srnbyq5E=;
+	b=KfYV0GLZnlSWiDk7hiSavf1rWZ38RUO5B9/PctSJiJQLPsLUxmBj65F92YAR3lADwlBhxk
+	uk+oHGGv2TMyKY8Sfsw3+sdH3tInann5Rnqju3+i8yP1wvqMMGvbkN57YujVi+hcAo2lyk
+	nBiGS+WzxnF4/uSdufLJydGHqPdUhBDdaYIQhWm42+8KjXjfOq77WnVVibD0i4js0HnuNY
+	o1hQ3vRHCRY4/XbCyHl2WoM+QdKSqYT1jtkID2hpUAdWWlPhdGUEQJhsQy7AJvR2S5UZP4
+	AS+HJ3oQsuybRfS5KFvXuRcyfT4DimnEqjzSPpx6LUjyLPXIQ8BI+58cpeg/AQ==
+Date: Wed, 16 Dec 2026 23:36:18 +0100
 From: Pavel Machek <pavel@nabladev.com>
-To: Claudiu Beznea <claudiu.beznea@tuxon.dev>
-Cc: nobuhiro.iwamatsu.x90@mail.toshiba, pavel@nabladev.com,
-	cip-dev@lists.cip-project.org
-Subject: Re: [PATCH 6.1.y-cip] i3c: master: Fix recursive locking in
- i3c_master_do_daa_ext
-Message-ID: <ayL9Ni7VGli77eK3@duo.ucw.cz>
-References: <20261212062000.2364217-1-claudiu.beznea@tuxon.dev>
+To: Ulrich Hecht <uli@fpond.eu>
+Cc: "cip-dev@lists.cip-project.org" <cip-dev@lists.cip-project.org>,
+	"pavel@nabladev.com" <pavel@nabladev.com>,
+	"nobuhiro.iwamatsu.x90@mail.toshiba" <nobuhiro.iwamatsu.x90@mail.toshiba>
+Subject: Re: Request for review for 4.19-st22, 4.19-cip138
+Message-ID: <ayMSYmV_v-7cihX8@duo.ucw.cz>
+References: <506124872.6332.1796885540387@webmail.strato.de>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="/tJZ4SWq0dotp7Rm"
+	protocol="application/pgp-signature"; boundary="JS8sQYvVepVPvEa7"
 Content-Disposition: inline
-In-Reply-To: <20261212062000.2364217-1-claudiu.beznea@tuxon.dev>
+In-Reply-To: <506124872.6332.1796885540387@webmail.strato.de>
 X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Wed, 16 Dec 2026 21:06:11 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25431
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Wed, 16 Dec 2026 22:36:31 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25432
 
 
---/tJZ4SWq0dotp7Rm
+--JS8sQYvVepVPvEa7
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi!
 
-> When i3c_master_do_daa_ext() was introduced, commit 015fcf330c29 ("i3c:
-> master: Fix recursive locking during device registration") had not been
-> merged yet.
+> Here are the adapted backports for the upcoming 4.19 kernel release. Ther=
+e's a total of 121; 36 by Qwen-3.8-27B and 85 by Qwen-3.8-Flash-Next, label=
+ed with "Assisted-by: SLTR:qwen-3.8" and "Assisted-by: SLTR:qwen-3.8-flash-=
+next", respectively.
 >=20
-> That commit fixes recursive locking during device registration by moving
-> the locking around the i3c_master_register_new_i3c_devs() calls into
-> i3c_master_register_new_i3c_devs() itself.
+> As always they can be found in https://git.kernel.org/pub/scm/linux/kerne=
+l/git/cip/linux-cip.git/log/?h=3Dlinux-4.19.y-st-rc
 >=20
-> Drop the locking around the i3c_master_register_new_i3c_devs() call in
-> i3c_master_do_daa_ext() as well. As i3c_master_do_daa_ext() is currently
-> called from the resume path of the renesas-i3c driver, this fixes the
-> following deadlock reported by lockdep:
+> I assume it will not be possible to manually review all of this in
+> detail, so please tell me when you are finished.
 
-This looks okay to me.
+Few more reviews here:
 
-Reviewed-by: Pavel Machek <pavel@nabladev.com>
+a > 629e4a5bb07362 mm/memory: reject remote COW faults on PFN mappings
+a > b0235b542071ff ALSA: compress: fix buffer leak on failed SET_PARAMS
+a just a robustness against fs corruption > 8ac9e63ae1602d f2fs: release a =
+removed xattr node in roll-forward recovery
+a explanation why not adding 4 bytes would be needed > 2cfca74ba1d1ea f2fs:=
+ bound the SIT/NAT bitmaps by the checkpoint pack
+a > a2aa83625cf4fc f2fs: remove mappedtodisk flag usage in mmap write path
 
-I can apply it if it passes testing and there are no other comments.
+Dunno. I don't feel good about this one. 400 lines, patch no longer
+maches description, as we are not adding a spinlock.
+
+Original bug is namespaces vs. can. I'd say that's not exactly common
+use case.
+
+But this is quite a major surgery, and I don't think we are testing if
+can works at all after the changes...
+
+! 400 lines, patch no longer matches the description: this no longer adds a=
+ spinlock. Are we sure about this one? > 3093f40df42f1d can: protect the re=
+ceive lists with a per-device lock
 
 Best regards,
-                                                                Pavel
+									Pavel
 
---/tJZ4SWq0dotp7Rm
+--JS8sQYvVepVPvEa7
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCayL9NgAKCRAw5/Bqldv6
-8lZ+AJ95jp+i9sOLrPkVCFxy6dH0ujYXgQCeNB9EIZlAVVQOeqAOatKhnmSWjls=
-=kJAB
+iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCayMSYgAKCRAw5/Bqldv6
+8pwXAJ9VS+u/H7dHSlWGJb9836GOR7uOtACgvhc2G3XUDe7fqgPjqX12fNwZXbw=
+=VeJI
 -----END PGP SIGNATURE-----
 
---/tJZ4SWq0dotp7Rm--
+--JS8sQYvVepVPvEa7--
