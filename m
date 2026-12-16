@@ -1,196 +1,231 @@
-Received: from MRWPR03CU001.outbound.protection.outlook.com (MRWPR03CU001.outbound.protection.outlook.com [40.107.130.10])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.13474.1797436420847056186
+Received: from OSPPR02CU001.outbound.protection.outlook.com (OSPPR02CU001.outbound.protection.outlook.com [40.107.159.2])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.1575.1797442004596035178
  for <cip-dev@lists.cip-project.org>;
- Wed, 16 Dec 2026 07:53:41 -0800
+ Wed, 16 Dec 2026 09:26:45 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@siemens.com header.s=selector2 header.b=cOKytocb;
- spf=pass (domain: siemens.com, ip: 40.107.130.10, mailfrom: christoph.steiger@siemens.com)
+ dkim=pass header.i=@siemens.com header.s=selector2 header.b=Fv+5exlq;
+ spf=pass (domain: siemens.com, ip: 40.107.159.2, mailfrom: jan.kiszka@siemens.com)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dszwlFlG2jMHa0Od9PPJhdagegBWV4VD7GeLxjfGZbd0/WhpwaWccu+CaNPj2FAhlbe2FzuMnSsvMfODuHfLGsQd/fBsR0qw3CqzwPExxyQX3XL87XRIk0/2nTrh26N5/7Cxgb2ccOCjLvo187yat4uSNxWH91UqCfXlczi7BSG6q8lCO00Er6X7ceRLArr72r8UBVdxOC5+Ilmlm8UMMzBigoNrjk4KMd25BmkxrmKy+gmruuaYNp8qzQrny7855gWWqsScYW1dKA3gMEmFNVVS4gs3BiBvAj0bGRcHReblkFc8lU/kbu556zePOKJGUDEeT2UHLraVrGghaowtwg==
+ b=OSc/pxrbJCVYkVHORiAOLOcT9iLXPsL+n0M0uMeMn4mS2LlNTyD/8G9+vX3h1A/oGrbTvyh8g05xvSUM2YYBCiCKIFuhsHMZco/1ppn7qHfyLHlFBtgO+SjOV1ZjXZJfMbDjgiTKLsIF8Q5KeSA8fR1lFomgXpyVgKibK4SbOhOLME7tFFzLeMSwEXQCaWNL1tAz1YkLU9/yFN/fLwYIu52ffpHQ+MH6x767ThNc5bOIbXlPcXQbZKUooIAZTJya2m/h/R+BOHVHvtWplhmb9QcPoS75YNzCefZB2Dhy0QH/sTAWuRpGv52vrG9toBpQb3ARRDrS/1KjVB0Y9M33IA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vPFo1Fy1GVHGoO3Ok8Ag8NWtuardbLJRTe/gKpLPvsQ=;
- b=AYuEecY0PccpK7hh3qeEtHFhLSL0PNRIKZ7P7dAKOZ+RnJ4OaXn71sIWG9pdh1qrLr0fA+wOd5wfv8jTrB6sVMCG1iR8dipzjal+PxfY3+f/968q31lPClMOHZBUmm4tVF8Er6y2BHLVCpilKV65zE/jGSjJ51y3zHy6SYPU2BRzdWHSqxQXafCNyFIEoHWKJ/GBVFSMGd94jEEwf3oRZrIlugvSgeWPuoFtw/SGDSbtzs2q1RBF+EjFD46GngY0+ir6cv4Cou0CIiToC0XD5BfF/9qLYfqkbL8sS418jYR05gXTQsRMuuh7i9omSsckPtWMAcaUll4iFvk4Fp8YOQ==
+ bh=dZMmVMvWb6w8cozO9Dp//Q/5NeCAf5mA+cTzCvsiFzE=;
+ b=Ye7E6JSpBaXoCvvO3HKRo4/AOr77SxrcqI00w61IdFuLc1YrV/5+IWYKkYqZwdAv47FktBQxI4VrSpkjEQRrXoul42X1vcjY0Hk+Kk1OXjoRK3s/5833oiMkrj6ncSKLiQoUIdBR3fxs5KbLVDqUQcMegkBIdiLxLr7e4lXpaNfKybXzBnTN9HGsp3nYGUIPNpfB9q/AnU81/xQze3dvISyyOIy1bEblBqVKz7tOZHHCYrwj9Sy+ni/sx2PvuaSvXUEgfswH7XfOgqU5rqXZWlqr76K0UnnUpqHQs5oU04lTcCg1MEcHSbD9/Tm/ac7XLfC2/lx5PnQwWVefaMxqXQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
  dkim=pass header.d=siemens.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vPFo1Fy1GVHGoO3Ok8Ag8NWtuardbLJRTe/gKpLPvsQ=;
- b=cOKytocbm/EPcVhbpzUfIy6noihJy0uOqqOQ30LH1k92F9VjfuETS1xkfT+OI7l27lxy0/SUAFK2U4+y3eMvXVaUdmm2DWHqFhtBTjXVrFOX5QoWqNIgn0DZmMULPsd11SOjrZr8dpv2I2eacXghnyCBzi6Mts3MHKAmAphaErUOBH2pAaJBhO8XdDYIEnWhW9RTMqS21p8Ns18rfpizwdVbYlrcITghUxpaMjRwkh8fRkdkY+i4nyk39LH5XMoBpaSCqSjKsgI0swynlQEzDTgeLneKx7JfzgreghvwXBTnjY6jsvOY6OL8vP5i+ylouSHfmy1fD+P/G3InYm6XKw==
+ bh=dZMmVMvWb6w8cozO9Dp//Q/5NeCAf5mA+cTzCvsiFzE=;
+ b=Fv+5exlqk7tPB+b6oAiBusNPqwdwXdfLpDmhIDXSkGy88TvT3eB4ebwEJ0WWJIbKbyx4iylO9WqLRRZYOILiP7K1IXVXU8W0gm9sRYtR6mJqgKk2PQiP8gJNi35q519M+YZXzxNNLx9LrOJJ13Yw2K1rb0rxDLdsanyJ3KDVGaIPcEHNmK6P1G0DYC0i304MRZ/68qooOKSYInQwFIvRFBVa3VgvKxuTaGd0s6vnZppGD+R+lo7WG1PK3QL02aqbmLDh4rABBv0K5XrJQOhRnCFF6UhRXW9XAj/HzmQutHzpIgPj2qpt9shj4sZftx7RU1xaNTjPBx+76aseR8fOHw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=siemens.com;
-Received: from AM4PR10MB9423.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:6cf::9)
- by AS8PR10MB6723.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Wed, 16 Dec
- 2026 15:53:35 +0000
-Received: from AM4PR10MB9423.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::a827:e723:4265:20d7]) by AM4PR10MB9423.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::a827:e723:4265:20d7%6]) with mapi id 15.21.0709.005; Wed, 16 Dec 2026
- 15:53:35 +0000
-Message-ID: <be991864-e415-4dcd-8f38-e0b8a972ed32@siemens.com>
-Date: Wed, 16 Dec 2026 16:53:34 +0100
+Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:20b:785::10) by DB9PR10MB5551.EURPRD10.PROD.OUTLOOK.COM with HTTP
+ via P2P; Wed, 16 Dec 2026 17:26:39 +0000
+Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::fbce:789a:27cf:d1e]) by AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::fbce:789a:27cf:d1e%5]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
+ 17:26:39 +0000
+Message-ID: <6a72708f-c896-47f8-bf08-f770ea2dbb7b@siemens.com>
+Date: Wed, 16 Dec 2026 18:26:37 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [cip-dev] [RFC PATCH 2/4] kernel: add kernel SBOM series
- backported for 6.12-cip kernels
-To: Dominique Martinet <asmadeus@codewreck.org>
-Cc: cip-dev@lists.cip-project.org, jan.kiszka@siemens.com,
- felix.moessbauer@siemens.com, quirin.gylstorff@siemens.com
-References: <20261215114130.455776-1-christoph.steiger@siemens.com>
- <20261215114130.455776-3-christoph.steiger@siemens.com>
- <ayIAdujQr6iUN6K5@codewreck.org>
+Subject: Re: linux-6.12.y-cip: Missing ARM: 9483/1 (CVE-2026-90305)
+To: Ryota Kinukawa <pojiro.jp@gmail.com>, Pavel Machek <pavel@nabladev.com>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: cip-dev@lists.cip-project.org,
+ Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
+ Florian Bezdeka <florian.bezdeka@siemens.com>
+References: <CAALxPJ1APC3voPhFn1L0N-VWu_0gVd4CnZKRz=O2EqVDXgp79g@mail.gmail.com>
+ <fe0eaa5b-0acd-4c2f-989e-2925aa39d91d@siemens.com>
+ <ayFmZKplzUI9Cvxh@duo.ucw.cz>
+ <8321b638-b490-48da-9e86-a46e4eed9caa@siemens.com>
+ <CAALxPJ2n0RVhP7kj3hoT8LPCHb63ybRdmD-RjfyKENwCO+gSwg@mail.gmail.com>
+From: Jan Kiszka <jan.kiszka@siemens.com>
 Content-Language: en-US
-From: Christoph Steiger <christoph.steiger@siemens.com>
-In-Reply-To: <ayIAdujQr6iUN6K5@codewreck.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Autocrypt: addr=jan.kiszka@siemens.com; keydata=
+ xsFNBGZY+hkBEACkdtFD81AUVtTVX+UEiUFs7ZQPQsdFpzVmr6R3D059f+lzr4Mlg6KKAcNZ
+ uNUqthIkgLGWzKugodvkcCK8Wbyw+1vxcl4Lw56WezLsOTfu7oi7Z0vp1XkrLcM0tofTbClW
+ xMA964mgUlBT2m/J/ybZd945D0wU57k/smGzDAxkpJgHBrYE/iJWcu46jkGZaLjK4xcMoBWB
+ I6hW9Njxx3Ek0fpLO3876bszc8KjcHOulKreK+ezyJ01Hvbx85s68XWN6N2ulLGtk7E/sXlb
+ 79hylHy5QuU9mZdsRjjRGJb0H9Buzfuz0XrcwOTMJq7e7fbN0QakjivAXsmXim+s5dlKlZjr
+ L3ILWte4ah7cGgqc06nFb5jOhnGnZwnKJlpuod3pc/BFaFGtVHvyoRgxJ9tmDZnjzMfu8YrA
+ +MVv6muwbHnEAeh/f8e9O+oeouqTBzgcaWTq81IyS56/UD6U5GHet9Pz1MB15nnzVcyZXIoC
+ roIhgCUkcl+5m2Z9G56bkiUcFq0IcACzjcRPWvwA09ZbRHXAK/ao/+vPAIMnU6OTx3ejsbHn
+ oh6VpHD3tucIt+xA4/l3LlkZMt5FZjFdkZUuAVU6kBAwElNBCYcrrLYZBRkSGPGDGYZmXAW/
+ VkNUVTJkRg6MGIeqZmpeoaV2xaIGHBSTDX8+b0c0hT/Bgzjv8QARAQABzSNKYW4gS2lzemth
+ IDxqYW4ua2lzemthQHNpZW1lbnMuY29tPsLBlAQTAQoAPhYhBABMZH11cs99cr20+2mdhQqf
+ QXvYBQJmWPvXAhsDBQkFo5qABQsJCAcCBhUKCQgLAgQWAgMBAh4BAheAAAoJEGmdhQqfQXvY
+ zPAP/jGiVJ2VgPcRWt2P8FbByfrJJAPCsos+SZpncRi7tl9yTEpS+t57h7myEKPdB3L+kxzg
+ K3dt1UhYp4FeIHA3jpJYaFvD7kNZJZ1cU55QXrJI3xu/xfB6VhCs+VAUlt7XhOsOmTQqCpH7
+ pRcZ5juxZCOxXG2fTQTQo0gfF5+PQwQYUp0NdTbVox5PTx5RK3KfPqmAJsBKdwEaIkuY9FbM
+ 9lGg8XBNzD2R/13cCd4hRrZDtyegrtocpBAruVqOZhsMb/h7Wd0TGoJ/zJr3w3WnDM08c+RA
+ 5LHMbiA29MXq1KxlnsYDfWB8ts3HIJ3ROBvagA20mbOm26ddeFjLdGcBTrzbHbzCReEtN++s
+ gZneKsYiueFDTxXjUOJgp8JDdVPM+++axSMo2js8TwVefTfCYt0oWMEqlQqSqgQwIuzpRO6I
+ ik7HAFq8fssy2cY8Imofbj77uKz0BNZC/1nGG1OI9cU2jHrqsn1i95KaS6fPu4EN6XP/Gi/O
+ 0DxND+HEyzVqhUJkvXUhTsOzgzWAvW9BlkKRiVizKM6PLsVm/XmeapGs4ir/U8OzKI+SM3R8
+ VMW8eovWgXNUQ9F2vS1dHO8eRn2UqDKBZSo+qCRWLRtsqNzmU4N0zuGqZSaDCvkMwF6kIRkD
+ ZkDjjYQtoftPGchLBTUzeUa2gfOr1T4xSQUHhPL8zsFNBGZY+hkBEADb5quW4M0eaWPIjqY6
+ aC/vHCmpELmS/HMa5zlA0dWlxCPEjkchN8W4PB+NMOXFEJuKLLFs6+s5/KlNok/kGKg4fITf
+ Vcd+BQd/YRks3qFifckU+kxoXpTc2bksTtLuiPkcyFmjBph/BGms35mvOA0OaEO6fQbauiHa
+ QnYrgUQM+YD4uFoQOLnWTPmBjccoPuiJDafzLxwj4r+JH4fA/4zzDa5OFbfVq3ieYGqiBrtj
+ tBFv5epVvGK1zoQ+Rc+h5+dCWPwC2i3cXTUVf0woepF8mUXFcNhY+Eh8vvh1lxfD35z2CJeY
+ txMcA44Lp06kArpWDjGJddd+OTmUkFWeYtAdaCpj/GItuJcQZkaaTeiHqPPrbvXM361rtvaw
+ XFUzUlvoW1Sb7/SeE/BtWoxkeZOgsqouXPTjlFLapvLu5g9MPNimjkYqukASq/+e8MMKP+EE
+ v3BAFVFGvNE3UlNRh+ppBqBUZiqkzg4q2hfeTjnivgChzXlvfTx9M6BJmuDnYAho4BA6vRh4
+ Dr7LYTLIwGjguIuuQcP2ENN+l32nidy154zCEp5/Rv4K8SYdVegrQ7rWiULgDz9VQWo2zAjo
+ TgFKg3AE3ujDy4V2VndtkMRYpwwuilCDQ+Bpb5ixfbFyZ4oVGs6F3jhtWN5Uu43FhHSCqUv8
+ FCzl44AyGulVYU7hTQARAQABwsF8BBgBCgAmFiEEAExkfXVyz31yvbT7aZ2FCp9Be9gFAmZY
+ +hkCGwwFCQWjmoAACgkQaZ2FCp9Be9hN3g/8CdNqlOfBZGCFNZ8Kf4tpRpeN3TGmekGRpohU
+ bBMvHYiWW8SvmCgEuBokS+Lx3pyPJQCYZDXLCq47gsLdnhVcQ2ZKNCrr9yhrj6kHxe1Sqv1S
+ MhxD8dBqW6CFe/mbiK9wEMDIqys7L0Xy/lgCFxZswlBW3eU2Zacdo0fDzLiJm9I0C9iPZzkJ
+ gITjoqsiIi/5c3eCY2s2OENL9VPXiH1GPQfHZ23ouiMf+ojVZ7kycLjz+nFr5A14w/B7uHjz
+ uL6tnA+AtGCredDne66LSK3HD0vC7569sZ/j8kGKjlUtC+zm0j03iPI6gi8YeCn9b4F8sLpB
+ lBdlqo9BB+uqoM6F8zMfIfDsqjB0r/q7WeJaI8NKfFwNOGPuo93N+WUyBi2yYCXMOgBUifm0
+ T6Hbf3SHQpbA56wcKPWJqAC2iFaxNDowcJij9LtEqOlToCMtDBekDwchRvqrWN1mDXLg+av8
+ qH4kDzsqKX8zzTzfAWFxrkXA/kFpR3JsMzNmvextkN2kOLCCHkym0zz5Y3vxaYtbXG2wTrqJ
+ 8WpkWIE8STUhQa9AkezgucXN7r6uSrzW8IQXxBInZwFIyBgM0f/fzyNqzThFT15QMrYUqhhW
+ ZffO4PeNJOUYfXdH13A6rbU0y6xE7Okuoa01EqNi9yqyLA8gPgg/DhOpGtK8KokCsdYsTbk=
+In-Reply-To: <CAALxPJ2n0RVhP7kj3hoT8LPCHb63ybRdmD-RjfyKENwCO+gSwg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR3P281CA0076.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:1f::14) To AM4PR10MB9423.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:6cf::9)
-Return-Path: christoph.steiger@siemens.com
+X-ClientProxiedBy: FR4P281CA0371.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:f8::7) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:20b:785::10)
+Return-Path: jan.kiszka@siemens.com
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM4PR10MB9423:EE_|AS8PR10MB6723:EE_
+X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|DB9PR10MB5551:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 0796d8c0-e81f-45d4-bd6a-ce9a443d9b5a
-request-id: 273292c2-d7f7-4e3a-8341-08df5b8cbe3e
-X-MS-Office365-Filtering-Correlation-Id: 273292c2-d7f7-4e3a-8341-08df5b8cbe3e
+client-request-id: 87246eeb-2856-43ba-a132-a3bf6e808bee
+request-id: be98e284-db54-4873-4560-08df5b99be82
+X-MS-Office365-Filtering-Correlation-Id: be98e284-db54-4873-4560-08df5b99be82
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|22082099003|18002099003|55112099003|261021121427099003|10067099003|261022105027099003|261026121527099003|261102123227099003|261028144727099003|261022075727099003|261021135927099003|261026140227099003|56012099006|11063799006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info: 1aecoV24XlNx1s8PYM/i3+1KlnMneV3WzTuTZ1BzBMN2cwrnZb2s99kbC1fJO5wRUySqylV2CeiaZMS4bpRLjZn8Mk3DGwaci0w6+nXledawpjPSPlIO2xL57cdQAWY+39yS5hXSOjOOCQqvKjFtIx7mSzfeLMnb5Nehc3V6Yem8r5T7TQwXQkdRYaQW7DMux/xq9EFBhfLDPi5T8Hsmtmff8qmVoDYWnkOp3qKVUwRcZoGfAFMZF75Y1SqrfzNkUmA5EAPqWUlGdSBH/Sf+6lQWzXScgSOY4aNZyIQDhhKIUe06b31F21JetPEzhI+V4JsDgWb1XZbzd8diRan8yNWl8IwX7fycV4gvJvFnShLKNTnGEK8uHeYVJkOyy7AUL8tsqPuzcE2zTZxwtZ0g4zcY2WGF/YSDimS5ZBi38Y+UkDwZFIMumpaELcXRexPRdxLnSE1aPh4fAsyE4SLWmh0mbDySkayl2zWl2K6xW9xSoN+FTHw2HtnM7v1wE+bIUYFDU7eOdToiPhaVRtRamHIHTlLbjd1EJMYwHhBjI+eQDbU1waxjt8kOaj+u5yukDqZf1qCVYercOrw+96CQPV3jsZLE3x5loHOkfvRtMDcdVSBJ2KUbGUZtYVrKrZScHh1v9uBWpGpOc3KtrGLlWi/5F3crNVubp6j43OK1ZI0=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(55112099003)(261021121427099003)(10067099003)(261022105027099003)(261026121527099003)(261102123227099003)(261028144727099003)(261022075727099003)(261021135927099003)(261026140227099003)(56012099006)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|18002099003|22082099003|55112099003|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261102123227099003|261021121427099003|261009223027099003|261022105027099003|6133799003|261022075727099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info: Gn7Tk5h74yXdnxcL8tARM7CG/9CvvP4uPffe/hB3uy02jJS+og2rdrNqstOIQJZ0TjqJ4rZS+EZ+14Lla7JNavCw8gyxCb6x8iZICmDMwvoWYUj52jnsrbT8FcOvd7yE0iRJ1jb8dwzL1uUqdPrGrVEbqT54pqUGkdk+goRqb1im8KlT2dOcmNbgKfSGu6+JJERgtIb/QGqVmyEEVGfBFJPu4JEleOUKo3XY+KBMyVtH9IurMOD36gflhhGg22iXzQ2X3V5ecJW0d21y7gCN8Kiw7HB8QolCPmsOMDMtswG7mqJZkOJ+T0HPAtE2anEpylFoCAiC9XdtbPRryLXFgUOSRsLhW4QCyhYsrtvMLcViW3UxONUMgbywsDdi7OHUuoDLAg3obwatqYl4tNpR+U5YEHjUPno5Av9XvoBK4wFQeUmGkOHIBkvMEbZ8x/OZhkIGWJiLIOqD39fkGgsBSdPToxTjHaMwZiKyD5TBZHnR9NTeZWa8QCxQcTRyImD7qcsOkwaNYzEmWkqTZgzGf/HbKa5QW2zVHjuE29K5L5IrQuphtkz8VsVI4L68eWWLnO3y/evftPlMQjbufzclFLPCXf+1dCi5FIzjHrDGWvY=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(55112099003)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(261021121427099003)(261009223027099003)(261022105027099003)(6133799003)(261022075727099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?d3ZhNW5CK3dxQXl3ZVpSQ01NQWg0ZGFhbTRNWVFTVmliNW1LWk02N3orSmRk?=
- =?utf-8?B?ckZhUnBwbEdxOUwyL1EyalhkWFUrYm5qRC9iUmZWUHpadTFvd2hJOWRLRWt6?=
- =?utf-8?B?dDhaZERSMkE3WUVxU1cva1pJQ2VyRkJQWEx0UCtHWWg2Sy9XZTdoMDVLSEdX?=
- =?utf-8?B?eklDREJnK1JDYkcraXBYT1I1TXNacDZ4Nk5BajFGVHptbDZjTHpTUUZBUG1h?=
- =?utf-8?B?QlVOZ1VPbUx4YTNVeHVWQXlKNzhkblJOYzdIelhKY1BMUnFWNVZYRnFXVk1J?=
- =?utf-8?B?RFBLN3ZlaGJlUC9zT1NnT0w5eTkyRG94eFZOa1Y0cXlCaFByY1IrK2FvR0Vv?=
- =?utf-8?B?M2MxeFV6QStvZC9Wb1ZVU0dLSWd6QjFXM2QwT2lnU1FLMEdsK3pEY0c0V2JK?=
- =?utf-8?B?d3JwTzBxcFg2T2dRZnpPVGV2Q0hPTnFUQmVILzM4MXMxM1VWYzcwOWJZN1Y0?=
- =?utf-8?B?Vk9zallYR0MvTUhtTFFYS21vSXJOUkhxMTF5bHgwUUg3MTBldjl3UENneUZ3?=
- =?utf-8?B?Uko1UXU1TisrUjhWT0xjaERHMDlRNFJoUGk4ZTVRL1FSdjNLY2F3aTJxRjBE?=
- =?utf-8?B?eFlkR1dQUGZRV3IvcUN2aWc2MU5xNm9HWnB1bkZvK1BHcUV3MU80a3U4eDc1?=
- =?utf-8?B?K1JsZmVhRGZhQUhwNWxBcUdMK0FXd3ZoNlZWSU53RVFjRjBMVkMvaEIrMzh2?=
- =?utf-8?B?MVNjNTFhQVBTUDM4LzFiOXRUMndLcUZqSDdjV2t2RXNramNHQWdlcExRSDhr?=
- =?utf-8?B?VThYek1veExiN2Q3cXNxeUd0OFQ5VWx3eGNoc092Z2JvL1JMcWRtem1TSkpT?=
- =?utf-8?B?aEZQRXRlZWdSRmhuMDhLOGtzcDJCSENLNlFzQUVreDFvaE1rT3duOCt1VDd3?=
- =?utf-8?B?WlV1azljaHZDQ094dm1LRTdlMVRadHlUUy9MSGVDb1NrNkRJL1pXaEV2QjBO?=
- =?utf-8?B?STZOczkzOXJKanR0U3dNc1JOMlIyRExwdXZja2FYeUFoTlBST3MxN3hoNExC?=
- =?utf-8?B?amZqTUNEYktxV1Y4TlVZNmpjMFlZY28rUjE0V2tla3pvbnJ1ZngvVHVwMFlm?=
- =?utf-8?B?Y0U2VFZVVEVtNzE4K2FqT0ZNL0FudWNsb2lCSko4QjJTS2J1cndqZkJpVmNO?=
- =?utf-8?B?UnhJWXdlNFcwZXVOVTNyMGhUcXF1R21XNlZyamprZG54SjY3QjdaZmhWZXZs?=
- =?utf-8?B?OERQVTdsVUNlSFUxbHZJYU1QYTM4Q3VvS25jandqa3VHeTl6bWNoSFgyNWlY?=
- =?utf-8?B?OFVaZ3g2Sm0zUG1oNFdZd1BwSDYvanQ4UkNzQitSbENsb09OR1FacDVtV2VY?=
- =?utf-8?B?SDZVL3h5bng0WmRTejN2SDNLYm1VWGtkVS9RZVUyTG15RlpWdVgzVDFoVDFx?=
- =?utf-8?B?VjU3aXhSSWQ5c2hKTTQ4SXdJNTdzeW9Xc0JPSEUvTDFLcmdkbEJCTUdiZzNB?=
- =?utf-8?B?WXI3bW5iQ0dGUWxWa0l5b24rWklPTVI4MjJkN3Mza1ByVXN4V05PTGZTdSt3?=
- =?utf-8?B?NHMvZUFzbVFmWlpNczFEaVNpd0ZnQmU5VHF0WVFjTGc1Z1IwZnVqWE0zc0dZ?=
- =?utf-8?B?eGJZMk1aYmczbjNYVFpiOXFKUFkzOXNmMFJQWWVZaEVNaldJMHZIclFBRzJJ?=
- =?utf-8?B?Z1hzekRlVE5TV3QyVVFjc3NJTnJmV2ZYVFVSRU1jK1gxbGJRS2UvNmxxcHZz?=
- =?utf-8?B?aGNXajcwNnJJeVRoVlRTZkJoMGxmL01FbEIzaG9jaDh2VW94VTMxemRFc3hZ?=
- =?utf-8?B?ZlcwcDhhSFk5UGFjdG5JbkMyMW12RU9RYnlqckNQRUlmSHdGN1B4NTExTTdn?=
- =?utf-8?B?SDJGZm1UUzRYTkR5ckM3VGI4emYrVVFHbGk2bURYcTNlNmR4N3lUWnhaQ3ha?=
- =?utf-8?B?dVB3R3hGc1NURGFkWGs1UG5aeEVXeHRacGtnY0t4MHZSV0h3ZXVNSEt3ZTlO?=
- =?utf-8?B?NFptUmQyOUFPZklFUFJJT3VTQ1MzSEFpK1pmSHpzUXFXbHQ1NTFTdUlsdHYw?=
- =?utf-8?B?V3VTSzFxSVNuNzJ6MFk4TkFyTkRXMnNlK2NlVEQ5eXRucFBhWlBhOVVmbURx?=
- =?utf-8?B?UEtOdUVEU2lhcmFQVUVnNHhzbWp1RnZoTUticUNycHVrR2ZTc0ZQSWZqSU0x?=
- =?utf-8?B?WHhQOVFIYXlqR2tWVm4wQWJkajVId21WaFpacGcxNkJxSlg1OG91d3IyY0xv?=
- =?utf-8?B?WVJZS09xQklsUWx4SEhwYW1Pck5WcGNzdGduSXhZVWgvbFNHLzYxVE5DUzhU?=
- =?utf-8?B?MTArL2VmVzVxRU51NHBta1JvU3ZneTBzZmJKcXFxWUVSRW0xdTEvSnBzOXVp?=
- =?utf-8?B?MjlTVWRneXJkSWtBU0dHTElta3c4UUZyL3ZYWmoxSVZmNUVxSE13UzJGemNy?=
- =?utf-8?Q?1YG+OkQ02MeQMYm8=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WDNsczg1SGRDdlpnSDMzbWpqSWhMVU9HT2VVcUh5ZUZwYnAwaHZhWTUzeWhB?=
+ =?utf-8?B?NnZHZ2Uvb3hBQSs3NlRRRU85OUwzb1VpbGtwY2p2aGxlWSs2c3c4cE1iejFD?=
+ =?utf-8?B?QXh4YUpnckl0R0F1ajZFekJtMzg4Q09sbWRjN2UwK0FoL3R4K0ovWG5rVTh6?=
+ =?utf-8?B?aEFIa0YxKzlzdHNQMkNJU2ZiQ3ZSa3hUMXRVa1FiUC9tS2I5ZUswYkIweVBS?=
+ =?utf-8?B?RnpseWVMVytvY2IxYWRWeVQyR1JIb2tGdmFsUVhxZlIwQWh2ZUJzR09YVzlO?=
+ =?utf-8?B?RU5wQnBYRVJaNUdZSURkcDNvRVI4K1hoSkV3UDMzNmhqdjU4MkppOElvcS9J?=
+ =?utf-8?B?cVZOOEYyN1IyS1M2V2dkK0tjK0NWRm9GeGRxendTbjhmRW5jY2g1aFRaOExr?=
+ =?utf-8?B?NnRhUGlCa1Z2TWxkQ0Z2TWtMYzZqK3lFUjF2S0hlcVJHaWtGcWxIMEVFRjVs?=
+ =?utf-8?B?YUk4WDg0YWdjaUtnSENESTd1TFQ2RXdTamJVT0NlT2IvNC95VmpMS1p6ZGth?=
+ =?utf-8?B?S0dCVWFlMWNONndNZmk5bzhZSmR1T3F4Q1R6c3VVcGlpOUFJWkhLc2pkR3pU?=
+ =?utf-8?B?eUJOVWczY2RBY3RKa3dXaTRqQnNzM1ZYK3NBbFlqTnJQdGxobE9nb25CVlZQ?=
+ =?utf-8?B?eE1SaGRJbWdZYTc4bEo2S2hLV0hhWFBuNVJZZFhTMkhLSFBCS2dHeGl3RGRI?=
+ =?utf-8?B?TXVkY1NJZmpSSDhnbXRqUXNJT2VIamFuRWwyYi8rVGQzeUIyeCt5Z29ubjZS?=
+ =?utf-8?B?N3RCV2Z0clpOcW9VTmY5c2pWWUpuOXdvZ1VlNXN3ZEJPem5mTTIxbTArZ1pK?=
+ =?utf-8?B?cEpKVExPTFFzUFJWK29uaGdWQVZtYUtCa2YyOVFIRm8yQ2svZWRwKzE4Zjlx?=
+ =?utf-8?B?ZlQwQmp4Y3paL2F3VnVrYzBxWHF2Q2lyVWRSamJXZ1hNZnU1K3lSSTZmWVZx?=
+ =?utf-8?B?TmFZRW1oM1pyZkFGamlSL1kySlJwcWZ4bEJZN2xjeHM3ck43M3I5MjNwOGw2?=
+ =?utf-8?B?Z2ZNT0REaml0d2hHdStBYWc1U3VQa1hnRzV2ZjRaamFGbW1NWVJLYU1EUWVF?=
+ =?utf-8?B?V3RqdWI1QkZRdW9vV2FMbTQ4bDBxcjAxT2FsK2lpd3QzY0Vlb090VkF6QWU3?=
+ =?utf-8?B?YjN6SlhnWU9XVDJXRkR5T2dwWHN4eENtclVrUWxLdXhYSTVUdk9LTWlTSllN?=
+ =?utf-8?B?d3VnNm5jYjVIVHBSTTF4Wlp3aXJwdVRXRWRyUVhBcUIycmd1ODVibnFlN2RN?=
+ =?utf-8?B?OWdSdnphSEFYaFJ4NFZPVWhraDBOQkJ3Z2VoTGsrSzMrU0hiTHRRZmtxN2Vi?=
+ =?utf-8?B?VzVmc29MWkgvQjFqYWp2K1RGd1dxaGp4anJnY0M5dWNKNDhWTlN4c1NTUDFh?=
+ =?utf-8?B?MUtiMStkZlhoY1Rwa1d6OS96M1NWZmJzaEZQYjZSZFJUZThZRzRDOExDcFp5?=
+ =?utf-8?B?SFlyYmVkYVVJL0pnVlUxTFpnUFJqYWFFdHlwSU80N1k3ZXRZZkVNN0luSzBW?=
+ =?utf-8?B?NEM1TFJkN3dDT3F3RndKdGFRZ01KbHFZdk0vdE5XNVE1UUpCY3VtOG1vZ2Fz?=
+ =?utf-8?B?bWVaL3VkTUUySzlUeE1uSVRYSHZhWlRlNEZUd3I0aUVKRlVENTVmeUc3dkpx?=
+ =?utf-8?B?VWlXOXVjaGZKY2VNalZiU25XNDUwRmsyaWt2SUpqcENGL0VWbUs0OFQ0R0hw?=
+ =?utf-8?B?bk5UOFJnSElNRUQrYlFpMjNLU0JZeTBKOFVNUUFVK1F2cnRBME1UcGgybWVj?=
+ =?utf-8?B?bHZqVzlrZTFQTDE1SFZjMzNOVklESzNEZTY0OGJyVHZzcVNXWUVlaXZITmMx?=
+ =?utf-8?B?SnQyWnlzT2RXTG5ZNjhyZDJrT3paY2hLNzdOUEJNT2Q1T3Jsd2JodGVpakE5?=
+ =?utf-8?B?VzY4QzdZeHZRUnYxSWRJZDAxbG5TVEhmQjBheUxTMHEveDZYTGZKOGMwWnB3?=
+ =?utf-8?B?Kyt1U1VRTnFvc2luc2ZjS2p2TkMvU2NDRXM1VGI3TnFUU1U5d0RwaGZxUUFn?=
+ =?utf-8?B?bE1rdkVTdkRxWHZUNXZERTlqblZIV3VtdW1HaHNjZUlLNzV0V0NvTTFsaWRD?=
+ =?utf-8?B?WGhrL0VtcUlGSkZPNEZ2bnVaRm83dG9KWGM5T3dEQ2VNampnQldsb296VW9j?=
+ =?utf-8?B?aWpqd3kwNHg3Ump4Sk1IV05MWmJpTDhhSXFoSWI5NFQveDBKVFFVemtUeXNC?=
+ =?utf-8?B?ZmcyZEtReWlwUS9WYXJObjFOc2pjb3BFdXl4T0Nwd3MwU3V5R09kRXMySCta?=
+ =?utf-8?B?VVhOTnRNcUp2dE4rcDZCTk5aa1BpdFBKWng0ekdYMXQ2c3dsVzY0bkVUMlkv?=
+ =?utf-8?B?Nm14K3BFZE13bENGNkFLSzhCckUreTNkUEJyVzFKQlVHSkd6UysrQT09?=
 X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 273292c2-d7f7-4e3a-8341-08df5b8cbe3e
-X-MS-Exchange-CrossTenant-AuthSource: AM4PR10MB9423.EURPRD10.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: be98e284-db54-4873-4560-08df5b99be82
+X-MS-Exchange-CrossTenant-AuthSource: AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 15:53:35.6676
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 17:26:39.5234
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 5jk+XZRUboZcJve494vJqVY2q2gnVFYjWDOnCkVCQ5jx4xnPrisyJGnSWYjlqsLuIJvt9TPkxiaPFNLVazMGeanuuZMneZyACoXxqIL1J8U=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR10MB6723
+X-MS-Exchange-CrossTenant-UserPrincipalName: kIJaXlcwj+kmG1t5D1+VHTAbQJvkZyT7iS7pgFe0s1rpIzWtGVBdzBAd1DD8KYlKn41GBzd8mwrPrAe55uqcZg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR10MB5551
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Wed, 16 Dec 2026 15:53:42 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25426
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Wed, 16 Dec 2026 17:26:48 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25427
 
-Hi Dominique,
-
-On 12/16/26 4:07 AM, Dominique Martinet wrote:
-
-> I don't have time to check your cve check script right now but I asked a
-> coworker to check for me and will get back to you (.. which might take
-> until next year given my current schedule, but will get there..)
+On 16.12.26 06:26, Ryota Kinukawa wrote:
+> Thanks for the replies.
 > 
-Great! Looking forward to what you think. I will also be on vacation
-until New Years when this week is over, so no pressure.
-
-> until then I also had a backport of these patches in 6.12 so I just
-> checked this patch frist.
+> For ARM: 9483/1 (CVE-2026-90305 / 8a58a41100ea):
+> Sure, I will prepare, test, and submit a separate [PATCH 6.12.y-cip]
+> backport patch for it.
 > 
-> We resolved the Makefile conflicts the same way, but a couple of
-> remarks:
-> - I'm not using yocto so I'm not too concerned but I'm not sure how much
-> sense it makes to keep the patch there instead of in our -cip trees, I
-> recall someone asked you to submit the patches to stable@v.k.o instead
-> of cip and you said Greg didn't want them, maybe in that case we could
-> reconsider having it in cip kernel (or ask Greg again in case he changes
-> his mind.. :-))
-
-I am sure he can be convinced if enough people complain. I dont think
-there is any technical reasons why he would not consider it. My question
-if it could be backported was part of another discussion, so maybe there
-is still hope.
-
-> - the patches don't contain the upstream commit hash, OAwhich would
-> be necessary for stable/cip; I'm not sure if it is for this repo.
-> It's not hard to add back from commit message, but something to be aware
-> of.
-> - we probably don't need it but I also had picked up 658325c9c507
-> ("scripts/sbom: add documentation") at the start of the series,
-> and you're missing c16ce856e422 ("scripts/sbom: catch ValueError from
-> malformed shell quoting") that came in later and we probably want to
-> take
-> - doesn't really matter either but patch 15 (Makefile: sbom: ignore
-> unsupported commands) indentation is incorrect (tabs should be converted
-> to spaces)
+> For the ktimers series:
+> With AI-assisted analysis (patch application verified locally), I
+> checked the applicability against v6.12.120-cip37 (89e4cf8b99ed):
 > 
-ACK to all of that. This series was not really supposed to be the starting
-point for any backporting efforts, as it is quite easy actually. I just
-wanted to create a good base for further discussion. This implementation
-here is what my idea would look like in practice, and if we like it we can
-go ahead and smooth all out all the rough edges. So please forgive my
-dirty backport ;-)
-
-IMO if we want to use the kernel SBOMs we should backport them not here but
-directly in the kernel branches. But that decision lies with the
-maintainers in the end.
-
-> Christoph Steiger via cip-dev wrote on Tue, Dec 15, 2026 at 12:41:28PM +0100:
->> Patch 15 was necessary since the SBOM script currently does understand
->> the arch/x86/Makefile.postlink script:
->>
->> ```
->> Skipped parsing command /usr/bin/make -f ../arch/x86/Makefile.postlink
->> vmlinux because no matching parser was found
->> ```
->>
->> This is not problematic for SBOM generation, and the only error that
->> occurs. It fails the build though, so we simply ignore the error for
->> now.
+> - Upstream commits (3 patches):
+>   1. 7a7f5065bc1d ("hrtimer: Use __raise_softirq_irqoff() to raise the softirq")
+>   2. a02976cfce4f ("timers: Use __raise_softirq_irqoff() to raise the softirq.")
+>   3. 49a17639508c ("softirq: Use a dedicated thread for timer wakeups
+> on PREEMPT_RT.")
+> - Applying all 3 upstream commits in order succeeds cleanly with
+>   git apply / patch --fuzz=0 (minor line offsets only; not build- or
+>   runtime-tested yet).
+> - Applying 49a17639508c alone without the first two fails with 3 hunks
+>   (2 in kernel/time/hrtimer.c, 1 in kernel/time/timer.c), as Sebastian
+>   noted earlier.
+> - In a quick check of mainline history and lore, I did not find any
+>   subsequent "Fixes: 49a17639508c" commits.
+> - Note that 6.12-rt (e.g. patches-6.12.121-rt26) still carries the older
+>   v2 patch gated on CONFIG_PREEMPT_RT (timersd), whereas mainline
+>   49a17639508c is v3 gated on CONFIG_IRQ_FORCED_THREADING /
+>   force_irqthreads() (ktimerd).
 > 
-> Ah, the arch/x86/Makefile.postlink was removed in 6.15 (in e6a03a666995
-> ("x86: Get rid of Makefile.postlink")) so this probably didn't raise any
-> eyebrow..
-> mips/ppc/riscv/s390 still have one though so the sbom script probably
-> should be taught about it eventually, but I think it's fine to ignore
-> for now. I had only tried it on aarch64 so didn't notice...
-> 
-I think the script even has "known unknown" commands somewhere hardcoded,
-that should be easy enough to fix properly.
+> Since this analysis was AI-assisted and I do not understand the
+> core softirq/timer internals to properly own and defend a backport
+> during review, I'd like to leave the decision and submission
+> of the ktimers backport to the maintainers if you decide to pick it up.
 
-Thanks,
-Christoph
+I applied the patches locally and asked Fable 5.2 for another
+assessment. It came back with two noteworthy findings:
+
+ - [1] is fixing a regression of the series when booting with
+   CONFIG_PROVE_RCU=y. While this sounds irrelevant for normal users, it
+   might be better to keep this feature intact for potential future RCU
+   issues in our kernel. Patch applies, I would include it as well.
+
+ - 6.12-rt only activates the threading under CONFIG_PREEMPT_RT while
+   the upstream version also impacts non-RT when booted with
+   "threadirqs".
+
+The latter might be the reason why the RT kernel kept v2 of the upstream
+patch. Using the upstream version would come with the risk to affect the
+existing 6.12-cip kernel behavior unexpectedly (and without a need
+because scenarios like [2] are RT-only) - even if that use case might be
+a corner case.
+
+I'm inclined to adjust the upstream patch, limiting its affect to
+CONFIG_PREEMPT_RT as well (replace CONFIG_IRQ_FORCED_THREADING with it).
+
+Thoughts?
+
+Jan
+
+[1]
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=23c22d91561dd555d07381fb1f567539769c2ea0
+[2]
+https://lore.kernel.org/lkml/0d66a966-0b89-416a-8712-6a6131af355e@siemens.com/
+
+-- 
+Siemens AG, Foundational Technologies
+Linux Expert Center
