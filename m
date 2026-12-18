@@ -1,206 +1,139 @@
-Received: from OSPPR02CU001.outbound.protection.outlook.com (OSPPR02CU001.outbound.protection.outlook.com [40.107.159.16])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.8116.1797591078547288499
+Received: from AM0PR83CU005.outbound.protection.outlook.com (AM0PR83CU005.outbound.protection.outlook.com [52.101.69.71])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.8280.1797591943985262210
  for <cip-dev@lists.cip-project.org>;
- Fri, 18 Dec 2026 02:51:18 -0800
+ Fri, 18 Dec 2026 03:05:44 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@siemens.com header.s=selector2 header.b=GES0S1Qb;
- spf=pass (domain: siemens.com, ip: 40.107.159.16, mailfrom: felix.moessbauer@siemens.com)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@siemens.com header.s=selector2 header.b=xxylyTno;
+ spf=pass (domain: siemens.com, ip: 52.101.69.71, mailfrom: felix.moessbauer@siemens.com)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DdsNMV9WZ1RlxP/0xn7L7sLWG9uTRWfpJXyZD0MuNTRFD5KEBjwjYfs3vs0lTfiQ5d/RWlS6SN9SFMnL82PfPoIDPYEMZfeGhUcle4eYo2agMxts6TDDdaULqWF/zsf9APoCVdwji5KolxjfWkUg98bpjEzRuQ3ZYsi1xXphAGzd+FKMLwhp3y69loZvejjnuAQY8KoNN6l5jM62/cwdBQ0rt3ERHmkc0jo+OrER9YB9xJS9ysP6+CtAHItdQrkwNG9TJjNCi7WLl9nYzW0Xl1bgZDDq25Cu+KkpgnJ6Lcy9cPgBxxIT2cu93bGD4Z/0ne7cB1zMnM3NyKk1KfyVCg==
+ b=fq7MlDweOKUz4S6vZnIFgnYprdFtQUsbPd+f8N9tEeKgpqY/oZGpoVVsDQJENtQbWX/W5tcPO2VrOkMXm4cwxsjqaqGLlF+2KqXGouPnu4Bf/SnBxdILjtf2Eykgq2Hfvt+CT1+UyWy6hOZxHCkv/Xs4VvyhbemeE4HtEesYd2+f1ZriD8IUSbrhTnydxjlk3ZkB+YQ2MJTikF+Qf6Q9TZ9fEmMnnT2OVua3mi5Oid1jGEIUgnPYwNiuiRf+gYZeeV0z/IfSfvEZPsExAq2Rxce9Xmr/P/Ige2wBfft7OcXWv0mnfhzR7ySWROXdvGZMqhYr0YWV06jYvAaOoNndIw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=By/sDpxRSrnNV2YE/zXC4L0Rj3JX/lB8R/D1c/sfABY=;
- b=qRBSzI2RD3ahjD70fZtrOkJZBMUICRyGXkKi/TPsH7fmoF978+qvlHFM+Dk4DwVY4HdUDdU4CuFQwHwmjzlFG+c36gBZXDUNc2j9cRwSxunLoOQpYmX5wkuMIQOuJI9+/K+7odGbdCgld3NjLkyYu5NhefOjti36ETE2MXbiZZQmWoVWeTV93b8kWKq4k5Koy4WvAb7y/FHKLdySzlS/xtR3oUu5A+ijA/k0zAiNIq9doAg07ZVSTkjVIYwp5GA2951Z37WvBIeiaft2EXK3TdLAx6xgG3wnFursorDlaJKDvQYbKByC65V9qAz9dz3rugKpEBgQ23znNLiQJS8i8Q==
+ bh=GVeEoSR70Cns86dqpL4iuM/mqwf5IxiY8XwTii3BWmc=;
+ b=tk7XrHVhnx+ixCcus6243HBl6w2w1Kdd8Nb0aGDeMVBizcMw8TbcwBnbfeGR+Wa4VxUacqCHhVsQe4qE01GejgTgiVNpLSbQsABouuDlOiZej3M4JH4ga+VNkH4nYSV044WymZudHOh9957sDKxAtN6J+dFTItZO4aYLXejuTYhdFOHwn5eSz1aDifJ6xizQwzd5ZN5D9UM1fvFBMB7ymz6YvZ4mK8aAGwR5mTrNyOKIik7cG2Jq7WPLG09EohaxO6pUk8iyfHwW6YD54AZzNZSWPfSReFh1ZPMMWv2zqVgPYTuhU9mgSAPJfB3PCFeEJRBO7jeB3ZuG9NnrGf21Gg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
  dkim=pass header.d=siemens.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=By/sDpxRSrnNV2YE/zXC4L0Rj3JX/lB8R/D1c/sfABY=;
- b=GES0S1Qb1Jl9coqzaHz5rFgcjKx1UjxAmv8TukK52iWncE8TGCfzVfg6br577fDHYdKzu1+OtexgrC0XK4ZNg7w78pQXCUUHYvY5oMtCtb87PHnh/FIEOsiLFZVgWMjQhEAPrXWaCpZq5w2PcBLShA+AlSlEQlDIAzxMq1TAw+9GcBVP+dwlpNb4tmBeWfZUeeU4cjACYhyAHzPZbX5X24jOw5vetz6kRhtSUjVP98YAUw6cz1XoHSEAqyrfKXLHV/JxM305YC+jc00URdOyUlERo3BJHdt1oQcR80IhIOd5spibdA5eNbGBJ4Qh4GJ8Pgt2sJG5bC6VN2qOmiovLw==
+ bh=GVeEoSR70Cns86dqpL4iuM/mqwf5IxiY8XwTii3BWmc=;
+ b=xxylyTnoZQH6VvS3F2U3J9avOYKX7nwPXWhxKk1bJfVy3lWdmx7ggQEJPDdl1hW2Hah9luIYn8wkFQ2O0GY3iy4y55AYBlOYI6tPQ0FvXUD1BsPfhQQMINb/XUYmxDSaOpv/Vy9KwWN0RoNREb8mBrW9zyyvxb3+shsjH9WxuI/fNMF0bjkZpnYdxBJdernxI+IUhW44np1GyOi2u7+QFSxMNPlmPPpBG9pu8fczTMR53ifQnmNKtruPFc4b/ew11M7zrlJC8mxoDXebQV9bmY8fepgVpxGAhe8Sgur2AZxDSUY/KBwUMJKtpeeoHkiHUIdJ/1pk/P8YcOL1ifOYlw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=siemens.com;
 Received: from AM7PR10MB3956.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:17e::10)
- by AS8PR10MB5952.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Fri, 18 Dec
- 2026 10:51:09 +0000
+ by VI0PR10MB9351.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Fri, 18 Dec
+ 2026 11:05:40 +0000
 Received: from AM7PR10MB3956.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::c54c:ccd8:ebbf:477c]) by AM7PR10MB3956.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::c54c:ccd8:ebbf:477c%3]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 10:51:09 +0000
+ 11:05:40 +0000
 From: Felix Moessbauer <felix.moessbauer@siemens.com>
 To: cip-dev@lists.cip-project.org
-CC: Felix Moessbauer <felix.moessbauer@siemens.com>,
-	Jan Kiszka <jan.kiszka@siemens.com>,
-	Quirin Gylstorff <quirin.gylstorff@siemens.com>
-Subject: [isar-cip-core][PATCH 1/1] efibootguard: disable testing instead of removing it
-Date: Fri, 18 Dec 2026 11:51:00 +0100
-Message-ID: <20261218105100.682871-1-felix.moessbauer@siemens.com>
+CC: jan.kiszka@siemens.com,
+	quirin.gylstorff@siemens.com,
+	Felix Moessbauer <felix.moessbauer@siemens.com>
+Subject: [isar-cip-core][PATCH 1/2] efibootguard: only patch control file on buster
+Date: Fri, 18 Dec 2026 12:05:32 +0100
+Message-ID: <20261218110533.807704-1-felix.moessbauer@siemens.com>
 X-Mailer: git-send-email 2.55.0
 Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: FR0P281CA0046.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:48::23) To AM7PR10MB3956.EURPRD10.PROD.OUTLOOK.COM
+X-ClientProxiedBy: FR4P281CA0303.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:f6::16) To AM7PR10MB3956.EURPRD10.PROD.OUTLOOK.COM
  (2603:10a6:20b:17e::10)
 Return-Path: felix.moessbauer@siemens.com
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM7PR10MB3956:EE_|AS8PR10MB5952:EE_
+X-MS-TrafficTypeDiagnostic: AM7PR10MB3956:EE_|VI0PR10MB9351:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: f4f55447-131d-45fb-9888-efe433962b4a
-request-id: 652a293a-3200-41b5-76c7-08df5cf4d31f
-X-MS-Office365-Filtering-Correlation-Id: 652a293a-3200-41b5-76c7-08df5cf4d31f
+client-request-id: a619511f-8710-46c1-84ce-3cadf8d91f94
+request-id: 8ad10e82-0898-4900-6efd-08df5cf6da0e
+X-MS-Office365-Filtering-Correlation-Id: 8ad10e82-0898-4900-6efd-08df5cf6da0e
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|10070799003|1800799024|23010399003|366016|56012099006|11063799006|12006099003|261009223027099003|6133799003|3023799007|55112099003|18002099003|260925021311599003|260925022911599003|260925021911599003|261022105027099003|261102123227099003|261026121527099003|261021123027099003|261021121427099003|261026140227099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: vKsLM6S6EVGo04tUjaRBXLsQVhymqoqpx7qn5KTGjG0ZSHEHjSpsi7RwLooIjldcFy6QPkhparqRm0Y50w5JHzcp1LbjiLoHMrYkXS0fnhyKs8SQ2urkGk8qqu462ZzUTzNICTrPMj7kPDZWaTfMQYLlcDODEzrUYxaAPtkgnfpf5ZMBEGalnc1wwnTqFelDJXLtcg6+u6T5OLhd75pKxj4zfz9xNxVAIhMY41OXz5xhhuQ/0+idScMXxDEhkNq6IrSCjdW27A3HJ+nobC5yeK3o56g+mT6yNNp5OzeQARpjTpYFjpl+hwSGyH7lXEQpxYn91C/UWm0XQsEw4w7eQdM8f1Iv1mHYLQMnlASop6Q2PKT+htF3/lO0O+LClw2dKQB6Hv8vsjFZ4H2ifZJIOW94cbW7TUcad1KhlwmLog/Q/s+mKaPc6CJz1gtOBTaCvs/j4ur92BC13qQiE+CEthXgukm2HSMGGXn/eYfL1x0I0UW6vupsmiyflOXRWgwrdRr/WzFkEjjhauIPs5d84TiqYMwS3kkEDxyUsee2OI5fwNj9JTw2dBv+VtHrXyBfpMtJgiI8CXC3AotOmMkw0nxnEf2HapVfWlKyCcuvvUfwM69du6+rCxxt0dm1p9I2
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(10070799003)(1800799024)(23010399003)(366016)(56012099006)(11063799006)(12006099003)(261009223027099003)(6133799003)(3023799007)(55112099003)(18002099003)(260925021311599003)(260925022911599003)(260925021911599003)(261022105027099003)(261102123227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261026140227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|10070799003|376014|366016|23010399003|1800799024|11063799006|56012099006|12006099003|261009223027099003|3023799007|55112099003|18002099003|260925022911599003|260925021911599003|260925021311599003|261102123227099003|261026121527099003|261021121427099003|10067099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info: 3utcIJjDTIw3ufiIHu0TfIhXyMiEM73kxaWRvnw1r7wYOeDzAsKijRFWMrX4bDSsEIxuAa7j9sQxFfI5eRh1sJ5bFwsEUDqUQLxatpLhlnpXKHITt/NL2dxa38xlMOeifkdyNLqrKXU7FezkJcxW13wo+hEkNPkfJg6OpMkf/qZiuTnb4FP0msnsgmpgkmLHrWDbxTfcFLPVGtAe5KH1WCa03BiO4mx2XKze6/An+97MFftBtLEF2tyEXTNCBfC12XQx9rVdUegSZQ9QTjCuqY5OccOT8LT4n3hvF7hTj/WTnkkBXv5JaQqO4rSFvtHNl4p8Ecep2vZF013RV6f+a1TZ7JgChX2GyhgYZQyYXg/Z3HtosMMIUNFal0V8wlJtNXp7qTrhb4PGn1PZxH4L68k9gMvwE+PYx4ZgyStfRswwG3rrx1vCWASo1PJ0X+LrsE4uWPnes1hydB/Db7koMG61Iodw5SekCG29gvK7asvRkm4L05X4SQmd1HRLWNpN8lHsmwry5mcnpU5ruDtXYxa8ehiseBoVmKl1QW8K4n4/k6rVBu5/3rQOGc1gWHfxnQh7FZeEFRoHCYbs/tg3AFRGaVLffrIiBE4J/L6HSii02MLdk3bStRTBjdbFy9su
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(376014)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(12006099003)(261009223027099003)(3023799007)(55112099003)(18002099003)(260925022911599003)(260925021911599003)(260925021311599003)(261102123227099003)(261026121527099003)(261021121427099003)(10067099003)(261021123027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?GaykQZ+UsfEfams3iJNt9pSR7IoowuOsCyKS5v4fjhhNTUd/xIZYYRoKMv6t?=
- =?us-ascii?Q?oA3PRL7I/7+/S1jpuwQ+7qdlVvR2QrrHsz1pobiqs84Rodb+Wb14q7RAPaPe?=
- =?us-ascii?Q?AKh+XyEYvY0ZE2BxKM5eo9G5SgVLU7FGzEQP4ApvPtPqG+sbHWgajcuNW2a3?=
- =?us-ascii?Q?e/GN+xq5fGS4uSSXzOaDv4V3t2g3xthEgeb+ripXB+6+DlPMl1P6Wty1nUpt?=
- =?us-ascii?Q?SeiUcS9IL5c0L9+dK7vUOfz7qK9oIQcf1m8i0nw6wpvx6gP44n9HxpqCMh4/?=
- =?us-ascii?Q?mFJHV1eaSsZ5cuUrIe67/SdWhVqqNcPvNo38HmqJgcXJYaSnq4Uv/5s/2SDy?=
- =?us-ascii?Q?3clvr4bmZxpA2b4EkctYYoaISXO6lNcAh5xXKAUcovyFs9Wb64qqvc5A1M5T?=
- =?us-ascii?Q?krVUyvaG3EhFBjRRAy/d6fsqB+xuVg5WM7ezmryFEtgHt7sTu5LP1IonBNrE?=
- =?us-ascii?Q?K1RxV8fzOPjqejV0FTRza+d3v3W77EHRut7X4hgz16pzsWb8ng5MKRPJmuqj?=
- =?us-ascii?Q?sGoC5GW13XSoHQ13kgFx+oGn+gG4fLbg98Wd//Vmx3o/r0+tKSl6Eo/yDurU?=
- =?us-ascii?Q?2xPaXXtL6tfdCF+bRkWbQD+ZjT8YmjT1uiN8T4ajmFuO2HuFrnW0134O4tJ+?=
- =?us-ascii?Q?Edl/ALjdWGalJHeYhEuzJxnTvJglggZYTJvdjxKZetinzQWkBFHDleUUlRQv?=
- =?us-ascii?Q?Gxby9RgcC3HZ8WI/lNSIe8I3SYCDt7lOFkduZDRFUPVpaur1fGqG4+bf3VKd?=
- =?us-ascii?Q?NFpD5clmOQnb8UnwnAR99r+4ob3vDIyWNiRszg3X2WXFOd4mmgibYEQOCBb0?=
- =?us-ascii?Q?NDJ2uJFvVijh4VlwcNlDd91w8FWeI62lHkeg7iTLHajme/qIWNKtmJpD1/xP?=
- =?us-ascii?Q?Yfg8dTjJhxFZwiVD+cMZQ6VgTCVw1YgZH/V6dpqcwjzw/etVyPSuTfFZ8xWp?=
- =?us-ascii?Q?phjf5/vqbx8Zu2/qv4nGTEgaXad9mOUE33O3oMyamWGIxSKNbsx1V3CuAHuE?=
- =?us-ascii?Q?3x2AE/5PIkzGGFHMZEM+5ZNyPL17oMmLE20Jy8oCBJjm7UUXKsC4ivXT/P2y?=
- =?us-ascii?Q?iEn9IUOZ3oPHt/NeKG6FIhpYyZPCUxM/ExPq/z4XjsKXQ7Eczo4d0FcfdrMz?=
- =?us-ascii?Q?gzURVA0+uqgAqDQX1ZqmqEfxnOAu8ir+IxNrVONva2XccC8XtjJDG6y4YZVK?=
- =?us-ascii?Q?LvkPal/+aC0RpnjcaXWtBhqphiOOdfF7XOurSTE9c+3oP+P+BFBzpdcKdFlL?=
- =?us-ascii?Q?L44ICz0nWIUhB68EIU83/1Bb902LquzEeVNZsOhojz4ACIj10TiwC9UPciYw?=
- =?us-ascii?Q?hs64hrG1wCOk1RDzAcrNH8T+mlhOFoe9mbeTIfvMbxglAwcYRBV4OHZOaZbF?=
- =?us-ascii?Q?aEPRCMHNKIGYi9eiSLtqVrBHHd3CuTzR08xdAEYWq95hYjkggUFFQcu6AsDl?=
- =?us-ascii?Q?QNyIA0HXqgO+HfdJm+CrDIg0g9+O0VQ9bjzI93oic3slgYxRSb+WG1L6VHYQ?=
- =?us-ascii?Q?HArA/zE99+0XbVGBKLAazJfYIM2VdNi+791PwvuEsqz8r/fJOgD8cDsYQEC9?=
- =?us-ascii?Q?pEQqphzHtJpI9wiBhuYADIvKhm9gq/ZRN+VfyPwBlR5ZMIStLRVu4d373yrr?=
- =?us-ascii?Q?cpGy/ZZxMitpnXCwT5lpfrjhyNVQdgC+fRXvkT60GWyZnubEP4l00dBIGPjz?=
- =?us-ascii?Q?lmq/sm4ii3F/UG4ZYjBWGf2VXt6wph/vC545gxlDWLmeHm5JOfgLkfyW6DhH?=
- =?us-ascii?Q?oxzMBx7dVbatgxCujBC/ljUv553lX4PGg3/E8mB0zIDQepG5wTOLHt5I1zOy?=
-X-MS-Exchange-AntiSpam-MessageData-1: PoVoI3EgyJrkooVv/tLzn7om1sAUQE5zGW8=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?anQGlv4oCrOoKJKHMM/QFyba5VZzv805MwsN63lTj5uge4xe3F4uFnhHSO8x?=
+ =?us-ascii?Q?B/y9HI/EMAHJ5IIozVxS4bU47hckxc5P873PYJuAi4fHA+d6IoJdY3AFeQze?=
+ =?us-ascii?Q?sxR7CBjy99PCp9ayzVKz138zO8RKhNIh1Ct3g65TT77aNE5ZSlou4IlFBHY3?=
+ =?us-ascii?Q?NRflFRteBBdtg0uveU7Ew34EmmKLF8EBc/H3ruF5L2tj+L+irXXYt4aqivZe?=
+ =?us-ascii?Q?po2tZKA1SEE7bBCdvwnvtZJghBcbza/cC2RjYHgseObkIOxOF+ncH3t1uk7I?=
+ =?us-ascii?Q?reehWqbEvUTdZArI5J9sYp+linxL69lZS0EBze0bjDo5+0ar3IVNqL6+iwum?=
+ =?us-ascii?Q?WZvRsI8a5TwcWbU9KO+Y68V30//zRxqmcvsiDINnypekCJzGd/dwWCqh6XSa?=
+ =?us-ascii?Q?iiGc/HHv0vsWueCfLE9++VgCRwHTeTON3PSV02lG+O/VLgsI+5wJRpVKd2Ia?=
+ =?us-ascii?Q?YmyeYLgve+aKq//G52PDNxOASLjmEv9vOrMZckLJfESI5LW9wd0U71W26oQC?=
+ =?us-ascii?Q?PHLBtKiMYSnwM3kiZjynvIng5NtI30WGiUioNiChtJC8R25JQRc5FKa7rd5r?=
+ =?us-ascii?Q?BvL+wv8grXGmVB+Rsw6R56YjK1o92CmVbJvvlYIad017ncWqvJTrqnjUDTZJ?=
+ =?us-ascii?Q?sXfdUTRm8+EPHCpQHFzo3pCFklyfnjjZE0s4PsRevN2FoPdUZ9clTx1rePaQ?=
+ =?us-ascii?Q?rIaDzQAbOUXH5EG8/bw7KIo4MrNUxhQryXqRZdonHfQxIVCbygYNmlzsh5sr?=
+ =?us-ascii?Q?KB/yhI6Ou65c/qtpbioRaPDwuNgCuLoiAVpCnJuJ1tTJD7Fkr6Ps539Qcf76?=
+ =?us-ascii?Q?ofrVPo4K1MTJSMvEhDYo33R+4rx8PrkC3gKtSYM4PwVF2Wq243ZA3MK2B5De?=
+ =?us-ascii?Q?xdltjsPOiEHfl0DloQ5xoPd0GBDNkJ9TTUxT9A3rsgBftU5THNesa5xjik6B?=
+ =?us-ascii?Q?Khw5oZPvKrKX1c3q2pOZx0bqydMm24TJkiGEtH1XNpHvpUhckcYgYdR5qhrB?=
+ =?us-ascii?Q?7+t+90abAydgzd0gURHRL/OzfqlrBhoGM6f7hsamtKVnXCVwT5sBkvp6J1V2?=
+ =?us-ascii?Q?pVX/UJSQbidy0gOESCfPyh0nW++f+Y0DG8jhGedISlJ67j+I+6sNyBMx1LEn?=
+ =?us-ascii?Q?iB2AwL3P8HwaP8r04PfHTqAWzvNpSFPckBEJ8WuBYb2R6mlMNPe7r9CscppI?=
+ =?us-ascii?Q?ur4+0wWhp7de8bfkWizkBHtGH/3k5u0I7JxEuexiJ15VYhoHEz/OFi8odHSh?=
+ =?us-ascii?Q?pAAbWk2+NzGc4AClSU7TIj2XH1RmerqhdaAtbV7waEIAF5VpTLkUAWETCo8w?=
+ =?us-ascii?Q?ZVn1GblaDrd3CpYNAAxn2iZZptILu2dz2IiVd3X3fiovvv2YKRJPtwiJyDm7?=
+ =?us-ascii?Q?u5bGqNuQaFhgS9jpp/gDydPAYmbhZErYWIKMbo3WF5zt6vY+mY/dOvswYO55?=
+ =?us-ascii?Q?tyhkCoAZKS1rtB1AMCyqT0TpPu20vyPwDIoMzq2/pvGnT5XjRcYzht02FZHE?=
+ =?us-ascii?Q?18oUd0jOP2QDCZ21VHejmtL3+U1n6IJCPJ26iImw+eism21V5K29T5yIYbqn?=
+ =?us-ascii?Q?Ri0RFmrsziLCTxgLNEIvgULLNWHxyeOQWoBx8Rn/WI9xUA1EGoFH89JJQZc3?=
+ =?us-ascii?Q?Go90p6fjbLvl5d11CKNzinviOE3+Cz52w1tyj8Y6mvyY4pbx4J8TZE95kBdk?=
+ =?us-ascii?Q?ECeb0R8/52P+WztfA0aaefw+91RjetVarjwxuKKA5tGeGrj/J8L112U0dw04?=
+ =?us-ascii?Q?0Nbc0qzkEFK8RiabNdkA2zFYwlc66ZncY+iRMC/tR9eCJFixFPLnYoCReJ8D?=
+X-MS-Exchange-AntiSpam-MessageData-1: ufD1f5TFcZTFH2rbPjchlTGUqm6zRvik/7I=
 X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 652a293a-3200-41b5-76c7-08df5cf4d31f
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8ad10e82-0898-4900-6efd-08df5cf6da0e
 X-MS-Exchange-CrossTenant-AuthSource: AM7PR10MB3956.EURPRD10.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 10:51:09.4999
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 11:05:40.1178
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: /FJ+ni5mg3Z6bknJWk/1WZa8/8FqsXXVPLNLQ5HqsexllUkR0mdRZr1GAPclCGnJmA+zD0PawPelY2TFvWjS/vLzys/1SAblA/Z7f2IHLhk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR10MB5952
+X-MS-Exchange-CrossTenant-UserPrincipalName: XUGycs0gSFQxeb6wPP8snJtmQh2RIwDlVEbQ5HU6tvEUyVTIJnLQXAPeG5we6bm6ohI6QoZYNp7gk/o8THD8X+HWjvx8FQRic3/QMS6vBls=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR10MB9351
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Fri, 18 Dec 2026 10:51:21 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25439
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Fri, 18 Dec 2026 11:05:51 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25440
 Content-Type: text/plain; charset="utf-8"
 
-The tests cannot be executed pre-forky, as the necessary dependencies
-were not available in Debian. Currently, this is implemented by patching
-the debian control file, but this also disables testing for post forky.
-
-We change that by just setting the build profile / options, which also
-allows us to drop the patch. On forky, tests are now enabled per
-default.
+By only patching the control file on buster, all more recent distro
+versions profit from the debhelper 13 support. Further, this makes our
+build patch-free for all except buster, making it much easier to apply
+custom patches (or more recent debian branches) for testing.
 
 Signed-off-by: Felix Moessbauer <felix.moessbauer@siemens.com>
 ---
- .../efibootguard/efibootguard_0.22-1+cip.bb   |  5 ++-
- ...vert-d-Enable-unit-tests-post-trixie.patch | 41 -------------------
- 2 files changed, 4 insertions(+), 42 deletions(-)
- delete mode 100644 recipes-bsp/efibootguard/files/debian-patches/0002-Reve=
-rt-d-Enable-unit-tests-post-trixie.patch
+ recipes-bsp/efibootguard/efibootguard_0.22-1+cip.bb | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/recipes-bsp/efibootguard/efibootguard_0.22-1+cip.bb b/recipes-=
 bsp/efibootguard/efibootguard_0.22-1+cip.bb
-index 570f42f8..601e12e2 100644
+index 601e12e2..8c8203f5 100644
 --- a/recipes-bsp/efibootguard/efibootguard_0.22-1+cip.bb
 +++ b/recipes-bsp/efibootguard/efibootguard_0.22-1+cip.bb
-@@ -22,13 +22,16 @@ SRC_URI =3D " \
+@@ -21,8 +21,8 @@ EBG_VERSION =3D "${@d.getVar('PV').split('-')[0]}"
+ SRC_URI =3D " \
      https://github.com/siemens/efibootguard/archive/refs/tags/v${EBG_VERSI=
 ON}.tar.gz;downloadfilename=3Defibootguard_${EBG_VERSION}.orig.tar.gz;unpac=
 k=3D0;name=3Dtarball \
      git://salsa.debian.org/debian/efibootguard.git;protocol=3Dhttps;branch=
 =3Dmaster;name=3Ddebian \
-     file://debian-patches/0001-d-control-Make-compatible-with-debian-buste=
+-    file://debian-patches/0001-d-control-Make-compatible-with-debian-buste=
 r.patch \
--    file://debian-patches/0002-Revert-d-Enable-unit-tests-post-trixie.patc=
-h \
      "
++SRC_URI:append:buster =3D " file://debian-patches/0001-d-control-Make-comp=
+atible-with-debian-buster.patch"
  SRC_URI[tarball.sha256sum] =3D "6c68c541311dcc8c2be0042f7887acc2a24d2ac68a=
 88d426380fdbda9f476ae8"
  SRCREV_debian =3D "5d27085b1fcacce130deecc5347792437acbeda6"
 =20
- PROVIDES =3D "libebgenv-dev libebgenv0 efibootguard efibootguard-tools"
-=20
-+# deactivate testing, as only supported after trixie
-+DEB_BUILD_PROFILES +=3D "${@ 'nocheck' if d.getVar('BASE_DISTRO_CODENAME')=
- in ['buster', 'bullseye', 'bookworm', 'trixie'] else ''}"
-+DEB_BUILD_OPTIONS +=3D "${@ 'nocheck' if d.getVar('BASE_DISTRO_CODENAME') =
-in ['buster', 'bullseye', 'bookworm', 'trixie'] else ''}"
-+
- S =3D "${WORKDIR}/git"
-=20
- PATCHTOOL =3D "git"
-diff --git a/recipes-bsp/efibootguard/files/debian-patches/0002-Revert-d-En=
-able-unit-tests-post-trixie.patch b/recipes-bsp/efibootguard/files/debian-p=
-atches/0002-Revert-d-Enable-unit-tests-post-trixie.patch
-deleted file mode 100644
-index 2eb3c807..00000000
---- a/recipes-bsp/efibootguard/files/debian-patches/0002-Revert-d-Enable-un=
-it-tests-post-trixie.patch
-+++ /dev/null
-@@ -1,41 +0,0 @@
--From dce9246ecb5935d815a1b2c1975af00d542da562 Mon Sep 17 00:00:00 2001
--From: Jan Kiszka <jan.kiszka@siemens.com>
--Date: Sat, 13 Sep 2025 07:29:35 +0200
--Subject: [PATCH 2/2] Revert "d/*: Enable unit tests post-trixie"
--
--This reverts commit 2bba3769aa3a6d80180ed96501e7b2a852f30b78.
--
--Only supported after trixie.
--
--Signed-off-by: Jan Kiszka <jan.kiszka@siemens.com>
-----
-- debian/control | 1 -
-- debian/rules   | 3 +++
-- 2 files changed, 3 insertions(+), 1 deletion(-)
--
--diff --git a/debian/control b/debian/control
--index c56dd1e..684fc1b 100644
----- a/debian/control
--+++ b/debian/control
--@@ -7,7 +7,6 @@ Build-Depends: debhelper,
--  check,
--  gnu-efi,
--  help2man <!nodoc>,
--- libfff-dev <!nocheck>,
--  libpci-dev,
--  pkgconf,
--  python3-shtab,
--diff --git a/debian/rules b/debian/rules
--index 12a3ffb..ee00053 100755
----- a/debian/rules
--+++ b/debian/rules
--@@ -20,3 +20,6 @@ ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS) $(DEB_BUILD_P=
-ROFILES)))
-- 		tools/bg_gen_unified_kernel
-- endif
--=20
--+# do not run the tests until fff is available in Debian
--+override_dh_auto_test:
--+	true
----=20
--2.51.0
--
 --=20
 2.55.0
 
