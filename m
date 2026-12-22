@@ -1,36 +1,36 @@
-Received: from TYVP286CU001.outbound.protection.outlook.com (TYVP286CU001.outbound.protection.outlook.com [52.101.125.19])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.160.1797958690810124153
+Received: from TY3P286CU002.outbound.protection.outlook.com (TY3P286CU002.outbound.protection.outlook.com [52.101.229.49])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.163.1797958695107292218
  for <cip-dev@lists.cip-project.org>;
- Tue, 22 Dec 2026 08:58:11 -0800
+ Tue, 22 Dec 2026 08:58:15 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@bp.renesas.com header.s=selector1 header.b=EuErseRD;
- spf=pass (domain: bp.renesas.com, ip: 52.101.125.19, mailfrom: tommaso.merciai.xr@bp.renesas.com)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@bp.renesas.com header.s=selector1 header.b=AdPP9phb;
+ spf=pass (domain: bp.renesas.com, ip: 52.101.229.49, mailfrom: tommaso.merciai.xr@bp.renesas.com)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=k5YWk1Ee2yRu8Qf2YfBBy2STvdEgNv+rV3EmGbs+L6bYtYkZIlT2IpKbhk4YsCy57kPIAFR70WIEO+1PuXM1pF/ccOXLz+yvC6BO+1Nqi2o1rTFKryw/m/U/edi1bZvPTVFxH+/tkGHeBtok5SlegX+e68fPXrQBky6kVCE+mthHiAKulVxG9triY5vStALnFnL4WXbr2G6c8MQOE6+TKktZqMEM//Z2iTPUQI2EwrAIkJa8UCPWb1nnw+TxXAG/0Fcl4pX1Cd2PR8/qDjUGsiKghjQkdGj0OdBibqfE8tlQlNF0tomt/o9zbtXQ9ywxiDzyjafYkjbeTe7iGzYjOA==
+ b=BHuuipC7tSxqalUAfCCIrfi/U0J9Kw9XlbOjfO9PxpIvQJ87W6NQXvA2b5gIasYasM41akf455txuqPwgz1Sn0u/cXUFLrL6B1emjZ1O38JhVYrJueYNRoxq2GRhsJZhfAIZZbMBABA+E6cB6GnV0744yZwraM1Dm6zK6fmqBHkEbzxBtwbeJ84u7V6HjmiEjX5UoJOXx5XK868DyT9xZSwsrNSLhgTfDdjxf1y68/8xEoAImFTwO9CQmj+0SUN2xC/o8inUDcgcTjGnBd46yKTUser1QOwba8PE9Wieb7HAg3Rau5pE6DIHPs7HcCHbQUxvHPbJUo4RWMa4hVTeqA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hW4mUxcZvipk2Oqx0HjWxPDPuqMkwlTt695YbQ2tFPI=;
- b=CWratqZW9lPdQibbqJr2bbseRT+3Nd7RgR9JS3bfhT9TlsRiUTNdfGFnfVPXHs4WFflIk8SZwlUgmJpFdNQ6MO7a0AlDHB7ge+io30x426OPk/d32txK/16sf+VsdkYkz08+M64nYEwhVkOSPCeyWN48nJBzLrchY9bDrKL5jtpuPdBI0KrWQYjV6o3/q+RL7HrXqu+Pnj9k+tG2qLNBIK9jj+3woM8yJLQ7QHE1g8fMEOvXpZpw/waherzGBxcdYTJr3Oidj7bYTbZ+5fX2EeFJrc3+B5q9iBfnGPFW4IDXzgwL1L2jXr2OPBC+Bd9CXDkAEJuoGiZOG9ottNu0oA==
+ bh=KF69AdZGii591Howdj052pAGHKSwEe4p+hcRkGPS71Y=;
+ b=Qd+GjfQ6NW7Bw2HYlS5P9LTwCbWgIwQztuT3tU6HDH4Kj6KO4Y8HclZzK7dCzBxvYMz65J2F/n3Z+OXg7mPErYmbu++iKbL6QA5QWi1ZxDR/gs9+RBdeNrxqJ3T62Scaqq7GX102d6ZEIj10IsSsORzoDl8BtlX4afZdGh/yIrzEHUYNGGgGib0UIEABKMPbKQgwpb1/hgCI0JIDzlSyCjnnpPY/hy6FiOQJxLJxBtT5FhkLED2z2PpYJfIZ5SbGsPV0Hdq0Qx14cgv+6yvBTqybWIuGFWLmmB+nWfK44Zhyne88y0Gj042R6DJIKwnQl9ADjEuW0NwsVfiYk7jUUQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
  header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hW4mUxcZvipk2Oqx0HjWxPDPuqMkwlTt695YbQ2tFPI=;
- b=EuErseRD4i+L39t07O+qFhdbST+Qs3f8zzumeTqohWEFSi0XacAjNcBTRLS5teiVvoglZpgmn9YMwT/SRdRW0j53Nc+z4ot8lycnFiJQfiwmqaxzbfhZVBcVEUlHLZOyr52E4ZbtH2HlQE8mv6+TM6RDMhDwSli5h1mKR2o/vO8=
+ bh=KF69AdZGii591Howdj052pAGHKSwEe4p+hcRkGPS71Y=;
+ b=AdPP9phbKHXXX/iNjzO31YDZhSNr5x6SYAindGGBiL+pwe0wtzYL9xoGXKxHXGM89D94SUYD57w//C94/EVyzXJAJktFSLgaEDK4dRbxD1jw2QvfUGnEscngcO7IAO7qR1u5wwlH48ohPlD4foSsYOnOp+uiHtmGAaF4FPZTHEM=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=bp.renesas.com;
 Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
  (2603:1096:604:521::15) by TYRPR01MB12619.jpnprd01.prod.outlook.com
  (2603:1096:405:1b5::7) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 16:58:06 +0000
+ 2026 16:58:12 +0000
 Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
  ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
  ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
- 16:58:06 +0000
+ 16:58:12 +0000
 From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
 To: cip-dev@lists.cip-project.org,
 	Nobuhiro Iwamatsu <nobuhiro1.iwamatsu@toshiba.co.jp>,
@@ -38,13 +38,12 @@ To: cip-dev@lists.cip-project.org,
 CC: Biju Das <biju.das.jz@bp.renesas.com>,
 	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
 	tomm.merciai@gmail.com
-Subject: [PATCH 6.1.y-cip 03/10] media: v4l2-common: add v4l2_fill_pixfmt_mp_aligned helper
-Date: Tue, 22 Dec 2026 17:57:23 +0100
-Message-ID: <20261222165730.2453319-4-tommaso.merciai.xr@bp.renesas.com>
+Subject: [PATCH 6.1.y-cip 05/10] media: rzg2l-cru: Align bytesperline to hardware DMA stride requirement
+Date: Tue, 22 Dec 2026 17:57:25 +0100
+Message-ID: <20261222165730.2453319-6-tommaso.merciai.xr@bp.renesas.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261222165730.2453319-1-tommaso.merciai.xr@bp.renesas.com>
 References: <20261222165730.2453319-1-tommaso.merciai.xr@bp.renesas.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-ClientProxiedBy: ZR0P278CA0006.CHEP278.PROD.OUTLOOK.COM
  (2603:10a6:910:16::16) To OSOPR01MB295138.jpnprd01.prod.outlook.com
@@ -53,233 +52,103 @@ Return-Path: tommaso.merciai.xr@bp.renesas.com
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|TYRPR01MB12619:EE_
-X-MS-Office365-Filtering-Correlation-Id: 269f24da-3068-4c6d-6837-08df604cc000
+X-MS-Office365-Filtering-Correlation-Id: be66518c-dcae-444a-4948-08df604cc39b
 X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|52116014|366016|23010399003|22082099003|18002099003|38350700014|10067099003|261026140227099003|261022105027099003|261022115727099003|261021121427099003|261102123227099003|261009223027099003|261022075727099003|261102130727099003|261021123027099003|261026121527099003|261028144727099003|261021135927099003|6133799003|56012099006|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: QE70a/VDx+Rqjt6CWckEqjTtUMk68wOCGgxI9Nel/32pfp6zLdRuNSkNT7SMFJesKr1hckXxOIbQ0jzIkZTc+wPKaN6B23EcaPzcm7sn4tlHo83peJ27wJl4F1epT0362duU184ilweWvGyISq12O0LXCmRcFGCWR7EiU0yUfbJAsIYFtk7y6BJYVmMxiSeQYCsDF+2vdfXxREBstx6DVwjKdRBYXQPg7Qw6nK1C+nxzc9nR7TQKK0p+B2amOkBZDTqFh1kbGb89/9sX2XTHC/vdCIyAMwObSlgqdRc80dBwmjNmL/tcWqwaEZ+Qik5PGSRKST0BzAGyNNS/3a7D+pmwHj3IHJcX0DN9YKZIc0n0EJG/XhnbqMgse9XVfGtl6iGFpCWXFIE2x7iQZvbbzik4jBwB2t5r290rChZmkyskmFv4UIIQOsbzts+Mhg/NfB8X8SStsgI9L9ckETHiMc3VnwKMrVJVd8giOHHf566bRkFrmp1YeMIcuJ7bYqUTyMD8BTceKCX6xu9Xj8e0KAZ5f48TXusyt6GUUxvkMa2w3Cswl3V5kXGk0tyaL0cQuq0zidBxTvs/ue96elGbrynDel93fqvI5XMzqTyPkPZ2nEU/ReueVT28J+aWA8dXB5mP9wkrXFkc9+zIxmDuebX9oaAC9grnd0VR7OhVmXZDprcaKds8yXbGDrvm9LNJYPw0EPB5o2XlHvyG/yYDTx8IYOFvo3uIqFwd86NEVQY=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB295138.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(52116014)(366016)(23010399003)(22082099003)(18002099003)(38350700014)(10067099003)(261026140227099003)(261022105027099003)(261022115727099003)(261021121427099003)(261102123227099003)(261009223027099003)(261022075727099003)(261102130727099003)(261021123027099003)(261026121527099003)(261028144727099003)(261021135927099003)(6133799003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|52116014|366016|23010399003|22082099003|18002099003|38350700014|10067099003|261026140227099003|261022105027099003|261022115727099003|261021121427099003|261102123227099003|261009223027099003|261022075727099003|261028144727099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: Jd93PGmcBHeXLQyzDvEvfZ5EqBxO1pljZGDdyyH0AuGiy2ZDUfOoJxGAnbxQNsYNzkgPZ9105DCJma68A5VfedDexNVKQFfLypaN7FXKQWFgFHp0tCZ3JVrQHEscbgmy+zTVpxeEKZhU0t/dw9Ic3YiUtv76luRoxDKWpJozxzW4FCsu8hAzNL/XFEiVwzIkLDagK0fjoSzeWL32CF7daamT5n+djKFfLDLx8tdgOZZEfEkSpkvJiphTcGNg6wZZqlt7r3WiPIgdjWOKNY83sJ2pL/5LTgdL0o524wLtLDAG9Ht+glEWBGJNbZ6o2jzSgJMFC0NHrihRBtXRqfit2TGwsPklHeymusOz5FB3rM9qyG0egqXA3LL3PoVMQQ0/N0sI/vLPB0AzYVB6TSfazVoHxRQ5GzA4Xs0Y+lcKU9L6X8LrTIQPmnEV2HS5kL6RB0U1F9SwLoHtaxsCZMTWy9eJPjxRXhskhUt3YURGcGiJZetwvivK4G90mgOmM3QI+ozDktJ9yw+MqwHQ1WNdSa/IwO3u67a58MptiPmE06iwdYZuc9el10iQ8tyxxIFMHJOeeiNM8M7AYxfaIWPTbXTC6uMJdzo5WGxfuJuPcXVPrwOlBu0ZaL4ZAFOXcXnURqBhxbBNlNeBdQsJzhYyCaDdGzZqgCmmrqdUnxbmbvg3+YWkjGcmMJrHP3TJqOYWd0HWTrU0V+GEzJYEdDFb8I/UPVnhDm7A2HvoLulxg/U=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB295138.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(52116014)(366016)(23010399003)(22082099003)(18002099003)(38350700014)(10067099003)(261026140227099003)(261022105027099003)(261022115727099003)(261021121427099003)(261102123227099003)(261009223027099003)(261022075727099003)(261028144727099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?kfWo4z7t0a1EyRlb2McVc8I0yKesPsC9XtAKNBG0og6WOfaDJHIOCuCtYQMr?=
- =?us-ascii?Q?P1fMt0u1eRGDJvHThF4hDoEhJM5RyL4jBcZLLmyikJ8NLFXhPaz+DwchhlUM?=
- =?us-ascii?Q?Pl/AlQwXEAIWkO5OsJhmlDoEvDJbbTeFD6LR+v/c1rVcZDL076XvnXU7wwNC?=
- =?us-ascii?Q?QXEkhIzh5FVuWUfMVQe5OJOUNHC+66Jx39kprSkKdOlVg9pHJdN4+BbvaaTb?=
- =?us-ascii?Q?hdEa3Eieq3hcKbzjktzBYmCILcX2es5k4Oly7sJsq72HZVoLsNflFVKz4yxu?=
- =?us-ascii?Q?1R3mtleOQWwneUX9wVOmo1ma0o56sgRm9GOOyjxf1rZJDJWv5Pw/2IASRkh1?=
- =?us-ascii?Q?d3GmqqssDQeTA+FVluoTWWbHthySCneAiJ3HB2hkSRKvpVOxulFE+0zNJxHT?=
- =?us-ascii?Q?jHi3GpQN1CkOGPiIZXQXwqrUJODl1KdGdRbrwkSJZrxikRc2iBd4sOkNg1lj?=
- =?us-ascii?Q?CF8Dl75dcZVpqq90Yemm5fB131164SWYzz++3heOssXmAQMrgM1R4HyL9oUG?=
- =?us-ascii?Q?FnDigKDYBjkJ13CI4YxaV8aIvVaavSOQvIBnIYrvFegs3NBhKuxQE17kTHWs?=
- =?us-ascii?Q?XGml+0qIXRLP5TD5Ljbvmqvbru6BiMecOsBdhzWYfYp2/bBN/Mh/P/nvHmGC?=
- =?us-ascii?Q?dOz4Emx4NyN+zdtneUhZS38v5zZWBh4vfOgFd4ZtIEKuAatdeCooNW/a/YwZ?=
- =?us-ascii?Q?CUcZuQkNSxxAfxcGVOxIPwaJCACZYLKbEn9qTsNRfcN9WQ2kNH4kWIXf/SNT?=
- =?us-ascii?Q?u6Plo+vbf18LXTpCe6+qwOmRgba9FoOmG6yeLgSPEvuWF/cOt5X9GebfNfje?=
- =?us-ascii?Q?a91I2ynfOMD8NJjTkT+RPMZeTCIuvU6ooAvjeP6IZ4ObqAl0X/Gj7XtT5HUW?=
- =?us-ascii?Q?LKjDg1IZ3fXTcYZrBYlYeCksgslO5+nhRoKoC0Mew/CJcBHlZc68SFvg/xDE?=
- =?us-ascii?Q?0/b702Szde2djo/q9wswFTOy51dbkUe7mvqML8DSwEMjcCYlT0fsOTiKLe49?=
- =?us-ascii?Q?1pSd8ZTUUNBW90VMJI5xgLvRBXMuIBRm8qKIsfTg+thb9tXrLHCJkfLqDI8b?=
- =?us-ascii?Q?7iSV5bc1gl2ws6b+R3MVZGyJ8UuZv5MHgusMUYgB679R41yPrwwnMeFOikrK?=
- =?us-ascii?Q?iL277aBSuRromfhckR9pJ27rYbhVmZ9LaPVu0KMpFByNcWK07BnD09owrMA8?=
- =?us-ascii?Q?7bgTmm0OgV4+/x1kbYNLRXJmpd+9hP9pSZbI5bBzMTjmd4a1NM7KZyG6c1B4?=
- =?us-ascii?Q?f8u25YZcoSaYDKg01zlB7HnuSTqVPMUl8eWJE64K/HXb4e0XtHUMiKKexOeh?=
- =?us-ascii?Q?oD1M202X8fx0zcA6B6y8OqoZAaETo7opAiG1WoRASmvgKk29ort6ySG2Y2OZ?=
- =?us-ascii?Q?yZGxEtbjRse1D/a7Lqm3Ipg8KkENgWE5gsFyfOWzbwT4WCyHQamqa6gHmu5m?=
- =?us-ascii?Q?JrLfeDwiy0duk/9ZNpVPy+IrRCKkPsRi6vRn14jGs+i3hVfc9z55HTaMuigj?=
- =?us-ascii?Q?2V8+AtHvvMxYx3M+fuIfi54kTufM5f5gu5fWNJrIOJwxhpAO5Hnkc1Ya77WI?=
- =?us-ascii?Q?cgnM6qcHcJenm810Yw3FRVgd/VnCI6y6rxMLOoUqIUtqqSMof3Ua4wiIJ+lP?=
- =?us-ascii?Q?HEfh4P8Dg5+zxMxw08op/n76QrMhbOtUB1SlfTWjl5xGXtdWY8ZlNxvnPzxU?=
- =?us-ascii?Q?mdEl0RnAt3HSnq80/9qfKhWZ1J3/VfnE9HIqz9EQGUg3WWLmQwz4OTupR4RT?=
- =?us-ascii?Q?aQIA6lUeng+7Iz19/AR2CWrjDjFoNSGNNbMumBfqv/+ZpDHuDrmH?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?7iDhWWRlkA8IsiBCIHh9xW7nlT7YuLdrLjG5R/d/3Ws3utb2ympgW4m6X1Vm?=
+ =?us-ascii?Q?2qaA/cRBLacq9CVnkZGnMeOefsHriEuuxwZiiysCyIW+wbnC+DCoJ94z8iGR?=
+ =?us-ascii?Q?fyXIrDIFlyKVW/qVXJphdNQb9O/yetVfzZ5aRm35NRH2PXGBpHAwL0pUE2GG?=
+ =?us-ascii?Q?z07lSIUOZy02dIs6uXKSYNj9W7Ml553MlZC0ztOhKYJxO8sIVt7WYPdBKZHO?=
+ =?us-ascii?Q?7WIJZXw1h9hbIexlqjvycyxPdBK6XHIw7NBEO6RZvYlz0onm3hw4XtLhBr2R?=
+ =?us-ascii?Q?FKLmrZe8LpXSAc87gCG+V5VY62qx63CGbDZPMxmedM7WRePmKsH6LQzNTx/g?=
+ =?us-ascii?Q?FhUA8KcXZyWV8r//lV8NbB8Q6FLwSQjSQsz+Yyg7nAEQnSEND8NP/juGUiSB?=
+ =?us-ascii?Q?GA/zWR+9DGiYiPW1sEvit1m7lsJf2eQi5AhdA92nT7uWK8mG/HYCtMbvT/vF?=
+ =?us-ascii?Q?kE6YgbmZN8U+nCeFJeoO6GIDw+Uv1/qCQYVfRQ2H3Hz1CRdE1JEvAXvdWsfU?=
+ =?us-ascii?Q?QZXkVeZ6IY72uD3MQDEka8UTAnDBTre40hkoV5zkmvbW8K2CkFIkKVi79XHo?=
+ =?us-ascii?Q?VjF61GRgOCXMKTAyUs8td/hD0rg7EZ7IjCiIjNr/Hfyb4I2/nFbAzjnffurm?=
+ =?us-ascii?Q?MCOYtfVMm6DwNqKbxm0d9w9ifibu7C10sqXMIXguHVwoOrouBPNEHM3fnZU+?=
+ =?us-ascii?Q?mpVh/kyDhEEQURYGw5Zne1CAAqfXSh3HfIAPIcFElGpCrTevtIzOYomMyTR7?=
+ =?us-ascii?Q?3QuyjQ9zuVXDrGiICG3znvGjujy4o8yMe3QKJhhhHloxJIH7x64u+DSx0x19?=
+ =?us-ascii?Q?KeOPdsaZ17BjfRUALQAwvChE+FF3Y7G9++7JGfHHXAl3kicsll1FKS8+Ai62?=
+ =?us-ascii?Q?mgNJ92uYu//n4LOyDlkWalsBkQ87EEoPWuPmilQyGbhgjqzTouddDRxoU4o3?=
+ =?us-ascii?Q?qaDCmjPSkwPL/pckC9VVhJ9VvjJB9zPBea/K9P90Z3h9D9mv8YNbnZ4u0uHv?=
+ =?us-ascii?Q?MhkJ8DWMR6JC9t83yegFiUCpHdIyvLmZhJ6eLX7yYp/pX2I5yCJlfGDlGtxu?=
+ =?us-ascii?Q?XPMwABJTSD/Wz+5LcC1VE2zgEEVBhzjWclx83HlAG0fJz4mXJD6Mi02rMpby?=
+ =?us-ascii?Q?14sbuntj9HKceQ+6XvH0bUcRHdW135UEY2HR+WQVIe0AGzXj3mwbrkCCj8I7?=
+ =?us-ascii?Q?PO8wGlqgPa+3D5T3bY/k6v3m5facS0s5ACak3D3qHUf8oj79X9anRIbA6eCU?=
+ =?us-ascii?Q?eKW66wUi4ZHhVbKRcWVVH3qGTQ7GfosMrA4OEpoPz53HjfvPUnxHth2JjIFj?=
+ =?us-ascii?Q?y9/Y1zNTr7teoU8EINtliDqDNv9rW/f2rlsb2FGuo/Fd2kWMYwe1J0T6SxID?=
+ =?us-ascii?Q?RARD2RO4UfzIqTsSzXld3Ht7YAKu7aupDvT8Od3Kh6RdQ+EwEv+Lt+0a7xY9?=
+ =?us-ascii?Q?9X4qG5Ppf7AL6mUSUISobEPr/cQd7WaVRyDWWs+py9R7zLED6ruDmH1hSZSk?=
+ =?us-ascii?Q?6H79PJM8EsywIPWoYv2dFSLsuCcQIiA7LcoFDNSpsri3yDRzmPAx3wqMBJTm?=
+ =?us-ascii?Q?w289tywh8JjPWFWZbz3KnBLeJnJvra9vEFhiU4LptkLxXuQcDqlrqAU6ZI5P?=
+ =?us-ascii?Q?WtYL8s5vn15WrCfJ95u5fW8IccWgOQT6aaxQl7FgsiwmS13ajIlJp8G3y9vE?=
+ =?us-ascii?Q?rGoh7rGwgyLLlOzu8lKXKb/9PIxUiOQwyrcC4Gzmcbw55kbthzgTZz4ZFFDD?=
+ =?us-ascii?Q?2hSjaBR569pb6nenPQeIEWoU48VUJwaw5Mb9looiiWdy/wdhmI++?=
 X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 269f24da-3068-4c6d-6837-08df604cc000
+X-MS-Exchange-CrossTenant-Network-Message-Id: be66518c-dcae-444a-4948-08df604cc39b
 X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 16:58:06.7794
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 16:58:12.8249
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: MX9cSo/yB1SAS5JPrGKTownlzDYrOxfiR2SslJuFiYb/J5SXUcCn2kPtHlFmCpRW5JFUe3qqBEiSuVz6jHMb+MCIw2SJHAv6KwZEKSY1KW6A9Bjrvto59h/eUfWzEsam
+X-MS-Exchange-CrossTenant-UserPrincipalName: ioeJ1qWMV7c9IBhaApltw3fws8uwFzfYSJ0edW0VP4kF2tczDgzaQ9MraR5YInevpa2o/wHzV0XESWSUHRwXFecR4AyoouBuBZDWlT5mrPcYU4vRnshNVOiRG/HrHoCq
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYRPR01MB12619
 List-Id: <cip-dev.lists.cip-project.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Tue, 22 Dec 2026 16:58:18 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25465
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25467
+Content-Type: text/plain; charset="utf-8"
 
-From: Sven P=C3=BCschel <s.pueschel@pengutronix.de>
+commit 56c29fa3ee666197516a231e75aed789ae9c530d upstream.
 
-commit 2c225846271fc6b4f7e2a34271ebe828ed461772 upstream.
+The RZ/G3E CRU programs the line stride via the AMnIS register, whose
+IS field encodes the value in units of 128 bytes. If bytesperline is
+not a multiple of 128, the division truncates and the hardware uses a
+wrong stride, causing horizontal banding.
 
-Add a v4l2_fill_pixfmt_mp_aligned helper which allows the user to
-specify a custom stride alignment in bytes. This is necessary for
-hardware like the Rockchip RGA3, which requires the stride value to be
-aligned to a 16 bytes boundary.
+Commit ace92ccef0c9 ("media: platform: rzg2l-cru: Use v4l2_fill_pixfmt()")
+replaced the open-coded aligned calculation with v4l2_fill_pixfmt(),
+which sets no alignment, reintroducing the issue.
 
-The code makes some assumptions about the v4l2 format to simplify the
-calculation. They currently hold for all known v4l2 formats.
+Round bytesperline up to RZG2L_CRU_STRIDE_ALIGN and recompute
+sizeimage when info->has_stride is set. RZ/G2L has no AMnIS register
+and keeps the values from v4l2_fill_pixfmt() unchanged.
 
-v4l2_format_plane_stride uses an unsigned int as argument type to avoid
-the later multiplication from overflowing the u8 value. All other places
-use u8, as no practical use cases for a larger alignment are known at
-the moment.
-
-Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-Signed-off-by: Sven P=C3=BCschel <s.pueschel@pengutronix.de>
-Signed-off-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Fixes: ace92ccef0c9 ("media: platform: rzg2l-cru: Use v4l2_fill_pixfmt()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+Reviewed-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
 ---
- drivers/media/v4l2-core/v4l2-common.c | 56 +++++++++++++++++++++------
- include/media/v4l2-common.h           |  4 ++
- 2 files changed, 48 insertions(+), 12 deletions(-)
+ drivers/media/platform/renesas/rzg2l-cru/rzg2l-video.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/media/v4l2-core/v4l2-common.c b/drivers/media/v4l2-cor=
-e/v4l2-common.c
-index c42e5174bc2a..7e69a76d33b8 100644
---- a/drivers/media/v4l2-core/v4l2-common.c
-+++ b/drivers/media/v4l2-core/v4l2-common.c
-@@ -339,14 +339,33 @@ static inline unsigned int v4l2_format_block_height(c=
-onst struct v4l2_format_inf
- }
+diff --git a/drivers/media/platform/renesas/rzg2l-cru/rzg2l-video.c b/drive=
+rs/media/platform/renesas/rzg2l-cru/rzg2l-video.c
+index 058f90782f48..10a5e0f77ac0 100644
+--- a/drivers/media/platform/renesas/rzg2l-cru/rzg2l-video.c
++++ b/drivers/media/platform/renesas/rzg2l-cru/rzg2l-video.c
+@@ -943,6 +943,11 @@ static void rzg2l_cru_format_align(struct rzg2l_cru_de=
+v *cru,
 =20
- static inline unsigned int v4l2_format_plane_stride(const struct v4l2_form=
-at_info *info, int plane,
--						    unsigned int width)
-+						    unsigned int width, unsigned int byte_alignment)
- {
- 	unsigned int hdiv =3D plane ? info->hdiv : 1;
- 	unsigned int aligned_width =3D
- 		ALIGN(width, v4l2_format_block_width(info, plane));
+ 	v4l2_fill_pixfmt(pix, pix->pixelformat, pix->width, pix->height);
 =20
--	return DIV_ROUND_UP(aligned_width, hdiv) *
--	       info->bpp[plane] / info->bpp_div[plane];
-+	/*
-+	 * Formats with a single memory plane derive the stride of the
-+	 * other planes from the y stride. To avoid hardware or software
-+	 * deriving a different stride for the composite plane,
-+	 * multiply the alignment accordingly.
-+	 *
-+	 * It assumes the following format properties:
-+	 * - bpp_div[0] =3D=3D bpp_div[1]
-+	 * - The multiplication factor doesn't differ between the non y planes
-+	 * - The multiplication factor is a power of 2
-+	 */
-+	if (info->mem_planes =3D=3D 1 && info->comp_planes > 1) {
-+		if (plane =3D=3D 0)
-+			byte_alignment *=3D DIV_ROUND_UP(info->hdiv * info->bpp[0], info->bpp[1=
-]);
-+		else
-+			byte_alignment *=3D DIV_ROUND_UP(info->bpp[1], info->hdiv * info->bpp[0=
-]);
++	if (info->has_stride) {
++		pix->bytesperline =3D ALIGN(pix->bytesperline, RZG2L_CRU_STRIDE_ALIGN);
++		pix->sizeimage =3D pix->bytesperline * pix->height;
 +	}
 +
-+	return ALIGN(DIV_ROUND_UP(aligned_width, hdiv) * info->bpp[plane] /
-+			     info->bpp_div[plane],
-+		     byte_alignment);
+ 	dev_dbg(cru->dev, "Format %ux%u bpl: %u size: %u\n",
+ 		pix->width, pix->height, pix->bytesperline, pix->sizeimage);
  }
-=20
- static inline unsigned int v4l2_format_plane_height(const struct v4l2_form=
-at_info *info, int plane,
-@@ -360,9 +379,10 @@ static inline unsigned int v4l2_format_plane_height(co=
-nst struct v4l2_format_inf
- }
-=20
- static inline unsigned int v4l2_format_plane_size(const struct v4l2_format=
-_info *info, int plane,
--						  unsigned int width, unsigned int height)
-+						  unsigned int width, unsigned int height,
-+						  u8 stride_alignment)
- {
--	return v4l2_format_plane_stride(info, plane, width) *
-+	return v4l2_format_plane_stride(info, plane, width, stride_alignment) *
- 	       v4l2_format_plane_height(info, plane, height);
- }
-=20
-@@ -383,8 +403,9 @@ void v4l2_apply_frmsize_constraints(u32 *width, u32 *he=
-ight,
- }
- EXPORT_SYMBOL_GPL(v4l2_apply_frmsize_constraints);
-=20
--int v4l2_fill_pixfmt_mp(struct v4l2_pix_format_mplane *pixfmt,
--			u32 pixelformat, u32 width, u32 height)
-+int v4l2_fill_pixfmt_mp_aligned(struct v4l2_pix_format_mplane *pixfmt,
-+				u32 pixelformat, u32 width, u32 height,
-+				u8 stride_alignment)
- {
- 	const struct v4l2_format_info *info;
- 	struct v4l2_plane_pix_format *plane;
-@@ -401,23 +422,34 @@ int v4l2_fill_pixfmt_mp(struct v4l2_pix_format_mplane=
- *pixfmt,
-=20
- 	if (info->mem_planes =3D=3D 1) {
- 		plane =3D &pixfmt->plane_fmt[0];
--		plane->bytesperline =3D v4l2_format_plane_stride(info, 0, width);
-+		plane->bytesperline =3D v4l2_format_plane_stride(info, 0, width,
-+							       stride_alignment);
- 		plane->sizeimage =3D 0;
-=20
- 		for (i =3D 0; i < info->comp_planes; i++)
- 			plane->sizeimage +=3D
--				v4l2_format_plane_size(info, i, width, height);
-+				v4l2_format_plane_size(info, i, width, height,
-+						       stride_alignment);
- 	} else {
- 		for (i =3D 0; i < info->comp_planes; i++) {
- 			plane =3D &pixfmt->plane_fmt[i];
- 			plane->bytesperline =3D
--				v4l2_format_plane_stride(info, i, width);
-+				v4l2_format_plane_stride(info, i, width,
-+							 stride_alignment);
- 			plane->sizeimage =3D plane->bytesperline *
- 				v4l2_format_plane_height(info, i, height);
- 		}
- 	}
- 	return 0;
- }
-+EXPORT_SYMBOL_GPL(v4l2_fill_pixfmt_mp_aligned);
-+
-+int v4l2_fill_pixfmt_mp(struct v4l2_pix_format_mplane *pixfmt,
-+			u32 pixelformat, u32 width, u32 height)
-+{
-+	return v4l2_fill_pixfmt_mp_aligned(pixfmt, pixelformat,
-+					   width, height, 1);
-+}
- EXPORT_SYMBOL_GPL(v4l2_fill_pixfmt_mp);
-=20
- int v4l2_fill_pixfmt(struct v4l2_pix_format *pixfmt, u32 pixelformat,
-@@ -437,12 +469,12 @@ int v4l2_fill_pixfmt(struct v4l2_pix_format *pixfmt, =
-u32 pixelformat,
- 	pixfmt->width =3D width;
- 	pixfmt->height =3D height;
- 	pixfmt->pixelformat =3D pixelformat;
--	pixfmt->bytesperline =3D v4l2_format_plane_stride(info, 0, width);
-+	pixfmt->bytesperline =3D v4l2_format_plane_stride(info, 0, width, 1);
- 	pixfmt->sizeimage =3D 0;
-=20
- 	for (i =3D 0; i < info->comp_planes; i++)
- 		pixfmt->sizeimage +=3D
--			v4l2_format_plane_size(info, i, width, height);
-+			v4l2_format_plane_size(info, i, width, height, 1);
- 	return 0;
- }
- EXPORT_SYMBOL_GPL(v4l2_fill_pixfmt);
-diff --git a/include/media/v4l2-common.h b/include/media/v4l2-common.h
-index d278836fd9cb..01e9e17e1c97 100644
---- a/include/media/v4l2-common.h
-+++ b/include/media/v4l2-common.h
-@@ -521,6 +521,10 @@ int v4l2_fill_pixfmt(struct v4l2_pix_format *pixfmt, u=
-32 pixelformat,
- 		     u32 width, u32 height);
- int v4l2_fill_pixfmt_mp(struct v4l2_pix_format_mplane *pixfmt, u32 pixelfo=
-rmat,
- 			u32 width, u32 height);
-+/* @stride_alignment is a power of 2 value in bytes */
-+int v4l2_fill_pixfmt_mp_aligned(struct v4l2_pix_format_mplane *pixfmt,
-+				u32 pixelformat, u32 width, u32 height,
-+				u8 stride_alignment);
-=20
- /**
-  * v4l2_get_link_freq - Get link rate from transmitter
 --=20
 2.54.0
 
