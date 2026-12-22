@@ -1,273 +1,149 @@
-Received: from AM0PR83CU005.outbound.protection.outlook.com (AM0PR83CU005.outbound.protection.outlook.com [52.101.69.66])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.74825.1797947670878620890
+Received: from TY3P286CU002.outbound.protection.outlook.com (TY3P286CU002.outbound.protection.outlook.com [52.101.229.56])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.157.1797958682147404847
  for <cip-dev@lists.cip-project.org>;
- Tue, 22 Dec 2026 05:54:31 -0800
+ Tue, 22 Dec 2026 08:58:02 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@siemens.com header.s=selector2 header.b=Bb1YxDvg;
- spf=pass (domain: siemens.com, ip: 52.101.69.66, mailfrom: quirin.gylstorff@siemens.com)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@bp.renesas.com header.s=selector1 header.b=a4iOmo+K;
+ spf=pass (domain: bp.renesas.com, ip: 52.101.229.56, mailfrom: tommaso.merciai.xr@bp.renesas.com)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mWuVPY/tPrYl9xS740xg8pa4i7NijJaClpw2A3wSoI4M5ELrkuePB8bkzd0fLsvWgMvTG3purrWGPgnNwCLvdsDl996TQu6wCsdcJfPfQ1f1WU53KWpzci7mB60uIaM1filaGgozxYpl6ZU4ci5WGTqVEyp9pZRYmdodyqzgw+FH6+yChKtDWJJ8Kjrnl8M+C2kblTI0SmNEKprWQ10DXj59cMVMPQ3E6BfHedIl0LyXorcyRVRbq4qGOFW8Xyz23EiyLNN1sXpcLhO6vjtLTzEKtzgyiLG4AuY7VRtuYMkdkRLjZaoKUgB82+E7I0G9wSo9k1an0jYv/R3RLVy7Mw==
+ b=k205S2WuP3rlcUp6JHyauWUtY5ngiFdqWVMfFvxSFSYnBwWfB/y/jq4mjLTwcCZL7/6lTNBh4qeKs2Z+JWouF4LRXp1HaRRQ54GBD6jDRAm8r+jW30Bwq8flunX5DLhTKjnwCybtpxWRiLuG6RfxAM2VVbdYAPcUoYRLHUiB8MxKUXCP/4S1607EgZ1I/rsAQ/ndySsvTdxMeXeBpYw6g7nhvZF6IvC+8Cu65WfxK2rpAIqoXv9z+HZIsSgaNLt2CRW58S1Kar+Ott8anSgn0pX2LSX21RFSPNlo9z5XF1V8PqwtQAwFs6a/H7LXfMyM8prAlqJA6j7a/BGtOWTeZg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=pbQLXOgL2cVqoLsVpnzjNuqUzH9TrQHXvaSo/YEzVe8=;
- b=EO9f/xjGx8QYsNKQZ29RiPJCwS73fE/u/MXwnCbIj54GENY5ekqhTFKaTokaRQIhHcR2IMWZFwDxE0nuwqrAaUVOP2CqoNaz74RgPUX9DBGl9OaLA3mxVdlzNs1WO7OSouCujcDkYfx3/9CT/Fbh/hLk8j6Uz5np8B/nDJc+jusmqF0VHO3u0pg7iAjh2l4Y+RDG7k+m8JcN7CmDJPsrkIEAo4QIeCfVVNEeunDCc9tNCsrF4UkDyEA3pMfDZK3SKeLkNRoRYqZkBKvg8mLU92ac5yzlak6JUi+FmIq6IeDL5YPpOjKgkfFlKpO2bA5JLK1cR6oFa+jrk5a7PnBUrg==
+ bh=9+yblE6tlsyr3l+Sv5UEKQhUGXDl/SFZb4KlVlT/LIU=;
+ b=y0x7wa4Z+OGg550DgRyVHN168yfusJ4aHHAXJ7h6MT0sXSkiF/0xh6+HqqLdoevnsSz2/WUhY0/70My9ewIoVsHfiPyJVsmtlV7WlOhlmkFDZU7JY7uXGgJRoKZiBpseRHycKJxXp1R8MbkLyKjYqV4BdCoBvrL1B+UrjEFa2e7+t+DJRVcFUa83++z2ECARrm5Lo4LNJ/a6ic6atye3/mPVFgpgLjLbqebDX1rrBYheeQ4H2mE9pfZyA2si5rwdAlVGfMLh/R9QFICX6q3J4BwayjNYCnQDnPHcEEocCnMSxpwJLpdhsXSVwSIrJNEyKHQ/P7AxKKDzBc9NE/UIaw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
- dkim=pass header.d=siemens.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
- s=selector2;
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pbQLXOgL2cVqoLsVpnzjNuqUzH9TrQHXvaSo/YEzVe8=;
- b=Bb1YxDvg3SBpimi7kakMgk9t6+CR9YzYkGF3/CotldUm5cWF6UdN/x4WmcEtk+hVTVpaSQJahYXa+AKk6NNuOVJDdxlnFbtK+TTKPUoHGdJt8BbjuyJQ4voZg4cMX0j7sZmiiloFsj5mLfbqRU8uK9JWjTNl6HeCN+4aNlyxeukX5mMAHUq/SUjTugQkLYuKgFjExJr4uHVZc5fg3pw7sr+uBC/PeOMMzbdG0mxt+zP/KlVnYfs/SlMe542TpnRNQjFaUJPBRCwdM3PWno49DU5EaDKRQy9XqFwkzd56l6bQ8aK8oFrWoGwPjdSWGvzVZhXZYAYImByovRAwOr2aBQ==
+ bh=9+yblE6tlsyr3l+Sv5UEKQhUGXDl/SFZb4KlVlT/LIU=;
+ b=a4iOmo+KgbWgQaUFTmqQZi+fH4dJqYmAuByLmPJDcS2Bu1k+mr5xmq7P+aVieyzfRhBVfC7WHvpO6wJ9p+97XRAfoGRlPzS2zB7Y4Ywhl6ht5pCwxc/pTYsHxggFS0POe4a+mf8IXKLAZoBN3zch6C8OB8rKyGAW/noRKgSTmls=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=siemens.com;
-Received: from DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:113::12)
- by DB8PR10MB3290.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Tue, 22 Dec
- 2026 13:54:27 +0000
-Received: from DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::ae26:d131:7cff:4001]) by DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::ae26:d131:7cff:4001%2]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 13:54:27 +0000
-From: Quirin Gylstorff <quirin.gylstorff@siemens.com>
-To: cip-dev@lists.cip-project.org
-CC: jan.kiszka@siemens.com
-Subject: [cip-dev][isar-cip-core][PATCH v2] Check for sign_script with exec_cmd
-Date: Tue, 22 Dec 2026 14:54:19 +0100
-Message-ID: <20261222135419.247944-1-quirin.gylstorff@siemens.com>
-X-Mailer: git-send-email 2.56.1
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
+ (2603:1096:604:521::15) by TYRPR01MB12619.jpnprd01.prod.outlook.com
+ (2603:1096:405:1b5::7) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 16:57:57 +0000
+Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
+ ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
+ ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
+ 16:57:57 +0000
+From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+To: cip-dev@lists.cip-project.org,
+	Nobuhiro Iwamatsu <nobuhiro1.iwamatsu@toshiba.co.jp>,
+	Pavel Machek <pavel@nabladev.com>
+CC: Biju Das <biju.das.jz@bp.renesas.com>,
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	tomm.merciai@gmail.com
+Subject: [PATCH 6.1.y-cip 00/10] media: rzg2l-cru: Switch to v4l2_fill_pixfmt_aligned()
+Date: Tue, 22 Dec 2026 17:57:20 +0100
+Message-ID: <20261222165730.2453319-1-tommaso.merciai.xr@bp.renesas.com>
+X-Mailer: git-send-email 2.54.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: FR3P281CA0158.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:a2::8) To DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:10:113::12)
-Return-Path: quirin.gylstorff@siemens.com
+X-ClientProxiedBy: ZR0P278CA0006.CHEP278.PROD.OUTLOOK.COM
+ (2603:10a6:910:16::16) To OSOPR01MB295138.jpnprd01.prod.outlook.com
+ (2603:1096:604:521::15)
+Return-Path: tommaso.merciai.xr@bp.renesas.com
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DB8PR10MB3178:EE_|DB8PR10MB3290:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 0021e019-771e-4aef-b98b-328b6960442e
-request-id: a94a2ceb-833a-4bc5-66bc-08df603317aa
-X-MS-Office365-Filtering-Correlation-Id: a94a2ceb-833a-4bc5-66bc-08df603317aa
-X-MS-Exchange-AtpMessageProperties: SA
+X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|TYRPR01MB12619:EE_
+X-MS-Office365-Filtering-Correlation-Id: bb69701a-f6da-49da-2384-08df604cbad0
+X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|376014|366016|6133799003|18002099003|55112099003|10067099003|261021123027099003|261009223027099003|261021121427099003|261022115727099003|261022075727099003|261102123227099003|261026140227099003|261022105027099003|261026121527099003|261028144727099003|56012099006|11063799006|5023799004;
-X-Microsoft-Antispam-Message-Info: 8/p0HbFzcuzUCE8zvdYRBay/hv2ik1bFOUj2UIkDLYwBHiRHUqep7GouA4CgFZSBdp4xoZbOz+yVxBilB7cDu0sgYzj2AnpRZgGcH5qTMd49I2LwF+uEbD2Y4rqyl1pDK+LtHnbE5ynDNeg0oP2GadqwgxM1l+XcdxmxuzIpKC4jYVaAuk3+2jadsSDeayQbatff6ag0n6omwPz9zCeZnlamV2WWaLpDyBqJ6ct+kUIY1HtmmDwxC4MJ5cp8Q04EbQzV2YxymdNpsurRFpzzSe/GNI280UBftLL5g5xuy0g1D4xMahefCPJI2y0fV+fLZp8p+be7JcpFHICpy/olVeqfSvW5AfkzX4PQUQwfqPhKIrxa/0EU6QK3xIwxXf1eak1hkXLeDdEbaTz78NR4T0IgT3OPO+l5B5bBVYMzMBU2ja2cQqwEtifD44kq8EVozak14x68QOFydJInbQIb9TJL+IZ249OBr6fR07RbbsmuA3IBKZp1OpXLgK+Dspy7T1njnHW6505htMQ8h20CaUDMUs6bss9T1KvplyDpgl8TQBWzkGN2OnNIa8KeIlP63YDRX00OZDephMc3UmuepW0K/0sfkmIg4s8Y3Tz3NpCwK3ZhUeuVA7seg2OqoomAxb9AxjWYXgoNKQVKkEeEWzcRlDLMW6W5znW0/CAUsK0=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(6133799003)(18002099003)(55112099003)(10067099003)(261021123027099003)(261009223027099003)(261021121427099003)(261022115727099003)(261022075727099003)(261102123227099003)(261026140227099003)(261022105027099003)(261026121527099003)(261028144727099003)(56012099006)(11063799006)(5023799004);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|52116014|366016|23010399003|18002099003|38350700014|10067099003|261026140227099003|261022105027099003|261022115727099003|261021121427099003|261102123227099003|261009223027099003|261022075727099003|261021123027099003|261026121527099003|261028144727099003|261021135927099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: xPeGvSNcxmmzsYGdg80MxJJ90jObIIKAKadjRWi3q4D+cYvVTrUQ1C9wQAWOXcc936OGOZtI/56uCOO+QBrd5ebzpWETlylHLMfEzNN4RYQ5aTyxTX63+OQNiJlcnNrRCAJ99fKe3v4OXo2bZrQ3PbSgNieDW5/6dqTIE00PyTSlI3Jtdt3izbHJpK3VHB8Tc0UwKLh7675+79hx/DDDjBllJRz9ltLonKFlM6HA30Yzo7XbkaHrJfvRs4lCY+1Aq2Cv62hEKy5AFJ/RVuhq1NSgPZRClXPxhr/fwahK8WPi2UqG7ikp3DeFRXu3RpNfKFZcIKUpiVytWJoNudAV52spFINQlof87gzOjcxAiFv3HpwBjO8xCUKamwUADEIwQP7LUeZUg/boOJ/LP5tjmUzfw3vz2qjxd47voweKDTUaMXhYgWICPyuPgBnA0py0n+IdTJkAGFeGlNt1agkEfsMgo3g/tr8qtZ7wEREEKh5UV/cS3bRbhvzngkg1/kpb+Bh4mWdchMP5ajJ5t/V3a735bAxiCyD/0M2855WFTKwL82OnXCfazLuz5q5S4znHeqay4VeVhbEyv4zoJvMFnxbLVi/YaDO57vxAIcqPxSvhhahsrAmqbLB7epq8fH9kuBC8Y0Xa0xUPvGxBEsqvg+D0BSryyYrzhr0fd4V5oL4bGci/ZbLHZr6Tc3qWrKpDOaKbsUDo/Wq1jnGwJ3KOxFkEtVEFeSmJtjO19Q4g1iU=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB295138.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(52116014)(366016)(23010399003)(18002099003)(38350700014)(10067099003)(261026140227099003)(261022105027099003)(261022115727099003)(261021121427099003)(261102123227099003)(261009223027099003)(261022075727099003)(261021123027099003)(261026121527099003)(261028144727099003)(261021135927099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?31v29DsN6IJPfTKxA9lpAH7ZTiWUSyP/GO1p/E2EZPbwBeIIb8ztsC2OYuJh?=
- =?us-ascii?Q?WzIo18c5pt+zAKBElbzRQveAPy0VERJ0iGpxKCQUULAh6VGq1Lowyrx7RBW3?=
- =?us-ascii?Q?QhQQWEutd9kCE0WjGZrmo88lCqeeKB7s5W1SUGP5YAtwtn/GUP3zZkuhlLk6?=
- =?us-ascii?Q?H1+5exGqyMqDekhDjNDs+myqDww7I7UcynfWURHadJ5U0z8zSvBwk9l0w6kT?=
- =?us-ascii?Q?aJRCONvnQy+JI7pkMJyxKxGOobmkLqu91sghfC5XxsNv884kag2v8Ny2uq6x?=
- =?us-ascii?Q?JaHchXXU420rtv6yhBFIatGT8/wTZ8Qbvwc9PdW7UppeDKshdFiRIm9zQ4NM?=
- =?us-ascii?Q?g75o5Fk3HGfkeDZLWk8jkZIi2jK0Rl9D+bXKuobwz8zP/GakyjeCIsFlBTc9?=
- =?us-ascii?Q?xVLU27nNknSZH1YDmtueT5y2wQG6hR0H2twn2dluGkPVgsJ555cMnTZ9KjkX?=
- =?us-ascii?Q?6oTQwYfDZ49eH2RJ7253ZarJcdai08CjldK6P0fYutuWeXSgb8qVAZMzhTMj?=
- =?us-ascii?Q?twTvMzfj0vbnEv9Y0peI6+maRSkvepMtxTR7Hs6KT+UfH/IZjc1SMaJemYoL?=
- =?us-ascii?Q?KllH6pskdvBXxCnVRFlE/gnLvjGHLCANmQzwfDGPFymWNV3eKwJngaW9ofyj?=
- =?us-ascii?Q?UL1gWvJYNgz7v1uuLSnTK1oAUP3dLJv9jlDHLjt8XdJS76E6k0w/hJFDNVM4?=
- =?us-ascii?Q?0HeUaUpooBePMfAGc/um+/sE+cXAGEcc6/o397LkrV2Ns43UzuAK5V/8ZA94?=
- =?us-ascii?Q?69PbmxPbsRWvOCuMjJcXTc0WXFLSvr/+LrEUKW6z/rfwa8vyI3w1vo6lchDy?=
- =?us-ascii?Q?Vse+TkKL35KRZZ4wZnc9Ih2C4qTCjNYRobF7HrsAJoNTLdaHB4fqYtsI66s/?=
- =?us-ascii?Q?FiZzmDLMmiAuWZBDLZaAzBZn1fk9oHn5H1tLcu7CdRwUiUBcvr8CFx/vtPaS?=
- =?us-ascii?Q?E4g303SochlVN9upmvhslN3LGuLI5AHrmqnEtXD6PfGCkJqN3C3e3XyXaU/R?=
- =?us-ascii?Q?y3LsVWuFRS+fZOhxb/TCSeUW8cM38906Pd+d/BP+jKAbdvaLSVUgHPSM4Xni?=
- =?us-ascii?Q?osy3iY+EdQgg4oYQ7JT+e5zi0ceG5BtfDwssFas6mrqkXD2D8uIqX5c/DePA?=
- =?us-ascii?Q?uzKYWx0TIsC75glu16WBu5Rt67speR2Om6CnwtTGSI2TFB13axdVnswn6h83?=
- =?us-ascii?Q?0S1Pgr9htgHA4JOrxugbRxpmG+ozay6DI4sxs1dUbURQXVIQprEIOe7dsZjs?=
- =?us-ascii?Q?O9R0ZNUmVsgPEZSa1nLUek4R5aEaVpe7SCt6fSX/xq7A/ozUp32mLFl7jHbm?=
- =?us-ascii?Q?N/XwCVwX3P0AKy0wMEtZJgxuR1COGV9fFHgrg1j6RL3SeY3Z63g3W9agN+ke?=
- =?us-ascii?Q?QGsXM6fzgRgN2wcmAWeHBopD+Gq64Zo6KCOa1UWut8RP3mblprunYE9WSa9X?=
- =?us-ascii?Q?8i/U0Sh46Mg591/6OQrKK0secC/g1Fk/KUGDLvkuq+t/YDVemssMrdLbuEMb?=
- =?us-ascii?Q?ez1pJ1LAqU5cNSBPjv2e+gbHeBi21JPrdjrFpvyCQ0sGsVwqGKBQ1dMhKfCs?=
- =?us-ascii?Q?PEGcYsuf50UlqhWOYbZpgoozQm+1gvDgM/1W4pLw+wzKrORcjBAh8qvbcswG?=
- =?us-ascii?Q?lGda8KOyzgVOrRBrr0+IbCsiSv9Y0zYufPu3HR1aaDT2pYfM5dkOB0Zk2odZ?=
- =?us-ascii?Q?md+/o02M7epPtouBLk0toMx/qU1oHGPjOGryNRZIMu0dDS7/59gK6wWiW2AE?=
- =?us-ascii?Q?NEJ2MQ5YPwFBu7wuzxHsNqYeUBrBMHw=3D?=
-X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a94a2ceb-833a-4bc5-66bc-08df603317aa
-X-MS-Exchange-CrossTenant-AuthSource: DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?7xUVaGEGFULT1ykjfCTo39lJhci+CJ4fgyJ3rHl1NK3Nu8EbtGxpMQSuqa67?=
+ =?us-ascii?Q?i74cOF1NTL8lSQTY4WU6BpwPfLFszpvXrR7F/qNcHrokL58YIR2HR4jbqrB9?=
+ =?us-ascii?Q?3KYoQFkwHwM9D8eSjks1tX49Kz2pD+eKH0bmiSbcbqvGtlzHN2WmRsYesrs7?=
+ =?us-ascii?Q?m/Wxce9/18RpBnAUrsaVAbrLd2kNVSISesiDMZS286au3YcAvqanIqCL3+CT?=
+ =?us-ascii?Q?yMSLmkYYl4I1mcwxzGdCqryGOYitVi+HKCvvFfCA1+4MriX5Zz86H0PlsBp1?=
+ =?us-ascii?Q?6pxZZSPPsJnhhvEms0vW0RjMUuLPR7BoiXmSAtuVPYbh+DQMDa4YLlW4S3ft?=
+ =?us-ascii?Q?iNKoR7TgQfvLHcvzDCKWaA419eRAPv0ZsBrv3GZ34x807ltWKmjjopw91hnD?=
+ =?us-ascii?Q?hQ/6ubnwf+vsKCDMGa+HZIIw859XCG3R+ihuUiT2qLLj6mjGsXgOp+17bR27?=
+ =?us-ascii?Q?vZd9JryLOkr6f96+M6BAsPMwvICeK184EW5n//0HPmpuiJ1NL1sjfh201ayz?=
+ =?us-ascii?Q?48Zo4cfy8dFl6/20ea71g3hAdv2TQQ+ESps/6YYfLCcJlKi+bzf4ynDisru6?=
+ =?us-ascii?Q?MJt2HG44ppuQpOaUWw2oN67SWwKkhSfGA6tjnsgmNMQZ5CAgvvJezVFUViXd?=
+ =?us-ascii?Q?/aTsvzyFF+gK1lmAx++9YwpymPciE5WCXWLJSvbPHSNnkAosh+VX305+0CZk?=
+ =?us-ascii?Q?IfT6JjkU+0Of17kUD4nDmXitDfHK93pY+R5kAAzrRJs6DX5v39Bt5ytW8yCG?=
+ =?us-ascii?Q?C+d2Uo529Nr3tqJNPAFxt87JEPcofqMCAKzoGUJRLHkQgd9SBNoKfKj26QaQ?=
+ =?us-ascii?Q?dkhLUwUNUVGgkpMy5G2NBQ0KJIrutMIWOOnldNt91VtxJ3NcS6pdboFaLHIN?=
+ =?us-ascii?Q?SYJ7i93ugTP7qzgLqjJkqvnOMZoTCKdnucZbKC+i8jUhPexzqLcRwDuY5CP1?=
+ =?us-ascii?Q?w0KzyN52dcWfmIbbWOrRt76dyWfZ+D8ysaxTqhYbFWzVjeFEmBmA93o+jwwm?=
+ =?us-ascii?Q?huCL8HaTSVpUV35g6i3LLibdWSkbbfY3PkDKomek5o8m2XCPAxgpgLlNStiK?=
+ =?us-ascii?Q?AUSseDyO5TMOqsay495UqM5I9iQB8UDOaK3cAgrF72fu6OY6P2BgKXOZDIWo?=
+ =?us-ascii?Q?B6X3uKjXyJG7VfscxInbnu1inVDlU55MYhMvb8nqVwjGyoBk4oyroeXq/mul?=
+ =?us-ascii?Q?p87BBoDrKETVcnVPsN26A5aUYfFXxBj7nAlkCuBHI+Ur1GziBtTHCZhTgq+2?=
+ =?us-ascii?Q?BpGmk6HDtV2PNUF8iDH4EeyHXvXOUexu3ELklWXxum+99PakPv9UPGkAGlQd?=
+ =?us-ascii?Q?XHFffoe1WdoNq/1T03QOnKQKiMMevq0HOpoSWe7e8O/Fd+WHYaSqf8ifAnap?=
+ =?us-ascii?Q?MaQN3FtCZOwVJWbfolEEzCQeJxSwAXQekJslN38y8nZNSZpuvn+/+LhXwUsZ?=
+ =?us-ascii?Q?OXLsgi+lsdFtYGek/7XjQ3YEnWH0JfSkCGiKgrNS25jED7ha7427KLmRC9fV?=
+ =?us-ascii?Q?zRAykCSak2FJGh8P21q9AgQhixCF5jIpUk8qal47xN/eNDEYn/MpTtL67frD?=
+ =?us-ascii?Q?OtOilz+g7f7X+lBIWVxe86DNbBSX4a7jmCAMCLAY5RQJE8M/7AGa37zwX6sQ?=
+ =?us-ascii?Q?QQBFGP0Sj6NmMuBafVaCy8wG/kLtBgTHnBLZvq33um7z83Sz/wGFQHvVb+X9?=
+ =?us-ascii?Q?yeeaAyg/kQbmdeIuLIQ/mDDnx36H6mFk0F3Ce5hqs8VBfJpleQq7yQrhKykM?=
+ =?us-ascii?Q?bftQ1Bzp4kESL4eN2PEDHCUVMgfSsdJ30QucLFo7idx8RBf1TEKW?=
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: bb69701a-f6da-49da-2384-08df604cbad0
+X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 13:54:26.9974
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 16:57:57.8868
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: yOMW4Bv+pHqOYRIT7iRLx6mHU2nMrjSXMOr96ghrZFHe3LWyo0NBkwFS7CC2mmvbE30JCQ6AwsEyeUDnXEI/m7IxDMYSu0qZ/98Ws/rINW4=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR10MB3290
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8M0D+ZxltpKRBZc11OeC6aoml0OWTTtCiEFTn9NQSTmiWuy/0YeYz0+rLlHKiyca3UnoPLRXtrkKGs0iFtBDdSzyvH431PeVdGOvHnkgPPNTT3c5qrwc5hvQ7GEVBYlo
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYRPR01MB12619
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Tue, 22 Dec 2026 13:54:40 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25461
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Tue, 22 Dec 2026 16:58:07 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25462
 
-This is in preparation for moving wic to the host as os.path does
-not check the native rootfs and therefore the following error occurs:
+Dear all,
 
-| INFO: Creating image(s)...
-|
-| ERROR: Could not find script /usr/bin/sign_secure_image.sh
-ERROR: Task (/work/build/../../repo/recipes-core/images/cip-core-image-secu=
-rity.bb:do_image_wic) failed with exit code '1'
-NOTE: Tasks Summary: Attempted 370 tasks of which 312 didn't need to be rer=
-un and 1 failed.
+This series backports the conversion of the RZ/G2L CRU driver to
+v4l2_fill_pixfmt_aligned() to linux-6.1.y-cip, along with the related
+v4l2-common updates.
 
-`exec_cmd` was used to allow compatibility with Isar < 1.2 and the new
-bitbake 2.8 version.
+Kind regards,
+Tommaso
 
-Signed-off-by: Quirin Gylstorff <quirin.gylstorff@siemens.com>
----
+Daniel Scally (1):
+  media: platform: rzg2l-cru: Use v4l2_fill_pixfmt()
 
-Changes since v1:
- - use exec_native_cmd instead of exec_cmd to check for the sign_script in =
-the native sysroot
-   this has currently no impact on as exec_cmd also checks the
-   native_sysroot but it is more explicit and future proof to use exec_nati=
-ve_cmd
- - drop whitespace at end of file
+Jonas Karlman (1):
+  media: v4l2-common: Add helpers to calculate bytesperline and
+    sizeimage
 
- .../wic/plugins/source/efibootguard-boot.py   | 29 +++++++++++--------
- .../wic/plugins/source/efibootguard-efi.py    | 21 +++++++++-----
- 2 files changed, 30 insertions(+), 20 deletions(-)
+Nicolas Dufresne (1):
+  media: v4l2-common: Add support for fractional bpp
 
-diff --git a/scripts/lib/wic/plugins/source/efibootguard-boot.py b/scripts/=
-lib/wic/plugins/source/efibootguard-boot.py
-index ca97d7d7..bc11b378 100644
---- a/scripts/lib/wic/plugins/source/efibootguard-boot.py
-+++ b/scripts/lib/wic/plugins/source/efibootguard-boot.py
-@@ -37,7 +37,7 @@ import logging
- msger =3D logging.getLogger('wic')
-=20
- from wic.pluginbase import SourcePlugin
--from wic.misc import exec_cmd, get_bitbake_var, BOOTDD_EXTRA_SPACE
-+from wic.misc import exec_cmd, exec_native_cmd, get_bitbake_var, BOOTDD_EX=
-TRA_SPACE
-=20
- class EfibootguardBootPlugin(SourcePlugin):
-     """
-@@ -104,7 +104,8 @@ class EfibootguardBootPlugin(SourcePlugin):
-                                                           kernel_image,
-                                                           initrd_image,
-                                                           dtb_files,
--                                                          source_params)
-+                                                          source_params,
-+                                                          native_sysroot)
-             boot_files.append(boot_image)
-         else:
-             if dtb_files:
-@@ -136,7 +137,7 @@ class EfibootguardBootPlugin(SourcePlugin):
-                 source_params.get("revision", 1),
-                 wdog_timeout
-             )
--        exec_cmd(config_cmd, True)
-+        exec_native_cmd(config_cmd, native_sysroot)
-         os.chdir(cwd)
-=20
-         boot_files =3D list(filter(None, boot_files))
-@@ -216,7 +217,7 @@ class EfibootguardBootPlugin(SourcePlugin):
-     @classmethod
-     def _create_unified_kernel_image(cls, rootfs_dir, cr_workdir, cmdline,
-                                      deploy_dir, kernel_image, initrd_imag=
-e,
--                                     dtb_files, source_params):
-+                                     dtb_files, source_params, native_sysr=
-oot):
-         efiarch =3D get_bitbake_var("EFI_ARCH")
-         if not efiarch:
-             msger.error("Bitbake variable 'EFI_ARCH' not set, exiting\n")
-@@ -249,23 +250,27 @@ class EfibootguardBootPlugin(SourcePlugin):
-                 cmd +=3D ' -d {deploy_dir}/{dtb_file}'.format(
-                     deploy_dir=3Ddeploy_dir,
-                     dtb_file=3Dos.path.basename(dtb))
--        exec_cmd(cmd, as_shell=3DTrue)
-+        exec_native_cmd(cmd, native_sysroot)
-=20
--        cls._sign_file(signee=3Duefi_kernel_file, source_params=3Dsource_p=
-arams)
-+        cls._sign_file(signee=3Duefi_kernel_file, source_params=3Dsource_p=
-arams,
-+                       native_sysroot=3Dnative_sysroot)
-=20
-         return uefi_kernel_name
-=20
-     @classmethod
--    def _sign_file(cls, signee, source_params):
-+    def _sign_file(cls, signee, source_params, native_sysroot):
-         sign_script =3D source_params.get("signwith")
--        if sign_script and os.path.exists(sign_script):
-+        if sign_script:
-+            try:
-+                check_for_sign_script_cmd =3D f"test -f {sign_script}"
-+                exec_cmd(check_for_sign_script_cmd, as_shell=3DTrue)
-+            except WicError:
-+                msger.error("Could not find script %s", sign_script)
-+                exit(1)
-             msger.info("sign with script %s", sign_script)
-             orig_signee =3D signee + ".unsigned"
-             os.rename(signee, orig_signee)
-             sign_cmd =3D "{sign_script} {orig_signee} {signee}"\
-                 .format(sign_script=3Dsign_script, orig_signee=3Dorig_sign=
-ee,
-                         signee=3Dsignee)
--            exec_cmd(sign_cmd)
--        elif sign_script and not os.path.exists(sign_script):
--            msger.error("Could not find script %s", sign_script)
--            exit(1)
-+            exec_native_cmd(sign_cmd, native_sysroot)
-diff --git a/scripts/lib/wic/plugins/source/efibootguard-efi.py b/scripts/l=
-ib/wic/plugins/source/efibootguard-efi.py
-index f84c61a7..f62a82e9 100644
---- a/scripts/lib/wic/plugins/source/efibootguard-efi.py
-+++ b/scripts/lib/wic/plugins/source/efibootguard-efi.py
-@@ -38,7 +38,7 @@ msger =3D logging.getLogger('wic')
-=20
- from wic import WicError
- from wic.pluginbase import SourcePlugin
--from wic.misc import exec_cmd, get_bitbake_var, BOOTDD_EXTRA_SPACE
-+from wic.misc import exec_cmd, exec_native_cmd, get_bitbake_var, BOOTDD_EX=
-TRA_SPACE
-=20
- class EfibootguardEFIPlugin(SourcePlugin):
-     """
-@@ -137,7 +137,8 @@ class EfibootguardEFIPlugin(SourcePlugin):
-         signed_bootloader =3D cls._sign_file(name,
-                                            bootloader,
-                                            cr_workdir,
--                                           source_params)
-+                                           source_params,
-+                                           native_sysroot)
-         cp_cmd =3D "cp %s/%s %s/EFI/BOOT/%s" % (cr_workdir,
-                                               signed_bootloader,
-                                               part_rootfs_dir,
-@@ -166,19 +167,23 @@ class EfibootguardEFIPlugin(SourcePlugin):
-=20
-=20
-     @classmethod
--    def _sign_file(cls, name, signee, cr_workdir, source_params):
-+    def _sign_file(cls, name, signee, cr_workdir, source_params,
-+                   native_sysroot):
-         sign_script =3D source_params.get("signwith")
--        if sign_script and os.path.exists(sign_script):
-+        if sign_script:
-+            try:
-+                check_for_sign_script_cmd =3D f"test -f {sign_script}"
-+                exec_cmd(check_for_sign_script_cmd, as_shell=3DTrue)
-+            except WicError:
-+                msger.error("Could not find script %s", sign_script)
-+                exit(1)
-             work_name =3D name.replace(".efi", ".signed.efi")
-             sign_cmd =3D "{sign_script} {signee} \
-             {cr_workdir}/{work_name}".format(sign_script=3Dsign_script,
-                                              signee=3Dsignee,
-                                              cr_workdir=3Dcr_workdir,
-                                              work_name=3Dwork_name)
--            exec_cmd(sign_cmd)
--        elif sign_script and not os.path.exists(sign_script):
--            msger.error("Could not find script %s", sign_script)
--            exit(1)
-+            exec_native_cmd(sign_cmd, native_sysroot)
-         else:
-             # if we do nothing copy the signee to the work directory
-             work_name =3D name
+Sven P=C3=BCschel (1):
+  media: v4l2-common: add v4l2_fill_pixfmt_mp_aligned helper
+
+Tommaso Merciai (6):
+  media: rzg2l-cru: Align bytesperline to hardware DMA stride
+    requirement
+  media: v4l2-common: Convert v4l2_fill_pixfmt_mp() to static inline
+    wrapper
+  media: v4l2-common: Add v4l2_fill_pixfmt_aligned() helper
+  media: v4l2-common: Add kernel-doc for v4l2_fill_pixfmt_mp_aligned()
+  media: rzg2l-cru: Use v4l2_fill_pixfmt_aligned() for stride alignment
+  media: rzg2l-cru: Replace has_stride with stride_align field
+
+ .../platform/renesas/rzg2l-cru/rzg2l-core.c   |   3 +-
+ .../platform/renesas/rzg2l-cru/rzg2l-cru.h    |   4 +-
+ .../platform/renesas/rzg2l-cru/rzg2l-ip.c     |   5 -
+ .../platform/renesas/rzg2l-cru/rzg2l-video.c  |  16 +-
+ drivers/media/v4l2-core/v4l2-common.c         | 254 ++++++++++--------
+ include/media/v4l2-common.h                   |  79 +++++-
+ 6 files changed, 222 insertions(+), 139 deletions(-)
+
 --=20
-2.56.1
+2.54.0
 
