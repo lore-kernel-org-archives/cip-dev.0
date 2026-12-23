@@ -1,42 +1,40 @@
-Received: from AM0PR02CU008.outbound.protection.outlook.com (AM0PR02CU008.outbound.protection.outlook.com [52.101.72.27])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.9750.1798030322420957812
+Received: from DUZPR83CU001.outbound.protection.outlook.com (DUZPR83CU001.outbound.protection.outlook.com [52.101.66.57])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.15168.1798047110363447199
  for <cip-dev@lists.cip-project.org>;
- Wed, 23 Dec 2026 04:52:02 -0800
+ Wed, 23 Dec 2026 09:31:50 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@siemens.com header.s=selector2 header.b=f0N93/IE;
- spf=pass (domain: siemens.com, ip: 52.101.72.27, mailfrom: jan.kiszka@siemens.com)
+ dkim=pass header.i=@siemens.com header.s=selector2 header.b=b3ESHHVF;
+ spf=pass (domain: siemens.com, ip: 52.101.66.57, mailfrom: jan.kiszka@siemens.com)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MDsK9U0pd6OGdCoCFXiv8cl/2mTBWND8RDohZ6fw/B1G4PDv94HOBLU5P3RhRXK+0ilDH5R6rNOuZjW5TdrspL1rKvbPSWd+CoeVvjJD9p7X+aBWSqv6tCXEW+TI7T1fqIfEA3N9Hh59S/f29WoS54b8pA9KC6v2OEBvAIQSvDa52M6GE7FmlUm+jwKr/7M2UOTxxF+2jao6q/k/9WGkGE1is1L6xpW8wjGXICSuqOT3jU2Ethg857Cufuv3dnOxdMJxPNQ2NK3v7IFVrn/U1sKEb8rx7zW680E3SK2m+fXTteEOMMRiY/0j3bCDgnHlsLH2SOJqRqpkuT5cfCHsxA==
+ b=WLqidFDS1hrKqfOoKfeSjOoAxAwzYYQ7vdG7m9rN40BlYE548WuyiVT1k7QGy+SvTaDSej/SMKbnOj4Oea2afi0DJcRpA58JhAOEsm8Lvuk/9BPD3eFr1LAk3T6N9ffaIJEwsNgj7mUJvLX3HAZAwQjuVHg4fNz9z31c7mHToOZx+zgG9KJFR8YNcTggcaZEDQssJ/Np+j5nCMbXbQXAQbEn14hD/IGIKH+9/YVWhtKQMUactcRIqN4374Bu0lcXZLY6YG3ayyk9RgsOGpbipUbNyfiTA4fDKbCwqv1KXQhtJztYg4Ru/YnpniUeqSW0fk4RqYa1qtqSn5ah95470Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RxbPM0m8Eie1kED7X6Yg27iiwOI+h6BIG07Q3haekuA=;
- b=it0eFhptAYSiD4vqfaOCB1yOk5fvq/Uank66kcftsqsB5AOf5AZG88jjFQtY2qxkfNSbE9XC2a77DTdNES35iG/dXnF9EF+WJb+f0/TfHQ8zVuH4xV57QOEEguEeOZwN3pYhRlItduTb/0lvtMCsXDL4ImAPibXUvv5z3MFZHDrlX9YNP2qtHBtz0tTamOF5CRDwZaqvG/tOhrjEmEkFppkm1KPiu83hzoC5sNLFxZt5qK92fxQr0ZGo3wQZYa2Kxq9fRqv0zrvEFJkjy67f0A+G9vGWTJEY+QStr8u3LStwQpnJAJ2JScb7iQ9N962brLGDbepbfsb1t4dIHb0SJg==
+ bh=viv3VfQTbewbtthVCQMxKylmGgX1+PDIrwmce3EtkbI=;
+ b=MDw+iCY+gg947Jwtd/y7LMm277VWM9RqUnz9g4O4kWUbzXdpYn9RKgwdG2pmHefM33WRaMOslmmFFYqIBjV862Q7gCghAtHc6zI8nwv7brSClMNzn8qwhACMjXlaYT0M/ijz1Ruosn2pAobsWoC6E6KUCcy2VhMCR7TNzAjqhdVTIXdYcf7VOzHl2/WsX94UPks6dkTNg5/2F5BVbSlc/mK6egbsTPALyV6TgnofUvAPr/nxlLdxw8eZne/mwUzf8ctuV6agsH8/EOlYP9Ipc3gMYqJyelWc/IqecmlGlShdcHjggkDvhxa0Lw4Llb+KlyL2IySaCNZQO2WEdx9QTg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
  dkim=pass header.d=siemens.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RxbPM0m8Eie1kED7X6Yg27iiwOI+h6BIG07Q3haekuA=;
- b=f0N93/IExMpKa55jJMBaJybL+zvcNBpZvC3EgSdDfcUSTfOhDU2B/65ZltMyE/Tr0+rNVNs3DuHswAzHCX/OT6mbpJqj8e7xh17dN8y50EQYi1dqpGyvwJGGxKqg0qXsfCAek3fAB070YjzZrTSwJN8H257vB4CqBuhljFZdo+8Gtl1H5kgC+me00Ske7vsaEPfpSPOlmR4wlOhOIls6zrRLDkE+fnr5/MeN4XP50CiEPAxknF42YzwWp8yCod7j7V/PAi2nBzU6tVk9/SV1HC0TXyPVRa+6J9WONjGdsV0FSRkPsAMeYn0MTIgpkW0ft1wNi8/MKXXAJnaphyQq3w==
+ bh=viv3VfQTbewbtthVCQMxKylmGgX1+PDIrwmce3EtkbI=;
+ b=b3ESHHVF12Bimbniddh4lVobMYv/YDx7jPBpMFZl9BBkIKULOy3XiND14V74yQQZKkuiXbF++Vf0o5tsh6fgb8H0wmFixp3r+3Wz/RyBl5FilJaHajxRwYewwRwimVEh58OPontWeD4ZDwHHgxSZqq0rkz3yN36osmPhg0C3e9/d3Mzm4CDJjJdzZriKlmVVtvl+Xb+yG4HyWtp1f0wOTDGfKozFiWFLTGs1vIQ0rE0Iq2AjB1IWzxOiQdIn+VDoh9qRuodQH57gnGyeHptIHpYfqBrIkZ4QSqaXofXw5hdZ/25gCqFJQ4PE5QnwDS2eROE8bVV7kzJvz0V+/pbW4A==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=siemens.com;
 Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:785::10) by PAVPR10MB7490.EURPRD10.PROD.OUTLOOK.COM with HTTP
- via P2P; Wed, 23 Dec 2026 12:51:58 +0000
+ (2603:10a6:20b:785::10) by DU0PR10MB6275.EURPRD10.PROD.OUTLOOK.COM with HTTP
+ via P2P; Wed, 23 Dec 2026 17:31:46 +0000
 Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::fbce:789a:27cf:d1e]) by AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::fbce:789a:27cf:d1e%5]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
- 12:51:58 +0000
-Message-ID: <308bc585-a1f1-4c69-95cc-5b289ab77539@siemens.com>
-Date: Wed, 23 Dec 2026 13:51:57 +0100
+ 17:31:46 +0000
+Message-ID: <76cdcac3-9b22-498e-82fb-dd4dd7fc30cf@siemens.com>
+Date: Wed, 23 Dec 2026 18:31:45 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [isar-cip-core][PATCH v3] initramfs-crypt-hook: emit TPM DA
- lockout metric
-To: Sercan Sari <sari.sercan@siemens.com>, cip-dev@lists.cip-project.org
-References: <20261223073309.3266720-1-sari.sercan@siemens.com>
 From: Jan Kiszka <jan.kiszka@siemens.com>
+Subject: [ANNOUNCE] isar-cip-core v1.14
+To: cip-dev <cip-dev@lists.cip-project.org>
 Content-Language: en-US
 Autocrypt: addr=jan.kiszka@siemens.com; keydata=
  xsFNBGZY+hkBEACkdtFD81AUVtTVX+UEiUFs7ZQPQsdFpzVmr6R3D059f+lzr4Mlg6KKAcNZ
@@ -81,194 +79,157 @@ Autocrypt: addr=jan.kiszka@siemens.com; keydata=
  qH4kDzsqKX8zzTzfAWFxrkXA/kFpR3JsMzNmvextkN2kOLCCHkym0zz5Y3vxaYtbXG2wTrqJ
  8WpkWIE8STUhQa9AkezgucXN7r6uSrzW8IQXxBInZwFIyBgM0f/fzyNqzThFT15QMrYUqhhW
  ZffO4PeNJOUYfXdH13A6rbU0y6xE7Okuoa01EqNi9yqyLA8gPgg/DhOpGtK8KokCsdYsTbk=
-In-Reply-To: <20261223073309.3266720-1-sari.sercan@siemens.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR2P281CA0151.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:98::14) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+X-ClientProxiedBy: BE1P281CA0156.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:b10:67::9) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  (2603:10a6:20b:785::10)
 Return-Path: jan.kiszka@siemens.com
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|PAVPR10MB7490:EE_
+X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|DU0PR10MB6275:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: e634c0bf-bc6a-41a9-ae22-8175d91a2296
-request-id: 2e3676e3-10b9-4864-433d-08df60f387fe
-X-MS-Office365-Filtering-Correlation-Id: 2e3676e3-10b9-4864-433d-08df60f387fe
+client-request-id: 0d194528-7fad-4518-aafe-0ff03fc658b5
+request-id: 65991bad-cf03-4c03-a441-08df611a9e4f
+X-MS-Office365-Filtering-Correlation-Id: 65991bad-cf03-4c03-a441-08df611a9e4f
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|56012099006|11063799006|6133799003|261009223027099003|18002099003|55112099003|22082099003|261028144727099003|261102123227099003|261022105027099003|261021123027099003|261021121427099003|261022113327099003|261022075727099003|261026121527099003|261021135927099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: JncwOuRmzp4bmI/tkFGsq2JHVun7K6dhuGswfXGAyfyPQkujMSVVD2bFCjAxEEWg6i6v6sAHYuTcvljpdxFCvW+4jhNqDIDvMKskZo5d3KShJanB7kul+jS1ZJI1xdIRHtTZ6FQNUaS35D3mZVsOyD+Xun+7J3Ik8unUXmyr3RddzrjsbgFMczKeF1ennau/49MHFr4vfAQcv7fVoNf0eKmt94jbC3de3FSTk0+JRjUqPzo1Vt6vqD/kE3zA+gN9unW+Np1Xj8fwAqGiI1jfW1BP0IwEr825dLDh970uetVDwktiMh7AzgEneUttc33w40QuGzomVIugFtn9gRgnCpOuyX0Hg7XD6//9/qrQwyBdwVXBiDcFtx2lLL7XaOsqspwIFK4ohEKrlhfmsIcmlaCDueLT+kKGqsWezx4OjblmPwOTxeVnDcb4Xy0QD5cGW/8bNJ4ofCE7DPHMOemwRkDlFzua+oQJQVvOcVTtkYOdAk3uRsZMG/+zAnUDD7/o1STqkUh7pPPRb0XxhjsYjA8M4K1Kt0czBCqG0faG3wmZS+lcLcaGmocWr4dO/ST4ZiTkdyvSAsHHCucDd502G5gi8gOG3wXBQC7s3DbhE0QULR/Z1hgHACL6TEWtg1yo/VBCRunI+lalXXIEksknoVA61GDGLemHObJfj0s5oKk=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(56012099006)(11063799006)(6133799003)(261009223027099003)(18002099003)(55112099003)(22082099003)(261028144727099003)(261102123227099003)(261022105027099003)(261021123027099003)(261021121427099003)(261022113327099003)(261022075727099003)(261026121527099003)(261021135927099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|56012099006|11063799006|5023799004|6133799003|55112099003|18002099003|261026140227099003|261021123027099003|261021121427099003|261026130827099003|261021133027099003|261026135527099003|261102123227099003|261021135927099003|261026121527099003|261009223027099003|261022075727099003|261021130227099003|261022105027099003|261022115727099003|261022113327099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: uv0TkZOTkpD+OgBGPmwjxiuqj7JKBxPA4qOsvqmPvg24XqMptmmIlaTXMb5uGrWYYmxv6Tod2Qx6Nj/7+3z4SBDASBVBEqjdk+li9nMHsQ7SxEdnNzyELaAe5qb1SyxivmARLN8XrQKjqiNFWd0C0iCs0rbFm1v+4AM5l+DbJJ79hK6lGQBlTFxbW53p8TTA2yEeX4ecIuXdw2NyiKkxDLibxaFEjwIxuqoEe0tj8GXd8S47F6qdJT47Ecv2mbJZmTfMNK81YYoHrr6YolSUmA7zJrazyd84G3wMfwEP6Pt1FR59FScBeeoF1beVq8oNKhVaRZRajJTN7Pp/Ne/e64Nhu8UHMfx8TYZFWQct/Ed5OFdvZwV8oaiC3O6tw7ceQCV8dIEII+I98Wa13OiqzlzcV19adrL1/gSagpjdJSPeqHHZ2XSNgS5nPLwz+mSYQOHOpO9TaOboCJt1pY6xKVcQ4fOdPjflAFnPmAJmFli8pCtWJMiP6X3TVpMZ1FiG/WDiO5E4df1cKCM+gMuI8YV8no84QoBHxL7WpvoL7140S75McuD4w5qGsxtqT+Vcj7WG9n4vryhEMH8zi4rdX6HXLmnE57DFK/8IJcwPckwulccBHu8D3ZQwG142TqAY
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(5023799004)(6133799003)(55112099003)(18002099003)(261026140227099003)(261021123027099003)(261021121427099003)(261026130827099003)(261021133027099003)(261026135527099003)(261102123227099003)(261021135927099003)(261026121527099003)(261009223027099003)(261022075727099003)(261021130227099003)(261022105027099003)(261022115727099003)(261022113327099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?MzVTN1VGY3hhakV1Q0lBL2xNYWp1RDdmYjZyWUFBcmFWWnBjTnYrU1piTHVt?=
- =?utf-8?B?MFhmWXU2aFczTkZYUExrSm9TemhrU3FRTCtObWxwNVZHNmRpZkxVZUFMZWx6?=
- =?utf-8?B?Zm1SSWhaYi9SZE9kdXhsK0ZXN0lKUnJiRXR2L2JGR1A2Njk5dDFGUU81dzRL?=
- =?utf-8?B?NXNuM3NGQ0UvZ0MvcmVnd1RrNWZJSEMwWmZQTXJkWDJpVW9JcFZXWStHTjBw?=
- =?utf-8?B?UWRyNW8xbG1JYW9xRnA0a2UyM1lMbFFOcWZ1eTRHSG1vRXdFYmkvRmJoeDBS?=
- =?utf-8?B?TkNQNkpaRmZtRWNDUlF0c05QNHJqbm5FV053WkplNFl5QTNqZkdHSy80ODF6?=
- =?utf-8?B?Q0NqMU5OVEQxd3JmZEJ0ekJ2djlNTGQ2SXRJa0wxYVVVVWlHUnRLYTJsUmUv?=
- =?utf-8?B?YjNKNVZ1Zlg0cHdDZm05U0dXMWdmT1lGc3lYODNjZUtLcWlWVlNjNHFUTGha?=
- =?utf-8?B?YTZ1OFNZYnVGZHV6bnd4NERNSmRqVkRzUUpzV3BoMHptY2ZkYUpsTjIzRVJl?=
- =?utf-8?B?cmN3VHlIR0F5QlZkSXNPcEZMdHJVN0dMdm1ETmM3QUNDQVpYamhOcVVMZTB0?=
- =?utf-8?B?SjdvNDVlVmxFS2p4UVBhY016Q3VSNitjTjJLRU9SN1V5OG4xNi9FYzdOTGt4?=
- =?utf-8?B?UnJRVEM0Qk53eGFwSGlETk5VSEo2Y2ZFdGppc3EzZkROSUg0cGRoTS9YMisx?=
- =?utf-8?B?bUh4dXArNHlML25KZ3ZWSngrR084YmJSSTFlOVJkeUh6bUNTdEpUQ3ViRE9r?=
- =?utf-8?B?ZFVOWXNuNmhYSGVzRlZMWitkUjQ0TVV6ZWhzQUpGNDR4NkwxbXlrMUhUMUFF?=
- =?utf-8?B?bjBSZklUZHExTnVPSWJYK3ZtRXNINVgvMG1YVENHRENBdi9OWS9nQW5GV2ly?=
- =?utf-8?B?Lzd1b1FIVW1hWm1VdkdFcEYyK3pHMm0zZlB6d3lYZHp1T1dXdnMwdGNraXJy?=
- =?utf-8?B?SmU1ODRaVDM4Wjk0UnlHc210VTdNMnVmMXJBbkY1TkFkcVVJM0JDSVRDb1Ja?=
- =?utf-8?B?QzZZbXJGL0tQeXpDTlRHQi8rVkhQVGh2VzFWb2t2QktpRjJNT0NmNTlQNEQz?=
- =?utf-8?B?a0E3TWIvQlZsU2Q2U3JldkRuSDZsYTVEM0pRY0d1Rjhpalhzc0hJUlFFcXky?=
- =?utf-8?B?Ry9oRVRacjdFbDFmKytReUpVTytVRlY1RUErUUlJNVlISFFvcWFnTm5ZazBs?=
- =?utf-8?B?bno3Ni9Qb0ZNT0V1TWNMOG9yeGVvYlVmbUVmY0ErZ1VZbGg0U0IwSjA3OVdx?=
- =?utf-8?B?Q3pPUmI1Yy9JSmtrZ1lqUWJlMDVEQW9VaHRIK3d4bTRZT3JoMlQxbXdPZ0dI?=
- =?utf-8?B?bjF0TjZsTG04NnV5UXdGM1dQbTFpSnNJUERXenUvWkZ3R1hDRmtNMGFzdHVu?=
- =?utf-8?B?SUhxSGJiWjNhWXp0TC9GKzV2V2pHenNmRE5wbEcwUW5YT0tmMmZCSDFJZk13?=
- =?utf-8?B?Q0hKVzNScVZhR3FYdkMvWDBjUjlSc2ovYW1KeDR3OFd2bXhRYzBKem83Y0Ev?=
- =?utf-8?B?NmtvWFJFOXpCSks0UHF4a3E0NEQ1MVZTbUJqYXNEZS92ajgwRXltSFB0Ujlr?=
- =?utf-8?B?aUdBRVRINUtLdVZnM0lmMDNQK29tOHc4cG9JQVF5eGQ4ZGg1dlFnNTFOK3dT?=
- =?utf-8?B?eExQRnVKNHR4eDM0aHdMNWVzeHV6U3VJOHNheGg4alh1QjhTOGJiVVgwd3Bk?=
- =?utf-8?B?cjgzUHE3bCsxS2JnMitRQWVMNTFMQ3kyZnVxMjdOYXlzb0ZnQ1N6WGFQTnlj?=
- =?utf-8?B?RUVRbkVlNUt6TGlYSmNiR2diRGdvQ1o0ZnN6b2drdEwrZCtPQ2Z3bHlzNysy?=
- =?utf-8?B?RWVqUVlrNnY0Sy9RVmYwbUQvRE5qcjNwTm9oRWZuU2JhSzVQUEE4aWVSWW5s?=
- =?utf-8?B?bkRDc1NOTmRlMjBuUVFISnYrSW1QSWtQYitXbXVOcFhVTmhCaUJYQTlvbkJ6?=
- =?utf-8?B?aFlCRUZHd1c3WGcwY255d2p2MGhLV2l0dm5nY2JWTXJ4NytCcHBmV1psMWVt?=
- =?utf-8?B?eERoWEhmbDQwakk5TE1PQkZONnh6OElPSWE5cWZoZTEvQTRrTSsxaC8rL3RL?=
- =?utf-8?B?cERCZEY3em1XeFIxRzI4OC9UVC9jUVo4ZllFZ2tQcUVVUEdZVW03R0dFZndr?=
- =?utf-8?B?UlJoYVdLSitTdWwzMXhkdkhqM2tQK2VUU2x0UzVBbGdLOVBtaEJ6eHdYWkRW?=
- =?utf-8?B?MlRVYTRlZDJCVVJ0RlJqbC9ta3hlVDNGRUxiYk9aOVdlU3VWUkFNUTFvaWxP?=
- =?utf-8?B?dEkwTnlGaklzeHRTcXF5QXFPWVgxSWlUeGVhNFc4UEMvQUVreGhnQW4zdkd4?=
- =?utf-8?B?dS9FbGZSdkx4T1Mvdk9TZXBuUlc2MDB1QXNPWDh5VWVPWFNUUmpRUT09?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?a3JhMWF0aUdVM3RvdG9jRDdvdVVuemdxeW1Ecjh6Rm9nWWFMNHpjNzRKRzkx?=
+ =?utf-8?B?TTZqWHBLdVVXd1cxVG9oZTRpamgwQWx3NG4zV3NoaW5LYU9heENETGkwWGZs?=
+ =?utf-8?B?VkQyeUxMU3hVUHJMRzFRbWRoVEE3NVBCQm1hL0ltdXhuZDF1ejd3dmFOTnAv?=
+ =?utf-8?B?ZlFhamhMWVgxNVBMVzV3cEdRUE8wc05pbkdDanBETXJpWWhiVm9xbTJCdkNZ?=
+ =?utf-8?B?NTh2akl4WFhTOWg4VDdnWVBXQUtVYXBCTFZvRkdiRmQwQ01hR0FKOHNKVWJp?=
+ =?utf-8?B?THhkZFFsVDVnR3Y4dE9tWDBqYmp2SWg4ZXBJRmZUNXRiRVNQaVJHdVZpTFI4?=
+ =?utf-8?B?ZDdHZEhDV1FuZHFTUlNFV2hGTng1N3R4bWRVaWNXVVBQM2Z3U296Qnp1SGhi?=
+ =?utf-8?B?dlJIYTJ4Q2o2bE1Eb1Z4bDRjVGJGWnR4bU16TFAveSt6SldRV2Q0ZjVZOFd5?=
+ =?utf-8?B?a1VPbWEydEVUOXRrRmtCTFVWaHdFQlRldURjOFdJN2MwNkhjdjZjVWNTUmZy?=
+ =?utf-8?B?cEdQUVRkUUxmalM3YWVOQ21qdU9wcWtaVXU3THdLa2ZsM28zM2x1WUU4T0ZK?=
+ =?utf-8?B?WFVZaXIzWXdmY256U3NWM3VJNjJueEdjditQemsvMng4Y1hBSjk4R0lZQm5w?=
+ =?utf-8?B?d05pSGZ2TEIrbVdmREpWMmhXUktZbzA4TXpMMnI0MTY3M3BrYXZTV0RxVnZz?=
+ =?utf-8?B?eG1YY0hCTXArMGFTa090aVV4R0VVY1ZEL0tPRWNTN0x2aTVQNXFUWVgrOGNX?=
+ =?utf-8?B?VTZiTGlzSjZDWEVuN0cyZ1MyS3VuTnMvTlM2bGF5Q2pydW9Ya1Z3SXdOZHlM?=
+ =?utf-8?B?MkJxM010eWtIWFYrN040SGtDTFhYSGZWbEpSdCtucGJTS2pMcTNXbzVnMjJS?=
+ =?utf-8?B?UkgyaVRVaU9uZ3FaTVJoSVhkSEROSXVOYVhLT21MVWpYMzQxUHZaTnpmdFU5?=
+ =?utf-8?B?OHFNVnNGa01uT2EzZENKdzh4ODFuMFIxOXRPMEswOWNRTVYwc3hodFZ5K255?=
+ =?utf-8?B?TTlPRm9RaVVORWdRTmUzaTdoZVNmbzk1dzhFMFh6bWxsNUExZmlMLzFQVk5n?=
+ =?utf-8?B?aDFEM2ZYNWxWbGdiSTg5STlZSWRhYkc2UERoWjRHaU9MQkw3YWwwM2V6SURo?=
+ =?utf-8?B?T2xBdXcwbFFrRGhHWlRTcjJhSW1yRThoU3pDZjgzaTF2cjc1RkVhREY5NTVO?=
+ =?utf-8?B?eGlGQlN1bGJ3dG9rekhDR2x5UzgrMzluRFIyYmhNbDZyNVJIbUcvRjJkcnd4?=
+ =?utf-8?B?dFB0c0pGc1JZS3U1UUJHRlpFbkdWdzhEbTBnNzB3d3YrRXJJRHMrbzRMQU1u?=
+ =?utf-8?B?ZUthN1I1OGJjOWZJNDFHb0FNVTZ0MlZtcDNPckVZUDB6clY0NC9YSnpkK1lu?=
+ =?utf-8?B?Y1lPMmxuU0JUK1k4aEJva3dRYzN1Y0U1UjRCNU1nSmJkN1U5dEQyb1pPUlpr?=
+ =?utf-8?B?VVpDLzNUZklNTHZNS0lLTmc0ZE5MZFI2ckF6VmlJYlJpVFJQMmlWd0hwVWdq?=
+ =?utf-8?B?eXlnem5SeVZvdmtydjJCQTkrZ092cE5qaHFqdCs0dnlSeEhycVdLZ1JURE9H?=
+ =?utf-8?B?VFlCSDliTlEzQlI3YkRnZ2dVNVRhdnVIajhLRXZ1NlRldEtaMTRycHhibURP?=
+ =?utf-8?B?Q1V5SXpQeVpnaXpoSldIYWZtbzkvRU4vbUNseXpoY3MyR09zQkFrZ3dnak44?=
+ =?utf-8?B?STdnWk9uMWFZdTc4dmlLenU4bTZFaWFGM3BwamFtcGpwdHVzbEE5azJyc1Y2?=
+ =?utf-8?B?RTNpRm85R25VMUhrajRkVUloUXRxRXM1emI2TlJNWFJpdkVwVFN1TE9wQkx2?=
+ =?utf-8?B?YXpsenYvaWlhMjR6TndhcE0zd1hFNEpCdmswWVJUVm1Eb2NRaEdvMVpZM2V3?=
+ =?utf-8?B?WTVHamdWZVVSM2xvMU9UUjVaZVNSb05NbkYwSlVWa1l0VFZvNi9MM09xWktB?=
+ =?utf-8?B?Q0NGTmd2MkhHUmZIUGw3dHdmTUVzbmMzdlp1STJlZVNPZWtsdUJIRVhURlhs?=
+ =?utf-8?B?eW5wZll1a3pJZDA4TWlvQ093N0t2UnZkR0ZDNE1xM2c5cS9xbzlFUDhMWU9D?=
+ =?utf-8?B?QWtVc0dzRFVET1VqcnE4YmdHOXM2TWZxM3NHZW9TMVB6SHNETFdhQWlxOTNN?=
+ =?utf-8?B?MWI5Mlp1enBoNGQ3dTZiQUtUa3lLcDQwN3FRVVJEMWl1ZzhMaE9LdldYbjVz?=
+ =?utf-8?B?WStCZ2RiQnRYWFJSVitlVzlDamVvRVFpbUtPMlFDK2ZYemtSU0VSYU8xNWRv?=
+ =?utf-8?B?QkQ2SjBpQkdPeHhhellFbEtUbytvQkh5VTVrSU9zekh5K05qYSt5bHVmL3Bk?=
+ =?utf-8?B?ZGs5NWdKZHJ1eHVFdDQzRTRnU2ZXQXAwOEFFQ2pOYjdXK2pHcWRxQT09?=
 X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2e3676e3-10b9-4864-433d-08df60f387fe
+X-MS-Exchange-CrossTenant-Network-Message-Id: 65991bad-cf03-4c03-a441-08df611a9e4f
 X-MS-Exchange-CrossTenant-AuthSource: AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 12:51:58.5397
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 17:31:46.3966
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pimCU8/IqNgESObQfohZdU1gnZpVs+7mOHgqZij9w8BMuaYhVuGPe7LC93YxCgq+FjsCHMGJby3zXFgBct8wdw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAVPR10MB7490
+X-MS-Exchange-CrossTenant-UserPrincipalName: JyP84ahbziQqUdzuCeWFOGq3EZLXMv1j9oQ0lbSVqpqFwUj9Vh4et+1HZdjA1L5Y8NQMbVIXQVltkXz8vYFczA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR10MB6275
 List-Id: <cip-dev.lists.cip-project.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Wed, 23 Dec 2026 12:52:10 -0000
-X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25488
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <cip-dev@lists.cip-project.org>; Wed, 23 Dec 2026 17:31:51 -0000
+X-Groupsio-URL: https://lists.cip-project.org/g/cip-dev/message/25489
 
-On 23.12.26 08:33, Sercan Sari wrote:
-> The TPM dictionary-attack (DA) lockout counter increments on unclean
-> shutdowns and failed unlock attempts, and eventually locks the TPM.
-> Its trajectory cannot be observed from the running system without
-> querying the TPM again.
-> 
-> After each unlock attempt, when the lockout counter is non-zero, emit
-> the DA counters (lockoutCounter, maxAuthFail, lockoutInterval,
-> inLockout) as a single 'tpm-da:' key=value line to /dev/kmsg, so a
-> rootfs service can track them via journald without touching the TPM.
-> The metric is emitted on both the success and the failure path, so a
-> lockout is still reported before the hook panics.
-> 
-> Signed-off-by: Sercan Sari <sari.sercan@siemens.com>
-> ---
-> Changes since v2:
-> - Bump the initramfs-crypt-hook recipe version.
-> - Unroll the one-line case statements in tpm2_report_da_metric.
-> 
->  .../files/encrypt_partition.clevis.script     |  2 ++
->  .../files/encrypt_partition.systemd.script    |  2 ++
->  .../initramfs-crypt-hook/files/tpm2_functions | 27 +++++++++++++++++++
->  .../files/tpm2_functions.buster               |  5 ++++
->  ...k_0.12.bb => initramfs-crypt-hook_0.13.bb} |  0
->  5 files changed, 36 insertions(+)
->  rename recipes-initramfs/initramfs-crypt-hook/{initramfs-crypt-hook_0.12.bb => initramfs-crypt-hook_0.13.bb} (100%)
-> 
-> diff --git a/recipes-initramfs/initramfs-crypt-hook/files/encrypt_partition.clevis.script b/recipes-initramfs/initramfs-crypt-hook/files/encrypt_partition.clevis.script
-> index ceeacd1..e473dfb 100644
-> --- a/recipes-initramfs/initramfs-crypt-hook/files/encrypt_partition.clevis.script
-> +++ b/recipes-initramfs/initramfs-crypt-hook/files/encrypt_partition.clevis.script
-> @@ -16,8 +16,10 @@ open_tpm2_partition() {
->  	tpm_device="$3"
->  	if ! TPM2TOOLS_TCTI="device:$tpm_device" usr/bin/clevis luks unlock -n "$crypt_mount_name" \
->  		 -d "$partition_device"; then
-> +		tpm2_report_da_metric
->  		panic "Can't decrypt '$partition_device' !"
->  	fi
-> +	tpm2_report_da_metric
->  }
->  
->  enroll_tpm2_token() {
-> diff --git a/recipes-initramfs/initramfs-crypt-hook/files/encrypt_partition.systemd.script b/recipes-initramfs/initramfs-crypt-hook/files/encrypt_partition.systemd.script
-> index 94346a8..40eeb4d 100644
-> --- a/recipes-initramfs/initramfs-crypt-hook/files/encrypt_partition.systemd.script
-> +++ b/recipes-initramfs/initramfs-crypt-hook/files/encrypt_partition.systemd.script
-> @@ -15,8 +15,10 @@ open_tpm2_partition() {
->  	tpm_device="$3"
->  	if ! /usr/lib/systemd/systemd-cryptsetup attach "$crypt_mount_name" \
->  		 "$partition_device" - tpm2-device="$tpm_device"; then
-> +		tpm2_report_da_metric
->  		panic "Can't decrypt '$partition_device' !"
->  	fi
-> +	tpm2_report_da_metric
->  }
->  
->  enroll_tpm2_token() {
-> diff --git a/recipes-initramfs/initramfs-crypt-hook/files/tpm2_functions b/recipes-initramfs/initramfs-crypt-hook/files/tpm2_functions
-> index 1c6bbff..05cc53a 100644
-> --- a/recipes-initramfs/initramfs-crypt-hook/files/tpm2_functions
-> +++ b/recipes-initramfs/initramfs-crypt-hook/files/tpm2_functions
-> @@ -65,3 +65,30 @@ tpm2_key_get() {
->  tpm2_key_del() {
->  	tpm2_evictcontrol -C o -c "$TPM2_HANDLE"
->  }
-> +
-> +# Extract a TPM2_PT_<name> property value from the capability dump in $2
-> +tpm2_da_prop() {
-> +	echo "$2" | awk -v k="TPM2_PT_$1:" '
-> +		$1 == k { if (NF > 1) { print $NF; exit } f = 1; next }
-> +		f && /0x/ { print $NF; exit }'
-> +}
-> +
-> +# Emit the DA counters to the kernel log when the lockout counter is non-zero, once per TPM device.
-> +tpm2_report_da_metric() {
-> +	case " $tpm2_da_reported " in
-> +	*" $tpm_device "*)
-> +		return ;;
-> +	esac
-> +	da="$(tpm2_getcap -T "device:${tpm_device}" properties-variable 2>/dev/null)"
-> +	da_counter="$(tpm2_da_prop LOCKOUT_COUNTER "$da")"
-> +	case "$da_counter" in
-> +	""|0x0|0)
-> +		return ;;
-> +	esac
-> +	tpm2_da_reported="$tpm2_da_reported $tpm_device"
-> +	da_maxfail="$(tpm2_da_prop MAX_AUTH_FAIL "$da")"
-> +	da_interval="$(tpm2_da_prop LOCKOUT_INTERVAL "$da")"
-> +	da_inlockout="$(echo "$da" | sed -n 's/.*inLockout:[[:space:]]*\([0-9]\).*/\1/p')"
-> +	echo "tpm-da: counter=${da_counter} maxfail=${da_maxfail:-?} interval=${da_interval:-?} inlockout=${da_inlockout:-?}" \
-> +		> /dev/kmsg 2>/dev/null || true
-> +}
-> diff --git a/recipes-initramfs/initramfs-crypt-hook/files/tpm2_functions.buster b/recipes-initramfs/initramfs-crypt-hook/files/tpm2_functions.buster
-> index 453ba97..09338ef 100644
-> --- a/recipes-initramfs/initramfs-crypt-hook/files/tpm2_functions.buster
-> +++ b/recipes-initramfs/initramfs-crypt-hook/files/tpm2_functions.buster
-> @@ -22,3 +22,8 @@ tpm2_key_get() {
->  
->  tpm2_key_del() {
->  }
-> +
-> +# tpm2_getcap is not in the buster initramfs, so no DA metric is emitted.
-> +tpm2_report_da_metric() {
-> +	:
-> +}
-> diff --git a/recipes-initramfs/initramfs-crypt-hook/initramfs-crypt-hook_0.12.bb b/recipes-initramfs/initramfs-crypt-hook/initramfs-crypt-hook_0.13.bb
-> similarity index 100%
-> rename from recipes-initramfs/initramfs-crypt-hook/initramfs-crypt-hook_0.12.bb
-> rename to recipes-initramfs/initramfs-crypt-hook/initramfs-crypt-hook_0.13.bb
+Santa is coming early, and he brings a new isar-cip-core release with 39 
+changesets, 11 contributors, 104 files changed, 494 insertions(+), 216 
+deletions(-). It's a calmer release, fitting to this (hopefully) calmer 
+season.
 
-Thanks, applied locally so that it will be there right after 1.14.
+https://gitlab.com/cip-project/cip-core/isar-cip-core/-/commits/v1.14?ref_type=tags
+
+The release contains a lot of smaller changes, nothing particularly 
+outstanding. We now support out-of-build signing of SWUs, accelerated 
+the wiping speed on factory reset, improved compatibility with upcoming 
+forky (still more work to do), and improved CI and testing in several 
+details.
+
+Check out the git history for further details.
+
+Thanks a lot to all the contributors.
+Merry Christmas and all the best for 2027!
 
 Jan
 
--- 
-Siemens AG, Foundational Technologies
-Linux Expert Center
+
+Alexander Heinisch (6):
+      swupdate: Split signing and verification configuration
+      docs: Removed obsolete IMAGE_INSTALL from README.swupdate.md
+      README.signing: Fixing typos.
+      sign-swu-cms: Refactor signing script to be reusable for out of build signing.
+      swupdate: Add out of tree signing script for swu files.
+      README.signing: Added section on out-of-tree signing for updates.
+
+Badrikesh Prusty (6):
+      linux-cip: Update to 5.10.271-cip78, 6.1.189-cip61[-rt32], 6.12.112-cip33
+      linux-cip: Update to 6.12.114-cip34
+      linux-cip: Update to 4.19.325-cip137[-rt51], 5.10.272-cip79[-rt35], 6.1.190-cip62, 6.12.117-cip35
+      swupdate-config: Switch default digest-provider to opensslCMS
+      linux-cip: Update to 5.10.275-cip80, 6.1.193-cip63[-rt33], 6.12.120-cip37
+      initramfs-factory-reset: use 1M block size for wipe and show progress
+
+Benedikt Niedermayr (1):
+      start-qemu: allow more variable injections
+
+Clara Kowalsky (1):
+      Add missing whitespace around assignment operators
+
+Felix Moessbauer (3):
+      efibootguard: disable testing instead of removing it
+      efibootguard: only patch control file on buster
+      efibootguard: drop dead code originally needed for multiarch
+
+Gourav Singh (2):
+      security-customizations: Use ChannelTimeout for remote session termination
+      linux-cip: Update to 5.10.276-cip81, 6.12.122-cip38
+
+Jan Kiszka (6):
+      Enable watchdog on de0-nano-soc
+      start-qemu: Fix execution of test image
+      u-boot: Use release artifacts instead of generated archives
+      linux-cip: Update to 4.4.302-cip116 and 6.12.118-cip36
+      scripts/update-linux-cip: Improve version sorting
+      Kconfig: Exclude security image from buster and bullseye builds
+
+Nobuhiro Iwamatsu (3):
+      u-boot: Change the mirror URL to u-boot-project.org
+      Kconfig: Sort supported boards by architecture
+      wic: de0-nano-soc: Fix serial console device name to ttyS0
+
+Quirin Gylstorff (7):
+      fix forky tests adduser is not installed automatically
+      Fix expand-on-first-boot with separate home
+      tests/templates: install packages non-interactively
+      scripts/deploy-cip-core: fail on missing artifacts
+      ci: deploy zstd compressed wic images
+      ci: make the lavacli image configurable
+      tests/templates: do not fail the test for an expected swupdate failure
+
+Shivanand Kunijadar (3):
+      README.tpm2.encryption.md: Add additional information for SWUpdate case
+      factory-reset: Avoid unconditional stop_watchdog() invocation
+      ssh-pam-remote.conf: Remove deprecated ChallengeResponseAuthentication option
+
+Srinuvasan A (1):
+      Bump kas header version to 23
